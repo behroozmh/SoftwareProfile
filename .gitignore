@@ -1,0 +1,92 @@
+# ============================================
+# .gitignore - سامانه شناسانه نرم‌افزار سازمان
+# استک: Java 17 + Spring Boot + Angular + PostgreSQL + Docker
+# ============================================
+
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.pom.xml.tag
+*.pom.xml.releaseBackup
+*.pom.xml.versionsBackup
+*.pom.xml.next
+release.properties
+!**/src/main/resources/**/*.pom.xml
+
+# --- Spring Boot ---
+*.log
+*.log.*
+!logback-spring.xml
+/application*.yml
+/application*.properties
+!/src/main/resources/application*.yml
+!/src/main/resources/application*.properties
+
+# --- Angular / Node ---
+node_modules/
+dist/
+dist-browser/
+.angular/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Docker ---
+docker-compose.override.yml
+.dockerignore
+
+# --- IDEs (IntelliJ / VS Code / Eclipse) ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+.classpath
+.project
+.settings/
+.factorypath
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Environment & Secrets ---
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.jks
+*.keystore
+secrets.yml
+application-secrets.yml
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Backup / Temp ---
+*.bak
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# --- PostgreSQL / Docker Data ---
+pgdata/
+docker-data/
+
+# --- Planning folder (Markdown docs are versioned, but temp files are not) ---
+planning/*.tmp
+
+# ============================================
+# پایان فایل
+# ============================================
