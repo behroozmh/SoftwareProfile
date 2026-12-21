@@ -6,13 +6,13 @@
 |------|--------|--------------|
 | فریم‌ورک | Angular | 16 یا 17 |
 | زبان | TypeScript | 5.x |
-| مدیریت حالتها | Angular Services + RxJS (یا Ngrz برای داشبورد پیچیده) | - |
+| مدیریت حالت‌ها | Angular Services + RxJS (یا NgRx برای داشبورد پیچیده) | - |
 | UI Library | Angular Material یا PrimeNG | - |
 | فرم‌ها | Reactive Forms + FormArray (برای چک‌لیست پویا) | - |
 | HTTP | HttpClient + Interceptors (توکن SSO، مدیریت خطا) | - |
 | مسیریابی | Angular Router (Lazy Loading ماژول‌ها) | - |
-| diagrams/چارت‌ها | ng2-charts / Chart.js (داشبورد) | - |
-| آپلود فایل | ngx-file-drop یاwedge | - |
+| نمودارها | ng2-charts / Chart.js (داشبورد) | - |
+| آپلود فایل | ngx-file-drop یا مشابه | - |
 | Build | Angular CLI / Webpack | - |
 | تست | Jasmine + Karma (Unit), Cypress (E2E) | - |
 
@@ -63,14 +63,14 @@ const routes: Routes = [
 
 ## ۶.۴ صفحه جزئیات نرم‌افزار (Tabs)
 
- طبق سندطرح جامع، صفحه جزئیات هر نرم‌افزار به صورت Tab طراحی می‌شود:
+طبق سند طرح جامع، صفحه جزئیات هر نرم‌افزار به صورت Tab طراحی می‌شود:
 
-| Tab | ماژول responsibilities |
+| Tab | ماژول و مسئولیت |
 |-----|----------------------|
 | اطلاعات عمومی | software-management (CRUD شناسنامه) |
 | تحلیل کسب‌وکار | analysis-design (BA-01 تا BA-10) |
 | نیازمندی‌ها | analysis-design (RE-01 تا RE-08) |
-| معماری | architecture-management (ار components) |
+| معماری | architecture-management (اجزای معماری) |
 | ماژول‌ها | software-module (فهرست ماژول و مسئولیت) |
 | تکنولوژی‌ها | technology-management (کاتالوگ، نسخه) |
 | پایگاه داده | software-database (ERD، جداول، Backup) |
@@ -80,43 +80,43 @@ const routes: Routes = [
 | تست | analysis-design (تست و تضمین کیفیت) |
 | مستندات | document-management (بارگذاری، نسخه‌بندی) |
 | ریسک و بدهی فنی | risk-management (ریسک، بدهی) |
-| تاریخچه تغییرات | audit-management (noaudit log) |
+| تاریخچه تغییرات | audit-management (Audit Log) |
 
 ## ۶.۵ چک‌لیست پویا (فرانت‌اند)
 
 - فرم چک‌لیست با `FormArray` ساخته می‌شود تا تعداد سؤالات پویا باشد.
-- هر سوال بر اساس `answer_type` componente ورودی متفاوتی نمایش می‌دهد:
-  - boolean -> Toggle / Radio بله-خیر
-  - choice -> Select / Radio گروه گزینه‌ها
-  - text_short / text_long -> Input / Textarea
-  - number -> Input type number
-  - date -> Datepicker
-  - file -> File Upload با اعتبارسنجی نوع و حجم
-  - link -> Input URL
-  - table -> Dynamic Table (جدول تکرارشونده)
-  - score -> نumeric input (۰ تا ۱۰۰)
+- هر سؤال بر اساس `answer_type` کامپوننت ورودی متفاوتی نمایش می‌دهد:
+  - boolean → Toggle / Radio بله-خیر
+  - choice → Select / Radio گروه گزینه‌ها
+  - text_short / text_long → Input / Textarea
+  - number → Input type number
+  - date → Datepicker
+  - file → File Upload با اعتبارسنجی نوع و حجم
+  - link → Input URL
+  - table → Dynamic Table (جدول تکرارشونده)
+  - score → ورودی عددی (۰ تا ۱۰۰)
 - نمایش وضعیت پاسخ: رنگ‌بندی بر اساس وضعیت (تکمیل شده، نیازمند اصلاح، تأیید شده، نامرتبط)
 - بارگذاری فایل شواهد (Evidence) و نمایش لینک دانلود
 
 ## ۶.۶ داشبورد و گزارش‌ها
 
-- کارت‌های tally (تعداد نرم‌افزارها، tally rotary، tally ریسک بالا و...)
-- نمودارهایريطی و دایره‌ای برای توزیع تکنولوژی‌ها و معماری‌ها
-- جدول قابل فیلتر و sort برای گزارش‌های تحلیلی
-- دکمه Export به Excel (ور해 ngx-exporter یا استفاده از API بک‌اند) و PDF
+- کارت‌های آماری (تعداد نرم‌افزارها، شمارش وضعیت چرخه عمر، شمارش ریسک بالا و...)
+- نمودارهای خطی و دایره‌ای برای توزیع تکنولوژی‌ها و معماری‌ها
+- جدول قابل فیلتر و مرتب‌سازی برای گزارش‌های تحلیلی
+- دکمه Export به Excel (با استفاده از کتابخانه‌ای مانند ngx-export یا API بک‌اند) و PDF
 
 ## ۶.۷ Guards و Security
 
 - `AuthGuard`: بررسی توکن معتبر SSO
-- `RoleGuard`: بررسی دسترسی نقش به ماژول (مثلاً فقط architected می‌تواند ADR را تایید کند)
-- `SoftwareAccessGuard`: بررسی دسترسی بهidentified نرم‌افزار بر اساس `software_access`
+- `RoleGuard`: بررسی دسترسی نقش به ماژول (مثلاً فقط معمار می‌تواند ADR را تأیید کند)
+- `SoftwareAccessGuard`: بررسی دسترسی به نرم‌افزار مشخص بر اساس `software_access`
 - Interceptor برای افزودن `Authorization: Bearer <token>` به همه درخواست‌ها
 
-## ۶.۸ استراتژی تست فرانت-André
+## ۶.۸ استراتژی تست فرانت‌اند
 
 - Unit Tests: Jasmine + Karma برای Components و Services (Target Coverage > 70%)
-- E2E Tests: Cypress برای سناریوهای کلیدی (ثبت شناسنامه، تکمیل چک‌لیست، تایید گردش کار)
-- تست UI/UX: بررسی responsive و دسترسی (WCAG AA به صورت جزئی)
+- E2E Tests: Cypress برای سناریوهای کلیدی (ثبت شناسنامه، تکمیل چک‌لیست، تأیید گردش کار)
+- تست UI/UX: بررسی Responsive و دسترسی‌پذیری (WCAG AA به صورت جزئی)
 
 ## ۶.۹ متغیرهای محیطی (environment.ts)
 
@@ -136,3 +136,4 @@ export const environment = {
   allowedFileTypes: ['pdf','doc','docx','xls','xlsx','png','jpg','vsd','vsdx'],
   fileStorage: 'database' // فایل‌ها در دیتابیس PostgreSQL ذخیره می‌شوند
 };
+```

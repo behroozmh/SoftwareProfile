@@ -1,10 +1,10 @@
-# ۷. تخصیص API
+# ۷. مشخصات API
 
-در این فایل point‌های REST کلیدی سامانه برای بک-André Java و فرانت‌اند Angular تعریف شده است. تمام APIها تحت مسیر `/api/v1` قرار می‌گیرند و پاسخ در قالب JSON بازگردانده می‌شود.
+در این فایل نقاط انتهایی (Endpoints) REST کلیدی سامانه برای بک‌اند Java و فرانت‌اند Angular تعریف شده است. تمام APIها تحت مسیر `/api/v1` قرار می‌گیرند و پاسخ در قالب JSON بازگردانده می‌شود.
 
 ## ۷.۱ احراز هویت و کاربران
 
-| متد | مسیر | explain | دسترسی |
+| متد | مسیر | توضیح | دسترسی |
 |------|------|---------|----------|
 | POST | `/api/v1/auth/login` | ورود از طریق SSO با توکن Opaque | Public |
 | POST | `/api/v1/auth/logout` | خروج از سامانه | Authenticated |
@@ -16,19 +16,19 @@
 
 ## ۷.۲ مدیریت نرم‌افزارها (MOD-01)
 
-| متد | مسیر | explain | Body |
+| متد | مسیر | توضیح | Body |
 |------|------|---------|------|
-| POST | `/api/v1/software` | ایجاد شناسانه جدید | SoftwareCreateDTO |
+| POST | `/api/v1/software` | ایجاد شناسنامه جدید | SoftwareCreateDTO |
 | GET  | `/api/v1/software` | لیست نرم‌افزارها (فیلتر، pagination) | Query Params |
-| GET  | `/api/v1/software/{id}` | جزئیات شناسانه | - |
-| PUT  | `/api/v1/software/{id}` | به‌روزرسانی شناسانه | SoftwareUpdateDTO |
+| GET  | `/api/v1/software/{id}` | جزئیات شناسنامه | - |
+| PUT  | `/api/v1/software/{id}` | به‌روزرسانی شناسنامه | SoftwareUpdateDTO |
 | DELETE | `/api/v1/software/{id}` | حذف منطقی (is_active=false) | - |
 | GET  | `/api/v1/software/{id}/versions` | لیست نسخه‌ها | - |
-| POST | `/api/v1/software/{id}/versions` | افزودنسخه جدید | SoftwareVersionDTO |
+| POST | `/api/v1/software/{id}/versions` | افزودن نسخه جدید | SoftwareVersionDTO |
 
 ## ۷.۳ مدیریت چک‌لیست (MOD-03)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
 | GET  | `/api/v1/checklist/templates` | لیست قالب‌های چک‌لیست |
 | POST | `/api/v1/checklist/templates` | ایجاد قالب جدید (بدون تغییر کد) |
@@ -42,15 +42,15 @@
 
 ## ۷.۴ تحلیل و طراحی (MOD-02)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
 | GET  | `/api/v1/analysis/{softwareId}` | دریافت همه دسته‌بندی‌های تحلیل و طراحی |
 | PUT  | `/api/v1/analysis/{softwareId}/{category}` | به‌روزرسانی یک دسته‌بندی (مثلاً BA, RE, AR) |
 | POST | `/api/v1/analysis/{softwareId}/documents` | لینک مستند به دسته‌بندی تحلیل |
 
-## ۷.۵ معماری و وابستگی‌ها (MOD-04, MOD-05, MOD-06)
+## ۷.۵ معماری، وابستگی‌ها و زیرساخت (MOD-04, MOD-05, MOD-06)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
 | GET  | `/api/v1/architecture/{softwareId}` | اهمیت معماری، ماژول‌ها، ADR |
 | POST | `/api/v1/architecture/{softwareId}/modules` | افزودن ماژول جدید |
@@ -63,7 +63,7 @@
 
 ## ۷.۶ مستندات (MOD-07)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
 | GET  | `/api/v1/documents?softwareId={id}` | لیست مستندات یک نرم‌افزار |
 | POST | `/api/v1/documents/upload` | بارگذاری فایل مستند (Multipart) |
@@ -73,7 +73,7 @@
 
 ## ۷.۷ ریسک و بدهی فنی (MOD-08)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
 | GET  | `/api/v1/risks?softwareId={id}` | لیست ریسک‌ها |
 | POST | `/api/v1/risks` | ثبت ریسک جدید |
@@ -81,25 +81,28 @@
 | GET  | `/api/v1/technical-debts?softwareId={id}` | لیست بدهی‌های فنی |
 | POST | `/api/v1/technical-debts` | ثبت بدهی فنی جدید |
 
-## ۷.۸ گردش کار (MOD-09)
+## ۷.۸ گردش کار و بازبینی دوره‌ای (MOD-09)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
 | GET  | `/api/v1/workflow/instances?softwareId={id}` | نمونه‌های گردش کار |
-| POST | `/api/v1/workflow/instances` | ایجاد گردش کار تایید شناسانه |
-| GET  | `/api/v1/workflow/tasks?userId={id}` | وظایف منتظر تایید کاربر |
-| POST | `/api/v1/workflow/tasks/{id}/approve` | تایید وظیفه |
+| POST | `/api/v1/workflow/instances` | ایجاد گردش کار تأیید شناسنامه |
+| GET  | `/api/v1/workflow/tasks?userId={id}` | وظایف منتظر تأیید کاربر |
+| POST | `/api/v1/workflow/tasks/{id}/approve` | تأیید وظیفه |
 | POST | `/api/v1/workflow/tasks/{id}/reject` | رد و درخواست اصلاح |
+| GET  | `/api/v1/workflow/reviews/due` | لیست بازبینی‌های دوره‌ای سررسیدشده |
+| POST | `/api/v1/workflow/reviews/{softwareId}/schedule` | زمان‌بندی بازبینی دوره‌ای شناسنامه |
+| PUT  | `/api/v1/workflow/reviews/{id}/complete` | ثبت نتیجه بازبینی دوره‌ای |
 
 ## ۷.۹ داشبورد و گزارش‌ها (MOD-10)
 
-| متد | مسیر | explain |
+| متد | مسیر | توضیح |
 |------|------|---------|
-| GET  | `/api/v1/reports/dashboard` | داده‌های داشبورد کلان (tallyها) |
-| GET  | `/api/v1/reports/software-by-unit` | tally نرم‌افزارها به تفکیک واحد |
+| GET  | `/api/v1/reports/dashboard` | داده‌های داشبورد کلان (شمارش‌ها) |
+| GET  | `/api/v1/reports/software-by-unit` | شمارش نرم‌افزارها به تفکیک واحد |
 | GET  | `/api/v1/reports/technology-distribution` | توزیع فناوری‌ها |
-| GET  | `/api/v1/reports/high-risks` | tally ریسک‌های بالا |
-| GET  | `/api/v1/reports/technical-debts` | tally بدهی‌های فنی |
+| GET  | `/api/v1/reports/high-risks` | شمارش ریسک‌های بالا |
+| GET  | `/api/v1/reports/technical-debts` | شمارش بدهی‌های فنی |
 | GET  | `/api/v1/reports/export/excel?reportType={type}` | خروجی Excel |
 | GET  | `/api/v1/reports/export/pdf?reportType={type}` | خروجی PDF |
 
@@ -123,16 +126,16 @@
 
 ## ۷.۱۱ کدهای خطا استاندارد
 
-| کد HTTP | explain |
+| کد HTTP | توضیح |
 |---------|---------|
 | 200 | موفقیت |
 | 201 | ایجاد با موفقیت |
 | 204 | محتوای خالی (حذف موفق) |
 | 400 | خطای اعتبارسنجی ورودی |
-| 401 | غیرمجاز (токن نامعتبر) |
+| 401 | غیرمجاز (توکن نامعتبر) |
 | 403 | دسترسی کافی نیست |
 | 404 | منبع یافت نشد |
-| 409 | संघ (مثلاً کد نرم‌افزار تکراری) |
+| 409 | تضاد (مثلاً کد نرم‌افزار تکراری) |
 | 500 | خطای سرور داخلی |
 
 ## ۷.۱۲ Security Headers
@@ -141,4 +144,4 @@
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY`
 - `Content-Security-Policy`
-- `Strict-Transport-Security` (در环 Production)
+- `Strict-Transport-Security` (در محیط Production)
