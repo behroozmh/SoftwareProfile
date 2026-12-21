@@ -2,19 +2,19 @@
 
 ## ۴.۱ اصول کلی
 
-- استفاده از UUID یا Serial برای شناسه independent همه موجودیت‌ها
+- استفاده از UUID یا Serial برای شناسه مستقل همه موجودیت‌ها
 - تفکیک اطلاعات پایه از اطلاعات وابسته
 - جلوگیری از ذخیره فهرست تکنولوژی‌ها در یک فیلد متنی (جدول مستقل Technology)
 - نگهداری تاریخچه تغییرات (Audit Columns)
 - نسخه‌بندی چک‌لیست و مستندات
 - تفکیک اطلاعات محیط‌های مختلف
-- استفاده از وضعیت فعال/غیرفعال به جای حذف sued (Soft Delete)
+- استفاده از وضعیت فعال/غیرفعال به جای حذف فیزیکی (Soft Delete)
 - اندیس‌گذاری مناسب برای سرعت کوئری‌های گزارش‌گیری
 - **ذخیره فایل‌ها در دیتابیس:** فایل‌های مستندات و شواهد در یک جدول واحد (`document_version`) با نوع داده `BYTEA` ذخیره می‌شوند (بدون NAS)
 
-## ۴.۲ List جداول اصلی
+## ۴.۲ فهرست جداول اصلی
 
-| جدول | explain |
+| جدول | توضیح |
 |-------|---------|
 | `software` | اطلاعات اصلی نرم‌افزار (شناسه، نام، وضعیت چرخه عمر، مالک، ...) |
 | `software_owner` | مالکیت و مسئولیت نرم‌افزار |
@@ -35,11 +35,11 @@
 | `checklist_template_version` | نسخه‌های قالب چک‌لیست |
 | `checklist_category` | دسته‌بندی سؤالات |
 | `checklist_question` | سؤالات چک‌لیست (نوع پاسخ، وزن، اجباری، ...) |
-| `checklist_option` | گزینه‌های پاسخ برای سوال چندگزینه‌ای |
+| `checklist_option` | گزینه‌های پاسخ برای سؤال چندگزینه‌ای |
 | `checklist_instance` | نمونه چک‌لیست برای یک نرم‌افزار خاص |
 | `checklist_response` | پاسخ‌های ثبت‌شده به سؤالات |
 | `checklist_evidence` | شواهد فایل بارگذاری‌شده برای پاسخ (فایل در دیتابیس) |
-| `software_review` | بازبینی‌ها و تاییدیه‌ها |
+| `software_review` | بازبینی‌ها و تأییدیه‌ها |
 | `software_risk` | ریسک‌های شناسایی‌شده |
 | `technical_debt` | بدهی‌های فنی |
 | `software_audit` | تاریخچه تغییرات عمومی |
@@ -50,7 +50,7 @@
 | `user_roles` | ارتباط کاربر و نقش |
 | `software_access` | کنترل دسترسی در سطح نرم‌افزار و واحد سازمانی |
 
-## ۴.۳ ERD tossed (توضیح روابط)
+## ۴.۳ ERD متنی (توضیح روابط)
 
 ```
 software 1:N software_module
@@ -82,10 +82,10 @@ software 1:N software_access
 software_document 1:N document_version
 ```
 
-## ۴.۴ quelques جداول کلیدی (DDL خلاصه)
+## ۴.۴ چند جدول کلیدی (DDL خلاصه)
 
 ```sql
--- calendrier اصلی نرم‌افزارها
+-- جدول اصلی نرم‌افزارها
 CREATE TABLE software (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     code VARCHAR(50) UNIQUE NOT NULL,
@@ -144,7 +144,7 @@ CREATE TABLE checklist_template (
     created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- سوال چک‌لیست
+-- سؤال چک‌لیست
 CREATE TABLE checklist_question (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     template_version_id UUID REFERENCES checklist_template_version(id),
@@ -241,7 +241,7 @@ CREATE INDEX idx_document_version_active ON document_version(is_active);
 
 ## ۴.۶ نسخه‌سازی و Soft Delete
 
-- همه جداول pivol دارای ستون `is_active` هستند. حذف منطقی با_SET `is_active = FALSE`.
-- ستون `version` برای قفل optimistic استفاده می‌شود.
+- همه جداول اصلی و دارای حذف منطقی، ستون `is_active` دارند. حذف منطقی با `is_active = FALSE` انجام می‌شود.
+- ستون `version` برای قفل خوش‌بینانه (Optimistic Locking) استفاده می‌شود.
 - جدول `software_audit` هر تغییر INSERT/UPDATE/DELETE را در قالب JSONB ثبت می‌کند.
 - فایل‌ها در `document_version` نسخه‌بندی می‌شوند (هر بار آپلود، نسخه جدید با `version_number` بیشتر).

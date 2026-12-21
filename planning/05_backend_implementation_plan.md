@@ -1,4 +1,4 @@
-# ۵. برنامه پیاده‌سازی بک-André (Java)
+# ۵. برنامه پیاده‌سازی بک‌اند (Java)
 
 ## ۵.۱ استک فنی
 
@@ -9,7 +9,7 @@
 | امنیت | Spring Security + OAuth2 Resource Server (Opaque Token) | 6.x |
 | دسترسی به داده | Spring Data JPA + Hibernate | 6.x |
 | پایگاه داده | PostgreSQL (در Docker) | 15+ |
-| و Validity | Jakarta Validation | 3.x |
+| اعتبارسنجی | Jakarta Validation | 3.x |
 | لاگ | SLF4J + Logback / Logstash | - |
 | تست | JUnit 5, Mockito, Testcontainers | - |
 | اسناد API | SpringDoc OpenAPI (Swagger UI) | 2.x |
@@ -21,15 +21,15 @@
 software-portfolio-backend/
 ├── parent-pom/
 ├── identity-access/        (کاربران، نقش‌ها، SSO Opaque Token)
-├── software-management/    (شناسانه، مالک، team، نسخه)
-├── checklist-management/   (قالب، سوال، پاسخ، شاهد، امتیاز)
+├── software-management/    (شناسنامه، مالک، تیم، نسخه)
+├── checklist-management/   (قالب، سؤال، پاسخ، شاهد، امتیاز)
 ├── analysis-design/        (تحلیل و طراحی نرم‌افزار)
 ├── architecture-management/(معماری، ماژول، ADR)
 ├── technology-management/  (کاتالوگ فناوری، نسخه، پشتیبانی)
 ├── infrastructure-management/(محیط، سرور، استقرار)
 ├── document-management/    (مستندات، نسخه‌بندی، فایل در دیتابیس)
 ├── risk-management/        (ریسک، بدهی فنی، چرخه عمر فناوری)
-├── workflow-management/    (گزارش کار، taskها، تاییدیه‌ها)
+├── workflow-management/    (گردش کار، وظایف، تأییدیه‌ها)
 ├── reporting/              (داشبورد، گزارش، خروجی Excel/PDF)
 ├── audit-management/       (تاریخچه تغییرات، لاگ)
 └── common/                 (DTOهای مشترک، Exception، Utility)
@@ -42,55 +42,55 @@ software-portfolio-backend/
 ```
 src/main/java/com/org/software/module/
 ├── controller/          (REST Endpoints, DTO validation)
-├── service/             (Logic تجاری, Business Rules)
+├── service/             (منطق تجاری و قوانین کسب‌وکار)
 ├── repository/          (Spring Data JPA Repositories)
 ├── entity/              (JPA Entities, Auditing)
 ├── dto/                 (Request/Response DTOs)
 ├── mapper/              (Entity <-> DTO mapping, MapStruct)
 ├── exception/           (Custom Exceptions, Global Handler)
-├── config/              (ماژول-specific configuration)
-└── security/            ( Authorization checks if needed)
+├── config/              (پیکربندی اختصاصی ماژول)
+└── security/            (بررسی‌های مجوز در صورت نیاز)
 ```
 
-## ۵.۴ Security Implementation
+## ۵.۴ پیاده‌سازی امنیت (Security Implementation)
 
 - **احراز هویت:** اتصال به SSO سازمان از طریق Spring Security OAuth2 Resource Server با **توکن Opaque**
 - **اعتبارسنجی توکن:** فراخوانی `introspection endpoint` سرور Authorization برای بررسی اعتبار توکن (نتیجه JWT نیست)
 - **مجوز:** کنترل دسترسی مبتنی بر نقش (RBAC) با `@PreAuthorize("hasRole('ROLE_ARCHITECT')")`
 - **دسترسی سطح نرم‌افزار:** بررسی `software_access` در Service قبل از عملیات CRUD
 - **رمزنگاری:** استفاده از `@ColumnTransformer` یا JPA Attribute Converter برای فیلدهای حساس (اختیاری)
-- **لاگ حساس:** لاگ کردن عملیات تایید، حذف، تغییر وضعیت در `software_audit`
+- **لاگ حساس:** ثبت عملیات تأیید، حذف و تغییر وضعیت در `software_audit`
 - **ذخیره فایل:** فایل‌ها در جدول `document_version` با نوع داده `BYTEA` ذخیره می‌شوند (بدون استفاده از NAS)
 
-## ۵.۵ API Design Principles
+## ۵.۵ اصول طراحی API
 
-- protocol: REST over HTTPS
+- پروتکل: REST over HTTPS
 - فرمت ورودی/خروجی: JSON
-- مدیریت خطا: پاسخ استاندارد با کد HTTP و پیام خطا فارسی
--Pagination: Pageable و Sort از Spring Data
+- مدیریت خطا: پاسخ استاندارد با کد HTTP و پیام خطای فارسی
+- صفحه‌بندی (Pagination): Pageable و Sort از Spring Data
 - نسخه‌بندی API: `/api/v1/...`
-- Documentation: OpenAPI 3 (Swagger UI در `/swagger-ui.html`)
+- مستندسازی: OpenAPI 3 (Swagger UI در `/swagger-ui.html`)
 
-## ۵.۶ امکانات کلیدی بک-André
+## ۵.۶ امکانات کلیدی بک‌اند
 
-| قابلیت | explain | ماژول مسئول |
+| قابلیت | توضیح | ماژول مسئول |
 |--------|---------|-------------|
-| ثبت نرم‌افزار | CRUD شناسانه، کد یکتا خودکار | software-management |
+| ثبت نرم‌افزار | CRUD شناسنامه، کد یکتا خودکار | software-management |
 | چک‌لیست پویا | بارگذاری قالب از دیتابیس، محاسبه وزن | checklist-management |
-| پاسخ و شاهد | ذخیره پاسخ، فایل/document در دیتابیس | checklist-management |
+| پاسخ و شاهد | ذخیره پاسخ، فایل/مستند در دیتابیس | checklist-management |
 | تحلیل و طراحی | ذخیره ۱۱ دسته‌بندی و لینک مستند | analysis-design |
 | وابستگی نرم‌افزارها | جدول software_dependency | software-management |
 | ریسک و بدهی | محاسبه Risk Score = Likelihood × Impact | risk-management |
-| گردش کار | transition وضعیت، ایجاد Task برای نقش | workflow-management |
+| گردش کار | تغییر وضعیت، ایجاد Task برای نقش | workflow-management |
 | گزارش‌گیری | کوئری‌های تجمعی برای داشبورد | reporting |
-| تاریخچه تغییرات | JPA EntityListeners -> software_audit | audit-management |
+| تاریخچه تغییرات | JPA EntityListeners ← software_audit | audit-management |
 
-## ۵.۷ استراتژی تست بک-André
+## ۵.۷ استراتژی تست بک‌اند
 
-- Unit Tests: JUnit 5 + Mockito برای Service layer ( Target Coverage > 80% )
+- Unit Tests: JUnit 5 + Mockito برای Service layer (Target Coverage > 80%)
 - Integration Tests: Testcontainers با PostgreSQL در Docker
-- Contract Tests: برای Embedded OpenAPI validation
-- تست امنیت: بررسی不起効 endpoints بدون توکن
+- Contract Tests: اعتبارسنجی Embedded OpenAPI
+- تست امنیت: بررسی endpointهای محافظت‌نشده بدون توکن
 
 ## ۵.۸ فایل پیکربندی نمونه (application.yml)
 
@@ -144,7 +144,7 @@ file:
     allowed-types: pdf,doc,docx,xls,xlsx,png,jpg,vsd,vsdx
 ```
 
-## ۵.۹ ساخت Docker برای بک-André
+## ۵.۹ ساخت Docker برای بک‌اند
 
 ```dockerfile
 FROM eclipse-temurin:17-jdk-alpine
