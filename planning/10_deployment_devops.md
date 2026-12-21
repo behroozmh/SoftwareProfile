@@ -2,19 +2,19 @@
 
 ## ۱۰.۱ محیط‌ها (Environments)
 
-| محیط | explain | دیتابیس | دسترسی |
+| محیط | توضیح | دیتابیس | دسترسی |
 |------|---------|---------|---------|
 | Development (Dev) | توسعه و یکپارچه‌سازی مداوم | PostgreSQL در Docker | تیم توسعه |
-| Test | تست یکپارچه و QA | PostgreSQL در Docker | QA و تحلیلگر |
-| UAT | تست پذیرش کاربران | PostgreSQL در Docker | representantes واحدها |
+| Test | تست یکپارچه و QA | PostgreSQL در Docker | QA و تحلیل‌گر |
+| UAT | تست پذیرش کاربران | PostgreSQL در Docker | نمایندگان واحدها |
 | Production | استفاده سازمانی | PostgreSQL در Docker | کاربران نهایی |
 
-## ۱۰.۲ Dockerización
+## ۱۰.۲ کانتینرسازی (Docker)
 
-هر سرویس بک-André و دیتابیس PostgreSQL در Container Docker اجرا می‌شود.
+هر سرویس بک‌اند و دیتابیس PostgreSQL در Container Docker اجرا می‌شود.
 
 ```dockerfile
-# Dockerfile نمونه برای ماژول بک-André
+# Dockerfile نمونه برای ماژول بک‌اند
 FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
 COPY target/*.jar app.jar
@@ -53,15 +53,15 @@ volumes:
   pgdata:
 ```
 
-فرانت-André نیز Build می‌شود و فایل‌های statیک (HTML/JS/CSS) توسط Nginx سرویس‌دهی می‌شوند.
+فرانت‌اند نیز Build می‌شود و فایل‌های استاتیک (HTML/JS/CSS) توسط Nginx سرویس‌دهی می‌شوند.
 
 ## ۱۰.۳ CI/CD
 
-حذف شده (در فازهای آینده اضافه می‌شود). استقرار دستی با Docker Compose یا فایل‌های jar.
+حذف شده است (در فازهای آینده اضافه می‌شود). استقرار دستی با Docker Compose یا فایل‌های jar انجام می‌شود.
 
-### متغیرهای敏感
+### متغیرهای حساس
 - `DB_PASSWORD`: رمز عبور دیتابیس PostgreSQL
-- `SSO_CLIENT_SECRET`:秘密 کلاینت SSO
+- `SSO_CLIENT_SECRET`: رمز کلاینت SSO
 - **هیچ مسیر NAS وجود ندارد** (فایل‌ها در دیتابیس ذخیره می‌شوند)
 
 ## ۱۰.۴ PostgreSQL Production Setup (در Docker)
@@ -71,34 +71,34 @@ volumes:
   - `shared_buffers = 25% RAM`
   - `work_mem = 64MB`
   - `effective_cache_size = 75% RAM`
-- بکاپ روزانه با `pg_dump` از روی Container و ذخیره در محلinedirektor سازمان
+- بکاپ روزانه با `pg_dump` از روی Container و ذخیره در محل تعیین‌شده سازمان
 - بازیابی نقطه‌ای زمان (PITR) در صورت نیاز
 
-## ۱۰.۵ reverse proxy و SSL
+## ۱۰.۵ Reverse Proxy و SSL
 
-- Nginx یا Apache به عنوان Reverse Proxy diante بک-André
+- Nginx یا Apache به عنوان Reverse Proxy در مقابل بک‌اند
 - SSL/TLS با گواهینامه سازمانی (Internal CA)
-- فقط به HTTPS دسترسی مجاز است
+- فقط دسترسی HTTPS مجاز است
 - Port 8080 فقط در شبکه داخلی باز است
 
 ## ۱۰.۶ استراتژی بکاپ و بازیابی
 
-| جزئیات | explain |
+| جزئیات | توضیح |
 |--------|---------|
 | بکاپ دیتابیس | روزانه ساعت ۰۲:۰۰ از طریق `pg_dump` روی Docker Volume |
-| بکاپ فایل‌ها | فایل‌ها داخل دیتابیس هستند → بکاپ دیتابیس شامل فایل‌ها است |
-| بازیابی (Restore) | تست ماهی_once بازیابی در محیط Test |
+| بکاپ فایل‌ها | فایل‌ها داخل دیتابیس هستند ← بکاپ دیتابیس شامل فایل‌ها است |
+| بازیابی (Restore) | تست بازیابی یک بار در ماه در محیط Test |
 | RTO | هدف زمان بازیابی ۴ ساعت |
 | RPO | هدف نقطه بازیابی ۲۴ ساعت |
 
 ## ۱۰.۷ مانیتورینگ و لاگ
 
-- لاگ‌های اپلیکیشن: SLF4J + Logback →centralized ELK/Loki
+- لاگ‌های اپلیکیشن: SLF4J + Logback ← لاگ متمرکز ELK/Loki
 - لاگ‌های دسترسی: Nginx access logs
-- مانیتورینگ دیتابیس: pgAdmin یا查询های SQL برای استفاده Docker stats
-- هشدارها: ایمیل یا سامانه مانیتورینگ سازمانی عند خطای 5xx یا داون بودن سرویس
+- مانیتورینگ دیتابیس: pgAdmin یا کوئری‌های SQL و Docker stats
+- هشدارها: ایمیل یا سامانه مانیتورینگ سازمانی در صورت خطای 5xx یا داون بودن سرویس
 
-## ۱۰.۸ checklist استقرار تولید
+## ۱۰.۸ چک‌لیست استقرار تولید
 
 - [ ] دیتابیس PostgreSQL در Docker Production migration شده است (Flyway/Liquibase)
 - [ ] متغیرهای محیطی Production تنظیم شده‌اند
@@ -106,5 +106,7 @@ volumes:
 - [ ] جدول `document_version` برای ذخیره فایل‌ها در دیتابیس ایجاد شده است
 - [ ] بکاپ اولیه دیتابیس گرفته شده است
 - [ ] SSL گواهینامه نصب شده است
-- [ ] لاگ centralized فعال شده است
+- [ ] لاگ متمرکز فعال شده است
 - [ ] کاربران اولیه (مدیر سامانه، مدیر سبد نرم‌افزارها) ایجاد شده‌اند
+- [ ] پیکربندی بکاپ خودکار، تست بازیابی و هشدارهای پایش انجام شده است (`P5-10`)
+- [ ] یافته‌های تست نفوذ و بازبینی امنیتی پیش از انتشار بررسی و رفع شده‌اند (`P5-11`)
