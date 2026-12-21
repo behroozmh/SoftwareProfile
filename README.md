@@ -103,6 +103,7 @@ Infrastructure Layer (JPA, PostgreSQL, File Storage in DB, Security)
 | `planning/10_deployment_devops.md` | استقرار، Docker، Bکاپ، مانیتورینگ |
 | `planning/11_risk_management.md` | matrica ریسک‌ها |
 | `planning/12_timeline_milestones.md` | گانت چارت و Mile-stone‌ها |
+| `planning/13_wbs.md` | ساختار شکست کار (WBS)، فازبندی، وابستگی‌ها، برآورد نفرروز، RACI و ردیابی تسک‌ها |
 
 ---
 
