@@ -65,7 +65,7 @@
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|:----:|-----------------|-----|
-| B1-00 | `2.1.1` | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | `[ ]` | `chore(backend): scaffold multi-module project and dev docker compose` | build چندماژولی موفق؛ PostgreSQL و سرویس‌های توسعه با Docker Compose بالا می‌آیند |
+| B1-00 | `2.1.1` | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | `[~]` | `chore(backend): scaffold multi-module project and dev docker compose` | build چندماژولی موفق؛ PostgreSQL و سرویس‌های توسعه با Docker Compose بالا می‌آیند |
 | B1-01 | `2.3.1` | پیاده‌سازی ماژول `identity-access` (کاربران، نقش‌ها، SSO) | `[ ]` | `feat(identity): implement user, role, and SSO module` | ورود از طریق SSO قابل تست و نقش‌ها از توکن استخراج می‌شوند |
 | B1-02 | `2.4.1` | پیاده‌سازی ماژول `software-management` (CRUD شناسنامه) | `[ ]` | `feat(software): implement software CRUD` | ایجاد، خواندن، به‌روزرسانی و حذف منطقی شناسنامه کار می‌کند |
 | B1-03 | `2.4.2` | اختصاص کد یکتا به هر نرم‌افزار | `[ ]` | `feat(software): implement unique software code generation` | کد یکتا به‌صورت خودکار تولید می‌شود |
