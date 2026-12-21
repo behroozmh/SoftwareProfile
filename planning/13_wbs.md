@@ -733,3 +733,139 @@ SoftwareProfile (۳۰۹ نفرروز)
 - WBS جایگزین `08_implementation_phases.md` نیست؛ نمای ساختاری و کنترلی همان فازهاست.
 - توالی‌ها بر مبنای وابستگی منطقی‌اند و محدودیت ظرفیت هم‌زمان منابع در جدول‌های وابستگی به‌طور کامل مدل نشده است.
 - تلاش بازکاری ناشی از تغییر نیازمندی‌ها (به‌جز موارد ذکرشده) در برآورد لحاظ نشده است.
+
+---
+
+## ۱۳.۱۳ پیوست: نگاشت کامل تسک‌ها به WBS
+
+> این جدول آینه `00_PROGRESS_DASHBOARD.md` است؛ **منبع رسمی وضعیت، همان داشبورد است** و در صورت مغایرت، داشبورد ملاک است. پیام کامیت پیشنهادی مطابق `GIT_COMMIT_CONVENTION.md` است.
+
+### ۱۳.۱۳.۱ فاز صفر
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `1.1.1` | S0-01 | شناسایی ذی‌نفعان و مالکان نرم‌افزار | ۳ | `feat(scope): identify stakeholders and software owners` | `[ ]` |
+| `1.1.2` | S0-02 | بررسی فرآیند فعلی ثبت شناسنامه | ۴ | `feat(scope): document current as-is process` | `[ ]` |
+| `1.1.3` | S0-03 | تدوین قالب شناسنامه نرم‌افزار | ۳ | `feat(scope): add software passport template` | `[ ]` |
+| `1.2.1` | S0-04 | تدوین چک‌لیست استاندارد تحلیل و طراحی | ۵ | `feat(scope): add standard checklist template` | `[ ]` |
+| `1.2.2` | S0-05 | تعیین مدل ارزیابی و امتیازدهی | ۳ | `feat(scope): define evaluation scoring model` | `[ ]` |
+| `1.3.1` | S0-06 | تعیین نقش‌ها و سطوح دسترسی (RBAC) | ۳ | `feat(scope): define RBAC roles and permissions` | `[ ]` |
+| `1.4.1` | S0-07 | طراحی مدل داده و ERD PostgreSQL | ۵ | `feat(scope): design ERD and data model` | `[ ]` |
+| `1.4.2` | S0-08 | طراحی قراردادهای API (REST) | ۵ | `feat(scope): design API contracts` | `[ ]` |
+| `1.4.3` | S0-09 | تعیین استراتژی نسخه‌بندی چک‌لیست و مستندات | ۲ | `feat(scope): define versioning strategy` | `[ ]` |
+| `1.5.1` | S0-10 | تهیه SRS نهایی | ۴ | `docs(scope): finalize SRS document` | `[ ]` |
+| `1.6.1` | S0-11 | آماده‌سازی محیط توسعه (Dev) | ۳ | `chore(scope): setup dev environment` | `[ ]` |
+| `1.6.2` | S0-12 | ایجاد مخزن کد (بدون CI/CD) | ۱ | `chore(scope): init git repo (no CI/CD yet)` | `[ ]` |
+
+### ۱۳.۱۳.۲ فاز یک
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `2.1.1` | B1-10 | ایجاد migrationهای دیتابیس (Flyway/Liquibase) | ۴ | `chore(db): add initial database migrations` | `[ ]` |
+| `2.1.2` | B1-09 | پیکربندی امنیت Spring Security OAuth2 + RBAC | ۵ | `sec(security): configure OAuth2 and RBAC` | `[ ]` |
+| `2.2.1` | B1-01 | پیاده‌سازی ماژول identity-access (کاربران، نقش‌ها، SSO) | ۸ | `feat(identity): implement user, role, and SSO module` | `[ ]` |
+| `2.3.1` | B1-02 | پیاده‌سازی ماژول software-management (CRUD شناسنامه) | ۶ | `feat(software): implement software CRUD` | `[ ]` |
+| `2.3.2` | B1-03 | اختصاص کد یکتا به هر نرم‌افزار | ۳ | `feat(software): implement unique software code generation` | `[ ]` |
+| `2.3.3` | B1-04 | مدیریت نسخه‌های نرم‌افزار | ۵ | `feat(software): implement software versioning` | `[ ]` |
+| `2.4.1` | B1-05 | پیاده‌سازی ماژول technology-management | ۴ | `feat(technology): implement technology catalog` | `[ ]` |
+| `2.4.2` | B1-06 | پیاده‌سازی ماژول infrastructure-management | ۴ | `feat(infra): implement environment and server module` | `[ ]` |
+| `2.5.1` | B1-07 | پیاده‌سازی ماژول document-management (ذخیره فایل در دیتابیس) | ۸ | `feat(document): implement document upload to DB` | `[ ]` |
+| `2.6.1` | B1-08 | پیاده‌سازی ماژول audit-management | ۴ | `feat(audit): implement change history tracking` | `[ ]` |
+| `2.7.1` | B1-11 | تست یکپارچه بک‌اند با PostgreSQL | ۶ | `test(backend): integration tests with PostgreSQL` | `[ ]` |
+| `2.8.1` | B1-12 | تولید اسناد Swagger/OpenAPI | ۲ | `docs(api): generate Swagger documentation` | `[ ]` |
+| `2.8.2` | B1-13 | Code Review ماژول‌های بک‌اند | ۳ | `chore(backend): code review backend modules` | `[ ]` |
+| `2.8.3` | B1-14 | جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند | ۲ | `chore(backend): prepare for frontend integration` | `[ ]` |
+
+### ۱۳.۱۳.۳ فاز دو
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `3.1.1` | F2-01 | پیاده‌سازی پایه Angular (Core، Shared، Auth، Routing) | ۴ | `feat(frontend): setup Angular core, auth, routing` | `[ ]` |
+| `3.1.2` | F2-07 | اتصال HttpClient Interceptor به APIهای بک‌اند | ۲ | `chore(frontend): connect HTTP interceptor to backend` | `[ ]` |
+| `3.2.1` | F2-02 | اتصال به SSO و مدیریت توکن در فرانت‌اند | ۴ | `feat(frontend): integrate SSO and token management` | `[ ]` |
+| `3.3.1` | F2-03 | پیاده‌سازی صفحات شناسنامه (CRUD نرم‌افزار) | ۶ | `feat(frontend): implement software profile CRUD pages` | `[ ]` |
+| `3.3.2` | F2-08 | اعتبارسنجی فرم‌ها و مدیریت خطا در فرانت‌اند | ۳ | `fix(frontend): add form validation and error handling` | `[ ]` |
+| `3.4.1` | F2-04 | پیاده‌سازی موتور چک‌لیست پویا (قالب و سوال) | ۶ | `feat(checklist): implement dynamic checklist engine` | `[ ]` |
+| `3.4.2` | F2-05 | پیاده‌سازی فرم پاسخ و بارگذاری شاهد (Evidence) | ۴ | `feat(checklist): implement response and evidence upload` | `[ ]` |
+| `3.4.3` | F2-06 | پیاده‌سازی فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی) | ۵ | `feat(analysis): implement analysis and design forms` | `[ ]` |
+| `3.5.1` | F2-09 | پیاده‌سازی داشبورد اولیه (کارت‌های آماری ساده) | ۳ | `feat(dashboard): implement initial dashboard cards` | `[ ]` |
+| `3.5.2` | F2-10 | تست UI/UX و Responsive | ۳ | `test(frontend): UI/UX and responsive tests` | `[ ]` |
+| `3.5.3` | F2-11 | Code Review فرانت‌اند | ۲ | `chore(frontend): code review frontend modules` | `[ ]` |
+| `3.6.1` | F2-12 | بهینه‌سازی Bundle Size و Lazy Loading | ۲ | `perf(frontend): optimize bundle and lazy loading` | `[ ]` |
+
+### ۱۳.۱۳.۴ فاز سه
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `4.1.1` | A3-01 | پیاده‌سازی ماژول architecture-management (معماری، ماژول، ADR) | ۸ | `feat(architecture): implement architecture module` | `[ ]` |
+| `4.2.1` | A3-02 | پیاده‌سازی ثبت وابستگی بین نرم‌افزارها | ۴ | `feat(dependency): implement software dependency registration` | `[ ]` |
+| `4.2.2` | A3-03 | نمایش نقشه وابستگی نرم‌افزارها (Impact Analysis) | ۶ | `feat(dependency): implement dependency graph view` | `[ ]` |
+| `4.3.1` | A3-04 | پیاده‌سازی ماژول risk-management (ریسک، Risk Score) | ۶ | `feat(risk): implement risk management module` | `[ ]` |
+| `4.3.2` | A3-05 | پیاده‌سازی ماژول technical-debt (بدهی فنی) | ۴ | `feat(risk): implement technical debt module` | `[ ]` |
+| `4.4.1` | A3-06 | پیاده‌سازی گردش کار و وظایف تأییدیه (Workflow) | ۸ | `feat(workflow): implement workflow and task assignment` | `[ ]` |
+| `4.4.2` | A3-07 | پیاده‌سازی بازبینی و اصلاح (Software Review) | ۵ | `feat(workflow): implement review and correction cycle` | `[ ]` |
+| `4.5.1` | A3-08 | تست یکپارچه بین بک‌اند و فرانت‌اند | ۶ | `test(integration): end-to-end integration tests` | `[ ]` |
+| `4.5.2` | A3-09 | بهینه‌سازی کوئری‌های PostgreSQL و ایندکس‌گذاری | ۳ | `perf(db): optimize queries and add indexes` | `[ ]` |
+| `4.5.3` | A3-10 | رفع باگ‌های بحرانی کشف‌شده در فاز سه | ۳ | `fix(all): fix critical bugs from phase 3` | `[ ]` |
+
+### ۱۳.۱۳.۵ فاز چهار
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `5.1.1` | R4-01 | پیاده‌سازی داشبورد مدیریتی کامل | ۶ | `feat(dashboard): implement full management dashboard` | `[ ]` |
+| `5.1.2` | R4-06 | بهینه‌سازی عملکرد داشبورد و کوئری‌ها | ۳ | `perf(report): optimize dashboard queries` | `[ ]` |
+| `5.2.1` | R4-02 | گزارش‌های تحلیلی (واحد، فناوری، معماری) | ۵ | `feat(report): implement analytical reports` | `[ ]` |
+| `5.2.2` | R4-03 | گزارش ریسک و بدهی فنی | ۴ | `feat(report): implement risk and debt reports` | `[ ]` |
+| `5.3.1` | R4-04 | خروجی Excel برای گزارش‌ها | ۴ | `feat(report): add Excel export` | `[ ]` |
+| `5.3.2` | R4-05 | خروجی PDF برای شناسنامه و گزارش‌ها | ۴ | `feat(report): add PDF export` | `[ ]` |
+| `5.4.1` | R4-07 | تست گزارش‌ها و داشبورد | ۳ | `test(report): test dashboard and reports` | `[ ]` |
+| `5.4.2` | R4-08 | جمع‌بندی و آماده‌سازی برای UAT | ۲ | `chore(report): prepare for UAT` | `[ ]` |
+
+### ۱۳.۱۳.۶ فاز پنج
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `6.1.1` | P5-01 | تست واحد بک‌اند و فرانت‌اند | ۸ | `test(all): run unit tests` | `[ ]` |
+| `6.1.2` | P5-02 | تست یکپارچه (Integration Test) | ۵ | `test(all): run integration tests` | `[ ]` |
+| `6.1.3` | P5-03 | تست E2E با Cypress | ۶ | `test(e2e): run Cypress E2E tests` | `[ ]` |
+| `6.2.1` | P5-04 | تست پذیرش کاربر (UAT) با نمایندگان واحدها | ۵ | `test(uat): conduct user acceptance testing` | `[ ]` |
+| `6.2.2` | P5-06 | آموزش کاربران نهایی و مالکان نرم‌افزارها | ۳ | `docs(training): user training completed` | `[ ]` |
+| `6.3.1` | P5-05 | استقرار در محیط تولید (Production) با PostgreSQL | ۵ | `ops(deploy): deploy to production` | `[ ]` |
+| `6.4.1` | P5-07 | اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب | ۵ | `ops(pilot): run pilot with 5-10 software` | `[ ]` |
+| `6.4.2` | P5-08 | جمع‌آوری بازخورد و اصلاحات نهایی | ۵ | `fix(all): apply pilot feedback fixes` | `[ ]` |
+| `6.5.1` | P5-09 | گزارش نهایی و امضای تحویل پروژه | ۲ | `docs(project): final delivery sign-off` | `[ ]` |
+
+### ۱۳.۱۳.۷ بسته‌های مستمر
+
+| کد WBS | شناسه | عنوان تسک | نفرروز | تکرار | وضعیت |
+|:---:|:---:|------|:---:|------|:---:|
+| `7.1.1` | PM-01 | گزارش هفتگی وضعیت | ۴ | هفتگی | `[ ]` |
+| `7.1.2` | PM-02 | گزارش ماهانه به مدیر سبد و مدیر فناوری اطلاعات | ۴ | ماهانه | `[ ]` |
+| `7.1.3` | PM-03 | گزارش پایان فاز و برگزاری دروازه فاز | ۴ | پایان هر فاز | `[ ]` |
+| `7.2.1` | PM-04 | نگهداشت رجیستر ریسک | ۳ | ماهانه | `[ ]` |
+| `7.2.2` | PM-05 | ثبت و پیگیری مسائل باز | ۳ | هفتگی | `[ ]` |
+| `7.3.1` | PM-06 | مدیریت درخواست‌های تغییر دامنه | ۲ | بر حسب نیاز | `[ ]` |
+| `7.3.2` | PM-07 | مدیریت نسخه اسناد و برچسب‌های انتشار | ۲ | هر دروازه | `[ ]` |
+| `7.4.1` | PM-08 | بازبینی دوره‌ای خروجی‌های فازها | ۴ | هر دو هفته | `[ ]` |
+| `7.4.2` | PM-09 | ممیزی انطباق با DoD و کنوانسیون کامیت | ۳ | هر دروازه | `[ ]` |
+| `7.4.3` | PM-10 | به‌روزرسانی داشبورد پیشرفت و WBS | ۳ | هر دو هفته | `[ ]` |
+
+---
+
+## ۱۳.۱۴ تاریخچه نسخه سند
+
+| نسخه | تاریخ | تغییرات | تهیه‌کننده |
+|:---:|:---:|------|------|
+| 1.0 | ۱۴۰۵/۰۹/۳۰ | نسخه اولیه WBS: تجزیه ۶ فاز، ۲۸ بسته کاری، ۷۵ تسک، وابستگی‌ها، برآورد، RACI، ردیابی و تحلیل شکاف | تحلیل‌گر سیستم |
+
+---
+
+## ۱۳.۱۵ نحوه استفاده از این سند
+
+1. **شروع هر فاز:** بسته‌های کاری فاز را از بخش ۱۳.۴ و ۱۳.۵ مرور و پیش‌نیازهای آن‌ها را از بخش ۱۳.۷ تأیید کنید.
+2. **تخصیص کار:** مسئول هر بسته را از ماتریس RACI (بخش ۱۳.۹) تعیین کنید.
+3. **اجرای تسک:** تسک را از پیوست ۱۳.۱۳ بردارید، DoD را از `GIT_COMMIT_CONVENTION.md` رعایت و با پیام کامیت پیشنهادی ثبت کنید.
+4. **به‌روزرسانی وضعیت:** تیک تسک را در `00_PROGRESS_DASHBOARD.md` بزنید و در صورت نیاز وضعیت پیوست ۱۳.۱۳ را هم‌تراز کنید.
+5. **کنترل پیشرفت:** در گزارش هفتگی (PM-01) درصد پیشرفت را بر مبنای نفرروز بسته‌های تکمیل‌شده محاسبه کنید.
+6. **دروازه فاز:** پیش از ورود به فاز بعد، معیارهای جدول ۱۳.۳.۲ را بررسی و صورتجلسه دروازه را ثبت کنید.
+7. **تغییر دامنه:** فقط از مسیر بخش ۱۳.۱۲.۲ و با کامیت مستقل `docs(wbs): apply change request CR-xx` اقدام کنید.
