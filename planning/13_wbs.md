@@ -799,8 +799,8 @@ SoftwareProfile (۳۴۷ نفرروز)
 | `1.4.2` | S0-08 | طراحی قراردادهای API (REST) | ۵ | `feat(scope): design API contracts` | `[ ]` |
 | `1.4.3` | S0-09 | تعیین استراتژی نسخه‌بندی چک‌لیست و مستندات | ۲ | `feat(scope): define versioning strategy` | `[ ]` |
 | `1.5.1` | S0-10 | تهیه و تأیید SRS نهایی | ۴ | `docs(scope): finalize SRS document` | `[ ]` |
-| `1.6.1` | S0-11 | آماده‌سازی محیط توسعه (Dev) شامل Docker | ۳ | `chore(scope): setup dev environment with Docker` | `[ ]` |
-| `1.6.2` | S0-12 | ایجاد مخزن کد (بدون CI/CD) | ۱ | `chore(scope): init git repo (no CI/CD yet)` | `[ ]` |
+| `1.6.1` | S0-11 | آماده‌سازی محیط توسعه (Dev) شامل Docker | ۳ | `chore(scope): setup dev environment with Docker` | `[x]` |
+| `1.6.2` | S0-12 | ایجاد مخزن کد (بدون CI/CD) | ۱ | `chore(scope): init git repo (no CI/CD yet)` | `[x]` |
 
 ### ۱۳.۱۳.۲ فاز یک
 

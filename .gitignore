@@ -1,5 +1,5 @@
 # ============================================
-# .gitignore - سامانه شناسانه نرم‌افزار سازمان
+# .gitignore - سامانه شناسنامه نرم‌افزار سازمان
 # استک: Java 17 + Spring Boot + Angular + PostgreSQL + Docker
 # ============================================
 
@@ -37,7 +37,6 @@ yarn-error.log*
 
 # --- Docker ---
 docker-compose.override.yml
-.dockerignore
 
 # --- IDEs (IntelliJ / VS Code / Eclipse) ---
 .idea/
