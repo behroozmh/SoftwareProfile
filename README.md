@@ -116,24 +116,37 @@ Infrastructure Layer (JPA, PostgreSQL, File Storage in DB, Security)
 - Docker و Docker Compose
 - دسترسی به SSO سازمان (OAuth2 Opaque Token)
 
+### ۰. تنظیم ابزارهای توسعه (ویندوز)
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+. .\scripts\dev-env.ps1
+```
+این اسکریپت JDK 17 و Maven را در نشست جاری PowerShell فعال می‌کند (بدون تغییر دائمی تنظیمات سیستم).
+
 ### ۱. کلون کردن مخزن
 ```bash
 git clone https://github.com/behroozmh/SoftwareProfile.git
 cd SoftwareProfile
 ```
 
-### ۲. اجرای دیتابیس PostgreSQL در Docker
-```bash
-docker-compose up -d postgres
+### ۲. آماده‌سازی متغیرهای محیطی و اجرای PostgreSQL در Docker
+```powershell
+Copy-Item .env.example .env
+# مقدار DB_PASSWORD را در فایل .env تنظیم کنید
+docker compose up -d postgres
+docker compose ps
 ```
+پس از اجرا، PostgreSQL روی `localhost:5432` در دسترس است و داده‌ها در Volume با نام `pgdata` نگهداری می‌شوند.
 
 ### ۳. اجرای بک‌اند
+> ساختار اولیه `backend/` در فاز یک (تسک `B1-00`) ایجاد می‌شود.
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
 ### ۴. اجرای فرانت‌اند
+> ساختار اولیه `frontend/` در فاز دو (تسک `F2-01`) ایجاد می‌شود.
 ```bash
 cd frontend
 npm install

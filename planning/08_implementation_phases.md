@@ -24,7 +24,7 @@
 - [ ] S0-08 طراحی قراردادهای API (REST) → `feat(scope): design API contracts`
 - [ ] S0-09 تعیین استراتژی نسخه‌بندی چک‌لیست و مستندات → `feat(scope): define versioning strategy`
 - [ ] S0-10 تهیه و تأیید SRS نهایی → `docs(scope): finalize SRS document`
-- [ ] S0-11 آماده‌سازی محیط توسعه (Dev) شامل PostgreSQL در Docker → `chore(scope): setup dev environment with Docker`
+- [x] S0-11 آماده‌سازی محیط توسعه (Dev) شامل PostgreSQL در Docker → `chore(scope): setup dev environment with Docker`
 - [ ] S0-12 ایجاد مخزن کد (بدون CI/CD در این فاز) → `chore(scope): init git repo (no CI/CD yet)`
 
 ### خروجی
