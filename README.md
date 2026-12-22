@@ -139,10 +139,16 @@ docker compose ps
 پس از اجرا، PostgreSQL روی `localhost:5432` در دسترس است و داده‌ها در Volume با نام `pgdata` نگهداری می‌شوند.
 
 ### ۳. اجرای بک‌اند
-> ساختار اولیه `backend/` در فاز یک (تسک `B1-00`) ایجاد می‌شود.
-```bash
+> ساختار چندماژولی `backend/` در تسک `B1-00` ایجاد شده و ماژول اجرایی آن `backend/application` است.
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+. .\scripts\dev-env.ps1
 cd backend
-mvn spring-boot:run
+mvn -pl application -am spring-boot:run
+```
+برای اجرای کل استک (PostgreSQL + بک‌اند) در Docker (ایمیج بک‌اند به‌صورت چندمرحله‌ای از سورس Build می‌شود و به Build محلی Maven نیاز ندارد):
+```powershell
+docker compose --profile app up -d --build
 ```
 
 ### ۴. اجرای فرانت‌اند

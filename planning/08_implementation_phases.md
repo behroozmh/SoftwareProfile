@@ -35,7 +35,7 @@ SRS، ERD، قراردادهای API، مدل گردش کار، قالب شنا�
 ## فاز اول: هسته بک‌اند و پایگاه داده (هفته ۴ تا ۱۱ — ۸۳ نفرروز)
 
 ### فعالیت‌ها
-- [ ] B1-00 راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه → `chore(backend): scaffold multi-module project and dev docker compose`
+- [x] B1-00 راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه → `chore(backend): scaffold multi-module project and dev docker compose`
 - [ ] B1-01 پیاده‌سازی ماژول `identity-access` (کاربران، نقش‌ها، SSO) → `feat(identity): implement user, role, and SSO module`
 - [ ] B1-02 پیاده‌سازی ماژول `software-management` (CRUD شناسنامه) → `feat(software): implement software CRUD`
 - [ ] B1-03 اختصاص کد یکتا به هر نرم‌افزار → `feat(software): implement unique software code generation`

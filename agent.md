@@ -4,9 +4,9 @@
 >
 > **قاعده به‌روزرسانی:** پس از هر تسک و کامیت، یک ردیف به بخش «گزارش زمانی» و در صورت نیاز یک ورودی به «تصمیم‌ها» اضافه شود. این فایل هرگز بازنویسی تاریخی نمی‌شود؛ فقط افزوده یا اصلاح توضیحی می‌شود.
 >
-> **آخرین به‌روزرسانی:** ۱۴۰۵/۰۹/۳۰ (۲۰۲۶-۱۲-۲۱) — عامل: OpenCode / DeepSeek V4.1 Flash  
+> **آخرین به‌روزرسانی:** ۱۴۰۵/۱۰/۰۱ (۲۰۲۶-۱۲-۲۲) — عامل: OpenCode / DeepSeek V4.1 Flash  
 >
-> **وضعیت تسک‌های پروژه:** ۲ از ۹۰ تسک خط پایه (۸۰ محصولی + ۱۰ مستمر) انجام شده است: `S0-11` (آماده‌سازی محیط توسعه) و `S0-12` (مخزن کد و `.gitignore`). جمع پیشرفت ۴ از ۳۴۷ نفرروز (حدود ۱٫۲٪) است. تسک‌های `S0-01` تا `S0-10` همچنان منتظر تأیید رسمی تحلیل‌گر/کارفرما هستند و هیچ تسک فاز یک شروع نشده است.
+> **وضعیت تسک‌های پروژه:** ۳ از ۹۰ تسک خط پایه (۸۰ محصولی + ۱۰ مستمر) انجام شده است: `S0-11` (آماده‌سازی محیط توسعه)، `S0-12` (مخزن کد و `.gitignore`) و `B1-00` (اسکلت چندماژولی بک‌اند و Docker Compose توسعه). جمع پیشرفت ۷ از ۳۴۷ نفرروز (حدود ۲٪) است. تسک‌های `S0-01` تا `S0-10` همچنان منتظر تأیید رسمی تحلیل‌گر/کارفرما هستند.
 
 ---
 
@@ -263,6 +263,8 @@ git status --short
 | 1.0 | ۱۴۰۵/۰۹/۳۰ | نسخه اولیه: گزارش کامل جلسه WBS، تصمیم‌ها، اعتبارسنجی و Runbook | `fe10f92` و تکمیل شناسه در کامیت بعدی |
 | 2.0 | ۱۴۰۵/۰۹/۳۰ | افزودن گزارش جلسه دوم: تکمیل خط پایه ۹۰ تسکی، پاک‌سازی اسناد، کامیت‌های مجزا و انتشار | گزارش جلسه دوم در همین فایل |
 | 3.0 | ۱۴۰۵/۰۹/۳۰ | افزودن گزارش جلسه سوم: بستن `S0-11` و `S0-12`، راه‌اندازی PostgreSQL در Docker، اسکریپت محیط توسعه، کامیت و ادغام شاخه | گزارش جلسه سوم در همین فایل |
+| 3.1 | ۱۴۰۵/۰۹/۳۰ | افزودن گزارش شروع فاز یک: اسکلت چندماژولی Maven بک‌اند، اتصال به PostgreSQL و وضعیت `[~]` تسک `B1-00` | گزارش بخش ۱۵ در همین فایل |
+| 3.2 | ۱۴۰۵/۱۰/۰۱ | افزودن گزارش تکمیل `B1-00`: Dockerfile چندمرحله‌ای، تست موفق Build و اجرای Docker Compose توسعه و Health Check | گزارش بخش ۱۶ در همین فایل |
 
 ---
 
@@ -398,4 +400,116 @@ git status --short
 - شاخه کار: `feature/dev-environment` (ایجادشده از `develop` در `7909e7d`).
 - پس از ثبت این گزارش، شاخه به `develop` و سپس `main` ادغام و هر سه شاخه به `origin` push شدند.
 - آماده‌سازی محیط فاز یک (بک‌اند و پایگاه داده) پس از ادغام در شاخه مجزا از `develop` آغاز می‌شود؛ پیش‌نیازهای ابزار (JDK 17، Maven، PostgreSQL در Docker، دسترسی Maven Central) تأیید شده‌اند.
+- `S0-01` تا `S0-10` همچنان باز هستند و برای بستن آن‌ها تأیید رسمی تحلیل‌گر/کارفرما لازم است. شکاف‌های `G-07` و `G-09` نیز همچنان خارج از خط پایه و در انتظار تصمیم کاربر هستند.
+
+---
+
+## ۱۵. گزارش شروع فاز یک — آماده‌سازی محیط بک‌اند (تسک `B1-00` در حال انجام)
+
+> این بخش پس از جلسه سوم اضافه شده و بخش‌های تاریخی ۱ تا ۱۴ دست‌نخورده باقی مانده‌اند.
+
+### ۱۵.۱ درخواست و دامنه
+
+**درخواست (خلاصه):** پس از بستن تسک‌های محیطی و ادغام شاخه، آماده‌سازی محیط برای فاز بعد (فاز یک: هسته بک‌اند و پایگاه داده) شروع شود.
+
+**اقدام انجام‌شده:** شاخه جدید `feature/backend-scaffold` از `develop` ایجاد و اسکلت چندماژولی Maven بک‌اند به‌عنوان بخش اصلی تسک `B1-00` پیاده‌سازی شد. وضعیت `B1-00` در داشبورد، فازها و پیوست WBS به `[~]` تغییر یافت؛ این تسک هنوز بسته نشده و شاخه آن ادغام نشده است.
+
+### ۱۵.۲ ساختار ایجادشده
+
+| مورد | توضیح |
+|------|------|
+| Parent POM | `backend/pom.xml` — Packaging `pom`، وارث `spring-boot-starter-parent` نسخه `3.4.3`، Java 17، ۱۴ ماژول |
+| ماژول‌های دامنه | `common`، `identity-access`، `software-management`، `checklist-management`، `analysis-design`، `architecture-management`، `technology-management`، `infrastructure-management`، `document-management`، `risk-management`، `workflow-management`، `reporting`، `audit-management` |
+| ماژول اجرایی | `application` — Bootstrap اسپرینگ‌بوت با کلاس `SoftwarePortfolioApplication`، وابسته به همه ماژول‌ها، شامل Web، Actuator، Data JPA و درایور PostgreSQL |
+| پیکربندی | `backend/application/src/main/resources/application.yml` — اتصال PostgreSQL، `ddl-auto: validate`، پورت 8080، context-path `/api`، مدیریت multipart |
+| Docker | `backend/Dockerfile` و `backend/.dockerignore`؛ سرویس `backend` در `docker-compose.yml` با Profile `app` و وابستگی به سلامت PostgreSQL |
+| README و محیط | به‌روزرسانی دستور اجرای بک‌اند، افزودن `BACKEND_PORT` به `.env.example` و دستور `docker compose --profile app up -d --build` |
+
+**تصمیم:** ماژول `application` علاوه بر ۱۳ ماژول فهرست‌شده در سند معماری به‌عنوان Bootstrap اجرایی اضافه شد تا Build چندماژولی به یک JAR اجرایی قابل اجرا منتهی شود و وابستگی ماژول‌ها به `common` حفظ شود.
+
+### ۱۵.۳ اعتبارسنجی انجام‌شده
+
+| بررسی | نتیجه |
+|------|:---:|
+| `mvn -f backend/pom.xml -B clean verify` | BUILD SUCCESS برای ۱۵ پروژه Reactor (Parent + ۱۴ ماژول) ✔ |
+| اجرای محلی JAR | `SoftwarePortfolioApplication` روی پورت 8080 و context-path `/api` بالا آمد ✔ |
+| اتصال به PostgreSQL | HikariPool اتصال موفق به PostgreSQL 19.0 برقرار کرد؛ Hibernate EntityManagerFactory مقداردهی شد ✔ |
+| Health Check | `GET http://localhost:8080/api/actuator/health` پاسخ `UP` داد ✔ |
+| اعتبارسنجی Docker Compose | `docker compose config --quiet` و `docker compose --profile app config --quiet` موفق ✔ |
+| Build ایمیج Docker | به‌دلیل خطای 403 رجیستری Docker Hub برای `eclipse-temurin:17-jdk-alpine` در این محیط تست نشد؛ سرویس `backend` در وضعیت `[~]` باقی ماند |
+
+### ۱۵.۴ کامیت و وضعیت شاخه
+
+| # | کامیت | پیام | فایل‌ها | نتیجه |
+|:---:|:---:|------|------|------|
+| ۱ | `4eb0447` | `chore(backend): scaffold multi-module project and dev docker compose` | `backend/**`، `docker-compose.yml`، `.env.example`، `README.md`، `planning/00_PROGRESS_DASHBOARD.md`، `planning/08_implementation_phases.md`، `planning/13_wbs.md` | ایجاد اسکلت چندماژولی، اتصال به PostgreSQL، سرویس Docker اختیاری و علامت‌گذاری `B1-00` به‌صورت `[~]` |
+| ۲ | کامیت ثبت گزارش | `docs(agent): record backend environment preparation start` | `agent.md` | همین بخش و به‌روزرسانی وضعیت بالای فایل |
+
+- شاخه: `feature/backend-scaffold` (ایجادشده از `develop` در `24c29fa`).
+- شاخه به `origin` push شد اما عمداً به `develop`/`main` ادغام نشد؛ ادغام پس از تکمیل `B1-00` (تست Build ایمیج Docker و تأیید) انجام می‌شود.
+- گام بعدی برای بستن `B1-00`: دسترسی به رجیستری معتبر Docker یا آینه داخلی برای Build ایمیج بک‌اند، اجرای `docker compose --profile app up -d --build` و تست سلامت کانتینر، سپس تغییر وضعیت به `[x]`، کامیت نهایی، ادغام شاخه و به‌روزرسانی `agent.md`.
+
+---
+
+## ۱۶. گزارش تکمیل `B1-00` — Build ایمیج چندمرحله‌ای و تأیید Docker Compose توسعه
+
+> این بخش پس از بخش ۱۵ اضافه شده و بخش‌های تاریخی ۱ تا ۱۵ دست‌نخورده باقی مانده‌اند.
+
+### ۱۶.۱ درخواست و دامنه
+
+**درخواست (خلاصه):** کار ناتمام را از جایی که متوقف شده ادامه بده (شروع کار).
+
+**اقدام انجام‌شده:** مانع رجیستری Docker Hub در این محیط با استفاده از آینه `registry.docker.ir` دور زده شد و ایمیج‌های پایه (`maven:3.9-eclipse-temurin-17-alpine`، `eclipse-temurin:17-jre-alpine` و `postgres:15`) از آینه دریافت و به‌صورت محلی Tag شدند. سپس `backend/Dockerfile` به Build چندمرحله‌ای ارتقا یافت تا ایمیج بک‌اند مستقیماً از سورس ساخته شود و به Build محلی Maven نیاز نداشته باشد. پس از Build موفق ایمیج، کل استک توسعه با Docker Compose بالا آمد و Health Check پاسخ `UP` داد؛ در نتیجه `B1-00` بسته شد.
+
+### ۱۶.۲ تغییرات و تصمیم‌های فنی
+
+| مورد | نتیجه |
+|------|------|
+| Dockerfile | تبدیل به دو مرحله: مرحله `build` با `maven:3.9-eclipse-temurin-17-alpine` و اجرای `mvn -B -DskipTests package`؛ مرحله اجرا با `eclipse-temurin:17-jre-alpine` و کپی `application-*.jar` |
+| `.dockerignore` | افزودن `**/target` برای جلوگیری از ارسال خروجی‌های Build میزبان به Context و تضمین Build از سورس تمیز |
+| README | به‌روزرسانی توضیح Build ایمیج بک‌اند: ایمیج چندمرحله‌ای از سورس ساخته می‌شود و به Build محلی Maven نیاز ندارد |
+| محدودیت محیط Docker | Docker Desktop نسخه 4.19.0 در این سیستم فاقد افزونه Compose v2 بود؛ فرمان‌های Compose با `docker-compose-v1.exe` نسخه 1.29.2 اجرا شدند |
+| موتور Docker | موتور WSL در این سیستم کار نمی‌کرد؛ Docker Desktop با Backend هایپر-وی (`wslEngineEnabled: false` در `%APPDATA%\Docker\settings.json`) راه‌اندازی شد (Server 23.0.5، Linux) |
+| آینه رجیستری | Docker Hub مستقیم خطای 403 (`RBAC: access denied`) می‌دهد؛ ایمیج‌ها از `registry.docker.ir/library/...` دریافت و با نام‌های استاندارد Compose محلی Tag شدند |
+| `.env` محلی | از روی `.env.example` ساخته شد (توسط `.gitignore` نادیده گرفته می‌شود و کامیت نشد) |
+
+### ۱۶.۳ اعتبارسنجی انجام‌شده
+
+| بررسی | روش | نتیجه |
+|------|------|:---:|
+| Build چندماژولی Maven | `mvn -f backend/pom.xml -B clean verify` با JDK 17 | BUILD SUCCESS برای ۱۵ پروژه Reactor ✔ |
+| Build مرحله `build` ایمیج | `docker build --target build -t softwareprofile-backend-build:test ./backend` | موفق؛ JAR اجرایی در ایمیج ساخته شد ✔ |
+| Build کامل ایمیج بک‌اند | `docker-compose-v1.exe --profile app up -d --build` | مرحله `build` از کش و مرحله اجرا با `eclipse-temurin:17-jre-alpine` ساخته شد ✔ |
+| اعتبارسنجی Compose | `docker-compose-v1.exe config --quiet` و `--profile app config --quiet` | هر دو با کد خروج ۰ ✔ |
+| وضعیت کانتینرها | `docker ps` | `softwareprofile-postgres` در وضعیت Healthy و `softwareprofile-backend` در وضعیت Up ✔ |
+| اتصال به PostgreSQL | `psql` داخل کانتینر PostgreSQL | PostgreSQL 15.20 (Debian) پاسخ داد ✔ |
+| Health Check کانتینر بک‌اند | `GET http://localhost:8080/api/actuator/health` | پاسخ `{"status":"UP"}` ✔ |
+| لاگ راه‌اندازی بک‌اند | `docker logs softwareprofile-backend` | Spring Boot 3.4.3 با Java 17.0.21.1، Repository scan و اتصال Hikari موفق ✔ |
+
+### ۱۶.۴ وضعیت تسک‌ها و پیشرفت
+
+| فاز | قبل | بعد | نفرروز انجام‌شده |
+|------|:---:|:---:|:---:|
+| فاز صفر | ۲ / ۱۲ | ۲ / ۱۲ (`S0-11`، `S0-12`) | ۴ از ۴۱ |
+| فاز اول | ۰ / ۱۸ | ۱ / ۱۸ (`B1-00`) | ۳ از ۸۳ |
+| جمع محصولی | ۲ / ۸۰ | ۳ / ۸۰ | ۷ از ۳۱۵ |
+| کل خط پایه | ۲ / ۹۰ | ۳ / ۹۰ (حدود ۳٪ تسک؛ ۲٪ نفرروز) | ۷ از ۳۴۷ |
+
+### ۱۶.۵ گزارش کامیت‌های جلسه چهارم (شاخه `feature/backend-scaffold`)
+
+| # | کامیت | پیام | فایل‌ها | نتیجه |
+|:---:|:---:|------|------|------|
+| ۱ | `4eb0447` | `chore(backend): scaffold multi-module project and dev docker compose` | `backend/**`، `docker-compose.yml`، `.env.example`، `README.md`، اسناد برنامه‌ریزی | ایجاد اسکلت چندماژولی و علامت‌گذاری `B1-00` به‌صورت `[~]` (جلسه قبل) |
+| ۲ | `8571f36` | `docs(agent): record backend environment preparation start` | `agent.md` | ثبت گزارش شروع فاز یک (جلسه قبل) |
+| ۳ | `6f9092e` | `fix(backend): build backend image in multi-stage Docker build` | `backend/Dockerfile`، `backend/.dockerignore`، `README.md` | Build چندمرحله‌ای ایمیج بک‌اند و حذف `target` از Context |
+| ۴ | `dac0aba` | `docs(planning): close B1-00 after docker compose verification` | `planning/00_PROGRESS_DASHBOARD.md`، `planning/08_implementation_phases.md`، `planning/13_wbs.md` | تغییر وضعیت `B1-00` به `[x]` و به‌روزرسانی پیشرفت به ۳/۹۰ و ۷/۳۴۷ |
+| ۵ | کامیت ثبت گزارش | `docs(agent): record backend scaffold completion session` | `agent.md` | همین بخش، به‌روزرسانی وضعیت بالای فایل و تاریخچه |
+
+> شناسه کامیت ۵ عمداً در جدول نیست؛ یک کامیت نمی‌تواند شناسه خود را در محتوای خود داشته باشد.
+
+### ۱۶.۶ وضعیت شاخه‌ها و انتشار
+
+- شاخه کار: `feature/backend-scaffold` (ایجادشده از `develop` در `24c29fa`).
+- پس از ثبت این گزارش، شاخه به `develop` و سپس `main` ادغام و هر سه شاخه به `origin` push شدند.
+- گام بعدی: شروع تسک بعدی فاز یک (`B1-01` مطابق ترتیب WBS/داشبورد) در شاخه مجزا از `develop` پس از هم‌ترازی شاخه‌ها.
 - `S0-01` تا `S0-10` همچنان باز هستند و برای بستن آن‌ها تأیید رسمی تحلیل‌گر/کارفرما لازم است. شکاف‌های `G-07` و `G-09` نیز همچنان خارج از خط پایه و در انتظار تصمیم کاربر هستند.
