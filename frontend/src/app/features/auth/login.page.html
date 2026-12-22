@@ -1,0 +1,66 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark">SP</div>
+      <div>
+        <h1>SoftwareProfile</h1>
+        <p>سامانه شناسنامه و مدیریت دارایی‌های نرم‌افزاری سازمان</p>
+      </div>
+    </div>
+
+    @if (devMode) {
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="submitDevLogin()" novalidate>
+        <div class="form-field">
+          <label for="username">نام کاربری آزمایشی</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            placeholder="مثلاً dev-admin"
+            [attr.aria-invalid]="form.controls.username.touched && form.controls.username.invalid"
+          />
+          @if (form.controls.username.touched && form.controls.username.invalid) {
+            <small class="field-error">نام کاربری الزامی است و حداکثر ۱۰۰ نویسه می‌تواند باشد.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="roles">نقش‌های کاربر</label>
+          <select id="roles" formControlName="roles">
+            @for (role of roles; track role) {
+              <option [value]="role">{{ roleLabels[role] || role }} ({{ role }})</option>
+            }
+          </select>
+          <small class="field-hint">در حالت توسعه، نقش‌ها از طریق هدر X-Dev-Roles شبیه‌سازی می‌شوند.</small>
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-error" role="alert">{{ error() }}</div>
+        }
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+          {{ loading() ? 'در حال ورود...' : 'ورود به سامانه' }}
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>یا</span></div>
+    }
+
+    <button type="button" class="btn btn-outline btn-block" (click)="loginWithSso()">
+      ورود از طریق SSO سازمانی (OAuth2 Opaque Token)
+    </button>
+
+    <p class="auth-note">
+      @if (devMode) {
+        حالت توسعه فعال است؛ در محیط تولید احراز هویت از طریق سرویس SSO سازمان انجام می‌شود.
+      } @else {
+        برای ورود، به سرویس احراز هویت مرکزی سازمان هدایت می‌شوید.
+      }
+    </p>
+
+    @if (error() && !devMode) {
+      <div class="alert alert-error" role="alert">{{ error() }}</div>
+    }
+  </div>
+</section>

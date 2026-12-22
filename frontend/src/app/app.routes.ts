@@ -1,0 +1,30 @@
+import { Routes } from '@angular/router';
+import { authGuard, guestGuard } from './core/guards/auth.guard';
+import { ShellComponent } from './layout/shell.component';
+
+export const routes: Routes = [
+  {
+    path: 'login',
+    title: 'ورود | SoftwareProfile',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/login.page').then((m) => m.LoginPage),
+  },
+  {
+    path: '',
+    component: ShellComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      {
+        path: 'dashboard',
+        loadChildren: () => import('./features/dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
+      },
+      {
+        path: 'forbidden',
+        title: 'دسترسی غیرمجاز | SoftwareProfile',
+        loadComponent: () => import('./features/errors/forbidden.page').then((m) => m.ForbiddenPage),
+      },
+    ],
+  },
+  { path: '**', redirectTo: 'dashboard' },
+];
