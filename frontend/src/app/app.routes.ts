@@ -10,6 +10,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/login.page').then((m) => m.LoginPage),
   },
   {
+    path: 'auth/callback',
+    title: 'ورود از طریق SSO | SoftwareProfile',
+    loadComponent: () => import('./features/auth/auth-callback.page').then((m) => m.AuthCallbackPage),
+  },
+  {
     path: '',
     component: ShellComponent,
     canActivate: [authGuard],
