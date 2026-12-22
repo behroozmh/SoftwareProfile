@@ -1,0 +1,1200 @@
+{
+  "info": {
+    "name": "SoftwareProfile — Phase 1 Backend",
+    "description": "مجموعه درخواست‌های فاز یک بک‌اند (شناسنامه، فناوری، زیرساخت، مستندات، audit، چک‌لیست پویا و تحلیل و طراحی). در حالت توسعه هدرهای X-Dev-User و X-Dev-Roles ارسال می‌شوند و در حالت تولید توکن opaque در متغیر token قرار می‌گیرد.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "softwareId", "value": "" },
+    { "key": "softwareId2", "value": "" },
+    { "key": "versionId", "value": "" },
+    { "key": "technologyId", "value": "" },
+    { "key": "environmentId", "value": "" },
+    { "key": "serverId", "value": "" },
+    { "key": "documentId", "value": "" },
+    { "key": "templateId", "value": "" },
+    { "key": "templateVersion1Id", "value": "" },
+    { "key": "questionBooleanId", "value": "" },
+    { "key": "questionChoiceId", "value": "" },
+    { "key": "instanceId", "value": "" },
+    { "key": "responseId", "value": "" },
+    { "key": "evidenceId", "value": "" },
+    { "key": "aliceId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "Login (dev mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"dev-admin\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/users/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has roles', () => pm.expect(pm.response.json().data.roles).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/users"
+          }
+        },
+        {
+          "name": "List roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/roles"
+          }
+        },
+        {
+          "name": "Create role",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"AUDITOR\",\n  \"nameFa\": \"ممیز\",\n  \"description\": \"نقش ممیزی\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/roles"
+          }
+        },
+        {
+          "name": "Grant software access",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grants\": [\n    { \"userId\": \"{{aliceId}}\", \"accessLevel\": \"WRITE\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}/access"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Software",
+      "item": [
+        {
+          "name": "Create software",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameFa\": \"سامانه مدیریت اسناد\",\n  \"nameEn\": \"Document Management System\",\n  \"description\": \"سامانه نمونه برای تست API\",\n  \"ownerUnit\": \"واحد فناوری اطلاعات\",\n  \"productOwner\": \"مالک محصول\",\n  \"projectManager\": \"مدیر پروژه\",\n  \"technicalManager\": \"مدیر فنی\",\n  \"productionTeam\": \"تیم استقرار\",\n  \"startDate\": \"2026-01-01\",\n  \"goLiveDate\": \"2026-06-01\",\n  \"lifecycleStatus\": \"در حال توسعه\",\n  \"importanceLevel\": \"HIGH\",\n  \"sensitivityLevel\": \"MEDIUM\",\n  \"businessGroup\": \"فناوری\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/software"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json().data;",
+                  "pm.collectionVariables.set('softwareId', data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create second software",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameFa\": \"سامانه پشتیبانی\",\n  \"nameEn\": \"Support System\",\n  \"ownerUnit\": \"واحد پشتیبانی\",\n  \"lifecycleStatus\": \"پیشنهادی\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/software"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json().data;",
+                  "pm.collectionVariables.set('softwareId2', data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List software",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/software?name=&ownerUnit=&lifecycleStatus=&page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "software"],
+              "query": [
+                { "key": "name", "value": "" },
+                { "key": "ownerUnit", "value": "" },
+                { "key": "lifecycleStatus", "value": "" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has pagination', () => pm.expect(pm.response.json().pagination).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get software",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}"
+          }
+        },
+        {
+          "name": "Update software",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameFa\": \"سامانه مدیریت اسناد (ویرایش‌شده)\",\n  \"nameEn\": \"Document Management System\",\n  \"ownerUnit\": \"واحد اسناد\",\n  \"lifecycleStatus\": \"عملیاتی\",\n  \"importanceLevel\": \"HIGH\",\n  \"sensitivityLevel\": \"HIGH\",\n  \"businessGroup\": \"فناوری\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add software version",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"versionNumber\": \"1.0.0\",\n  \"releaseDate\": \"2026-12-22\",\n  \"changesSummary\": \"نسخه اولیه\",\n  \"lifecycleStatus\": \"در حال توسعه\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}/versions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('versionId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List software versions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}/versions"
+          }
+        },
+        {
+          "name": "Get software audit",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}/audit"
+          }
+        },
+        {
+          "name": "Delete software (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ADMIN" }
+            ],
+            "url": "{{baseUrl}}/v1/software/{{softwareId2}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technology",
+      "item": [
+        {
+          "name": "Create technology",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Spring Boot\",\n  \"category\": \"framework\",\n  \"recommendedVersion\": \"3.4.3\",\n  \"supportStatus\": \"supported\",\n  \"endOfSupportDate\": \"2028-12-31\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/technology/catalog"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('technologyId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List technology catalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/technology/catalog?name=&category=",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "technology", "catalog"],
+              "query": [
+                { "key": "name", "value": "" },
+                { "key": "category", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get technology",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/technology/catalog/{{technologyId}}"
+          }
+        },
+        {
+          "name": "Update technology",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Spring Boot\",\n  \"category\": \"framework\",\n  \"recommendedVersion\": \"3.5.0\",\n  \"supportStatus\": \"supported\",\n  \"endOfSupportDate\": \"2029-12-31\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/technology/catalog/{{technologyId}}"
+          }
+        },
+        {
+          "name": "Assign technology to software",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technologyId\": \"{{technologyId}}\",\n  \"versionUsed\": \"3.4.3\",\n  \"usageDescription\": \"فریم‌ورک اصلی بک‌اند\",\n  \"targetUpgradeVersion\": \"3.5.0\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}/technologies"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List software technologies",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/software/{{softwareId}}/technologies"
+          }
+        },
+        {
+          "name": "Delete technology (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "url": "{{baseUrl}}/v1/technology/catalog/{{technologyId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Infrastructure",
+      "item": [
+        {
+          "name": "Create environment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"softwareId\": \"{{softwareId}}\",\n  \"environmentName\": \"تولید\",\n  \"environmentType\": \"PRODUCTION\",\n  \"deploymentMethod\": \"Docker\",\n  \"serviceStatus\": \"فعال\",\n  \"description\": \"محیط تولید\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/infrastructure/environments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('environmentId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create server",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hostname\": \"app-prod-01\",\n  \"ipAddress\": \"10.0.0.10\",\n  \"cpu\": \"8 vCPU\",\n  \"ram\": \"16GB\",\n  \"storage\": \"200GB\",\n  \"operatingSystem\": \"Ubuntu 22.04\",\n  \"port\": 443,\n  \"domain\": \"app.example.ir\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/infrastructure/servers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('serverId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Link server to environment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serverId\": \"{{serverId}}\",\n  \"roleInEnvironment\": \"application\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/infrastructure/environments/{{environmentId}}/servers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create database",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"softwareId\": \"{{softwareId}}\",\n  \"dbName\": \"portfolio_prod\",\n  \"dbType\": \"PostgreSQL\",\n  \"dbVersion\": \"17\",\n  \"serverId\": \"{{serverId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/infrastructure/databases"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create API",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ARCHITECT" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"softwareId\": \"{{softwareId}}\",\n  \"apiName\": \"Portfolio API\",\n  \"direction\": \"OUT\",\n  \"protocol\": \"REST\",\n  \"endpoint\": \"https://api.example.ir/v1\",\n  \"description\": \"API اصلی\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/infrastructure/apis"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get software infrastructure",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/infrastructure/{{softwareId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "Upload document",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" },
+                { "key": "softwareId", "type": "text", "value": "{{softwareId}}" },
+                { "key": "title", "type": "text", "value": "سند نیازمندی‌ها" },
+                { "key": "documentType", "type": "text", "value": "REQUIREMENT" }
+              ]
+            },
+            "url": "{{baseUrl}}/v1/documents/upload"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('documentId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/documents?softwareId={{softwareId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "documents"],
+              "query": [
+                { "key": "softwareId", "value": "{{softwareId}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add document version",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/v1/documents/{{documentId}}/versions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List document versions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/documents/{{documentId}}/versions"
+          }
+        },
+        {
+          "name": "Download latest document",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/documents/{{documentId}}/download"
+          }
+        },
+        {
+          "name": "Download document version 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "dev-admin" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/documents/{{documentId}}/download?version=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "documents", "{{documentId}}", "download"],
+              "query": [
+                { "key": "version", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Approve document",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "X-Dev-User", "value": "qa-manager" },
+              { "key": "X-Dev-Roles", "value": "QA_MANAGER" }
+            ],
+            "url": "{{baseUrl}}/v1/documents/{{documentId}}/approve"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Checklist",
+      "item": [
+        {
+          "name": "Create checklist template",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"چک‌لیست تحلیل و طراحی\",\n  \"description\": \"نسخه اول\",\n  \"categories\": [\n    {\n      \"code\": \"RE\",\n      \"title\": \"تحلیل نیازمندی‌ها\",\n      \"displayOrder\": 0,\n      \"questions\": [\n        {\n          \"questionText\": \"آیا نیازمندی‌ها مستند شده‌اند؟\",\n          \"answerType\": \"boolean\",\n          \"isRequired\": true,\n          \"weight\": 2,\n          \"displayOrder\": 0\n        },\n        {\n          \"questionText\": \"میزان پوشش نیازمندی‌ها\",\n          \"answerType\": \"choice\",\n          \"isRequired\": true,\n          \"weight\": 1,\n          \"displayOrder\": 1,\n          \"options\": [\n            { \"optionText\": \"کامل\", \"score\": 100, \"displayOrder\": 0 },\n            { \"optionText\": \"ناقص\", \"score\": 50, \"displayOrder\": 1 },\n            { \"optionText\": \"بدون پوشش\", \"score\": 0, \"displayOrder\": 2 }\n          ]\n        }\n      ]\n    },\n    {\n      \"code\": \"SE\",\n      \"title\": \"طراحی امنیت\",\n      \"displayOrder\": 1,\n      \"questions\": [\n        {\n          \"questionText\": \"آیا تست نفوذ انجام شده است؟\",\n          \"answerType\": \"number\",\n          \"isRequired\": false,\n          \"weight\": 1,\n          \"displayOrder\": 0\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/v1/checklist/templates"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json().data;",
+                  "pm.collectionVariables.set('templateId', data.id);",
+                  "pm.collectionVariables.set('templateVersion1Id', data.templateVersionId);",
+                  "pm.collectionVariables.set('questionBooleanId', data.categories[0].questions[0].id);",
+                  "pm.collectionVariables.set('questionChoiceId', data.categories[0].questions[1].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List checklist templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/checklist/templates?page=0&size=20"
+          }
+        },
+        {
+          "name": "Get checklist template (active version)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/checklist/templates/{{templateId}}"
+          }
+        },
+        {
+          "name": "Create template version 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"نسخه دوم — بازبینی سالانه\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/checklist/templates/{{templateId}}/versions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('version 2', () => pm.expect(pm.response.json().data.versionNumber).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List template versions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/checklist/templates/{{templateId}}/versions"
+          }
+        },
+        {
+          "name": "Create checklist instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"softwareId\": \"{{softwareId}}\",\n  \"templateVersionId\": \"{{templateVersion1Id}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/checklist/instances"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('instanceId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List software checklist instances",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/checklist/instances?softwareId={{softwareId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "checklist", "instances"],
+              "query": [
+                { "key": "softwareId", "value": "{{softwareId}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Answer boolean question",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": \"{{questionBooleanId}}\",\n  \"answerText\": \"بله\",\n  \"status\": \"تکمیل شده\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/checklist/instances/{{instanceId}}/responses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('responseId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Answer choice question",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": \"{{questionChoiceId}}\",\n  \"answerText\": \"ناقص\",\n  \"status\": \"تکمیل شده\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/checklist/instances/{{instanceId}}/responses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List responses",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/checklist/instances/{{instanceId}}/responses"
+          }
+        },
+        {
+          "name": "Upload evidence",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" },
+                { "key": "description", "type": "text", "value": "مدرک پاسخ" }
+              ]
+            },
+            "url": "{{baseUrl}}/v1/checklist/responses/{{responseId}}/evidence"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('evidenceId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Download evidence",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/checklist/evidence/{{evidenceId}}/download"
+          }
+        },
+        {
+          "name": "Get checklist score",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/checklist/instances/{{instanceId}}/score"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('category scores present', () => pm.expect(pm.response.json().data.categoryScores).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analysis & Design",
+      "item": [
+        {
+          "name": "Get analysis overview (11 categories)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": "{{baseUrl}}/v1/analysis/{{softwareId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('11 categories', () => pm.expect(pm.response.json().data.sections).to.have.lengthOf(11));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update BA category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"شرح کامل شناخت کسب‌وکار، اهداف و فرآیندهای اصلی\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/analysis/{{softwareId}}/BA"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Link document to BA category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Dev-User", "value": "analyst" },
+              { "key": "X-Dev-Roles", "value": "ANALYST" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"BA\",\n  \"documentId\": \"{{documentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/analysis/{{softwareId}}/documents"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Audit & Docs",
+      "item": [
+        {
+          "name": "Search audit log",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Dev-User", "value": "viewer" },
+              { "key": "X-Dev-Roles", "value": "VIEWER" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/audit?entityType=&entityId=&changedBy=&page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "audit"],
+              "query": [
+                { "key": "entityType", "value": "" },
+                { "key": "entityId", "value": "" },
+                { "key": "changedBy", "value": "" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/health"
+          }
+        },
+        {
+          "name": "OpenAPI JSON",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v3/api-docs"
+          }
+        }
+      ]
+    }
+  ]
+}
