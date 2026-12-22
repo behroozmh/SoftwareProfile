@@ -1,12 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { DashboardService } from '../../core/services/dashboard.service';
 import { DashboardMetrics } from '../../core/models/dashboard.model';
 import { LifecycleCount } from '../../core/models/dashboard.model';
 import { JalaliDatePipe } from '../../shared/pipes/jalali-date.pipe';
+import { takeUntil } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-page',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [JalaliDatePipe],
   template: `
     <section class="page-header">
@@ -55,8 +58,9 @@ import { JalaliDatePipe } from '../../shared/pipes/jalali-date.pipe';
     </section>
   `,
 })
-export class DashboardPage {
+export class DashboardPage implements OnInit, OnDestroy {
   private readonly dashboardService = inject(DashboardService);
+  private readonly destroy$ = new Subject<void>();
 
   totalSoftware = 0;
   operationalSoftware = 0;
@@ -67,7 +71,7 @@ export class DashboardPage {
   recentSoftware: any[] = [];
 
   ngOnInit() {
-    this.dashboardService.loadMetrics().subscribe({
+    this.dashboardService.loadMetrics().pipe(takeUntil(this.destroy$)).subscribe({
       next: (metrics: DashboardMetrics) => {
         this.totalSoftware = metrics.totalSoftware;
         this.operationalSoftware = metrics.operationalSoftware;
@@ -78,5 +82,10 @@ export class DashboardPage {
         this.recentSoftware = metrics.recentSoftware;
       },
     });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
