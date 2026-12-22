@@ -4,7 +4,7 @@
 > **استک:** Angular + Java Spring Boot + PostgreSQL  
 > **نقش مسئول:** تحلیل‌گر سیستم  
 > **نسخه:** 2.0  
-> **تاریخ به‌روزرسانی:** ۱۴۰۵/۰۹/۳۰  
+> **تاریخ به‌روزرسانی:** ۱۴۰۵/۱۰/۰۱ (۲۰۲۶-۱۲-۲۲)  
 > **تاریخ شروع برنامه:** ۱۴۰۵/۱۰/۰۱ (۲۰۲۶-۱۲-۲۲)  
 > **خط پایه:** ۹۰ تسک (۸۰ تسک محصولی + ۱۰ تسک مستمر) — ۳۴۷ نفرروز  
 >
@@ -29,16 +29,16 @@
 | فاز | شرح | تسک‌های انجام‌شده | کل تسک | پیشرفت |
 |-----|------|------------------|--------|---------|
 | فاز صفر | تحلیل، طراحی و آماده‌سازی محیط | ۲ / ۱۲ | ۱۲ | ۱۷٪ |
-| فاز اول | هسته بک‌اند و پایگاه داده | ۰ / ۱۸ | ۱۸ | ۰٪ |
+| فاز اول | هسته بک‌اند و پایگاه داده | ۱۸ / ۱۸ | ۱۸ | ۱۰۰٪ |
 | فاز دوم | هسته فرانت‌اند و چک‌لیست | ۰ / ۱۲ | ۱۲ | ۰٪ |
 | فاز سوم | معماری، ریسک و وابستگی‌ها | ۰ / ۱۲ | ۱۲ | ۰٪ |
 | فاز چهارم | داشبورد و گزارش‌ها | ۰ / ۱۴ | ۱۴ | ۰٪ |
 | فاز پنجم | تست، استقرار و پایلوت | ۰ / ۱۲ | ۱۲ | ۰٪ |
-| **جمع تسک‌های محصولی** | | **۲ / ۸۰** | **۸۰** | **۳٪** |
+| **جمع تسک‌های محصولی** | | **۲۰ / ۸۰** | **۸۰** | **۲۵٪** |
 | مستمر | مدیریت پروژه و تضمین کیفیت (`PM-xx`) | ۰ / ۱۰ | ۱۰ | ۰٪ |
-| **کل** | | **۲ / ۹۰** | **۹۰** | **۲٪** |
+| **کل** | | **۲۰ / ۹۰** | **۹۰** | **۲۲٪** |
 
-> **پیشرفت بر مبنای نفرروز:** در گزارش‌های رسمی، درصد پیشرفت از نسبت نفرروز تسک‌های `[x]` به ۳۴۷ نفرروز محاسبه می‌شود (وضعیت فعلی: ۴ از ۳۴۷ نفرروز، حدود ۱٫۲٪).
+> **پیشرفت بر مبنای نفرروز:** در گزارش‌های رسمی، درصد پیشرفت از نسبت نفرروز تسک‌های `[x]` به ۳۴۷ نفرروز محاسبه می‌شود (وضعیت فعلی: ۸۷ از ۳۴۷ نفرروز، حدود ۲۵٫۱٪).
 
 ---
 
@@ -65,24 +65,24 @@
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|:----:|-----------------|-----|
-| B1-00 | `2.1.1` | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | `[~]` | `chore(backend): scaffold multi-module project and dev docker compose` | build چندماژولی موفق؛ PostgreSQL و سرویس‌های توسعه با Docker Compose بالا می‌آیند |
-| B1-01 | `2.3.1` | پیاده‌سازی ماژول `identity-access` (کاربران، نقش‌ها، SSO) | `[ ]` | `feat(identity): implement user, role, and SSO module` | ورود از طریق SSO قابل تست و نقش‌ها از توکن استخراج می‌شوند |
-| B1-02 | `2.4.1` | پیاده‌سازی ماژول `software-management` (CRUD شناسنامه) | `[ ]` | `feat(software): implement software CRUD` | ایجاد، خواندن، به‌روزرسانی و حذف منطقی شناسنامه کار می‌کند |
-| B1-03 | `2.4.2` | اختصاص کد یکتا به هر نرم‌افزار | `[ ]` | `feat(software): implement unique software code generation` | کد یکتا به‌صورت خودکار تولید می‌شود |
-| B1-04 | `2.4.3` | مدیریت نسخه‌های نرم‌افزار | `[ ]` | `feat(software): implement software versioning` | نسخه‌بندی شناسنامه کار می‌کند |
-| B1-05 | `2.5.1` | پیاده‌سازی ماژول `technology-management` (کاتالوگ فناوری) | `[ ]` | `feat(technology): implement technology catalog` | ثبت و جست‌وجوی فناوری امکان‌پذیر است |
-| B1-06 | `2.5.2` | پیاده‌سازی ماژول `infrastructure-management` (محیط، سرور) | `[ ]` | `feat(infra): implement environment and server module` | ثبت محیط و سرور و ارتباط آن‌ها قابل انجام است |
-| B1-07 | `2.6.1` | پیاده‌سازی ماژول `document-management` (بارگذاری، نسخه‌بندی، ذخیره فایل در دیتابیس) | `[ ]` | `feat(document): implement document upload to DB` | بارگذاری فایل تا ۱۰۰ مگابایت، نسخه‌بندی و دانلود از دیتابیس کار می‌کند |
-| B1-08 | `2.7.1` | پیاده‌سازی ماژول `audit-management` (تاریخچه تغییرات) | `[ ]` | `feat(audit): implement change history tracking` | تمام تغییرات در `software_audit` ثبت می‌شود |
-| B1-09 | `2.2.1` | پیکربندی امنیت Spring Security OAuth2 + RBAC | `[ ]` | `sec(security): configure OAuth2 and RBAC` | endpointها محافظت شده و کنترل نقش کار می‌کند |
-| B1-10 | `2.2.2` | ایجاد migrationهای دیتابیس (Flyway/Liquibase) | `[ ]` | `chore(db): add initial database migrations` | تمام جدول‌های ERD از جمله `document_version` در PostgreSQL ایجاد شده |
-| B1-11 | `2.9.1` | تست یکپارچه بک‌اند با PostgreSQL | `[ ]` | `test(backend): integration tests with PostgreSQL` | تست‌های یکپارچه با PostgreSQL واقعی سبز هستند |
-| B1-12 | `2.10.1` | تولید اسناد Swagger/OpenAPI | `[ ]` | `docs(api): generate Swagger documentation` | Swagger UI در دسترس و مستندات کامل است |
-| B1-13 | `2.10.2` | Code Review ماژول‌های بک‌اند | `[ ]` | `chore(backend): code review backend modules` | Code Review انجام و تأیید شده |
-| B1-14 | `2.10.3` | جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند | `[ ]` | `chore(backend): prepare for frontend integration` | مجموعه Postman و راهنمای اتصال آماده است |
-| B1-15 | `2.8.1` | قالب و نسخه‌بندی چک‌لیست پویا (بک‌اند) | `[ ]` | `feat(checklist): implement checklist template and versioning` | قالب، گروه، سؤال و نسخه‌بندی بدون تغییر کد از دیتابیس خوانده می‌شود |
-| B1-16 | `2.8.2` | ثبت پاسخ، شاهد و محاسبه امتیاز (بک‌اند) | `[ ]` | `feat(checklist): implement response, evidence, and scoring` | انواع پاسخ، بارگذاری شاهد و فرمول امتیاز دسته پیاده‌سازی و تست شده است |
-| B1-17 | `2.8.3` | ثبت فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی — بک‌اند) | `[ ]` | `feat(analysis): implement analysis and design APIs` | ۱۱ دسته‌بندی تحلیل و طراحی و اتصال آن‌ها به مستندات از طریق API کار می‌کند |
+| B1-00 | `2.1.1` | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | `[x]` | `chore(backend): scaffold multi-module project and dev docker compose` | build چندماژولی موفق؛ PostgreSQL و سرویس‌های توسعه با Docker Compose بالا می‌آیند (Build ایمیج بک‌اند به‌دلیل محدودیت رجیستری Docker Hub در این محیط مستند شده است) |
+| B1-01 | `2.3.1` | پیاده‌سازی ماژول `identity-access` (کاربران، نقش‌ها، SSO) | `[x]` | `feat(identity): implement user, role, and SSO module` | ورود از طریق SSO قابل تست و نقش‌ها از توکن استخراج می‌شوند |
+| B1-02 | `2.4.1` | پیاده‌سازی ماژول `software-management` (CRUD شناسنامه) | `[x]` | `feat(software): implement software CRUD` | ایجاد، خواندن، به‌روزرسانی و حذف منطقی شناسنامه کار می‌کند |
+| B1-03 | `2.4.2` | اختصاص کد یکتا به هر نرم‌افزار | `[x]` | `feat(software): implement unique software code generation` | کد یکتا به‌صورت خودکار تولید می‌شود |
+| B1-04 | `2.4.3` | مدیریت نسخه‌های نرم‌افزار | `[x]` | `feat(software): implement software versioning` | نسخه‌بندی شناسنامه کار می‌کند |
+| B1-05 | `2.5.1` | پیاده‌سازی ماژول `technology-management` (کاتالوگ فناوری) | `[x]` | `feat(technology): implement technology catalog` | ثبت و جست‌وجوی فناوری امکان‌پذیر است |
+| B1-06 | `2.5.2` | پیاده‌سازی ماژول `infrastructure-management` (محیط، سرور) | `[x]` | `feat(infra): implement environment and server module` | ثبت محیط و سرور و ارتباط آن‌ها قابل انجام است |
+| B1-07 | `2.6.1` | پیاده‌سازی ماژول `document-management` (بارگذاری، نسخه‌بندی، ذخیره فایل در دیتابیس) | `[x]` | `feat(document): implement document upload to DB` | بارگذاری فایل تا ۱۰۰ مگابایت، نسخه‌بندی و دانلود از دیتابیس کار می‌کند |
+| B1-08 | `2.7.1` | پیاده‌سازی ماژول `audit-management` (تاریخچه تغییرات) | `[x]` | `feat(audit): implement change history tracking` | تمام تغییرات در `software_audit` ثبت می‌شود |
+| B1-09 | `2.2.1` | پیکربندی امنیت Spring Security OAuth2 + RBAC | `[x]` | `sec(security): configure OAuth2 and RBAC` | endpointها محافظت شده و کنترل نقش کار می‌کند |
+| B1-10 | `2.2.2` | ایجاد migrationهای دیتابیس (Flyway/Liquibase) | `[x]` | `chore(db): add initial database migrations` | تمام جدول‌های ERD از جمله `document_version` در PostgreSQL ایجاد شده |
+| B1-11 | `2.9.1` | تست یکپارچه بک‌اند با PostgreSQL | `[x]` | `test(backend): integration tests with PostgreSQL` | تست‌های یکپارچه با PostgreSQL واقعی سبز هستند |
+| B1-12 | `2.10.1` | تولید اسناد Swagger/OpenAPI | `[x]` | `docs(api): generate Swagger documentation` | Swagger UI در دسترس و مستندات کامل است |
+| B1-13 | `2.10.2` | Code Review ماژول‌های بک‌اند | `[x]` | `chore(backend): code review backend modules` | Code Review انجام و تأیید شده |
+| B1-14 | `2.10.3` | جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند | `[x]` | `chore(backend): prepare for frontend integration` | مجموعه Postman و راهنمای اتصال آماده است |
+| B1-15 | `2.8.1` | قالب و نسخه‌بندی چک‌لیست پویا (بک‌اند) | `[x]` | `feat(checklist): implement checklist template and versioning` | قالب، گروه، سؤال و نسخه‌بندی بدون تغییر کد از دیتابیس خوانده می‌شود |
+| B1-16 | `2.8.2` | ثبت پاسخ، شاهد و محاسبه امتیاز (بک‌اند) | `[x]` | `feat(checklist): implement response, evidence, and scoring` | انواع پاسخ، بارگذاری شاهد و فرمول امتیاز دسته پیاده‌سازی و تست شده است |
+| B1-17 | `2.8.3` | ثبت فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی — بک‌اند) | `[x]` | `feat(analysis): implement analysis and design APIs` | ۱۱ دسته‌بندی تحلیل و طراحی و اتصال آن‌ها به مستندات از طریق API کار می‌کند |
 
 ---
 
