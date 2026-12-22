@@ -807,23 +807,23 @@ SoftwareProfile (۳۴۷ نفرروز)
 | کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
 |:---:|:---:|------|:---:|------|:---:|
 | `2.1.1` | B1-00 | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | ۳ | `chore(backend): scaffold multi-module project and dev docker compose` | `[x]` |
-| `2.2.1` | B1-09 | پیکربندی امنیت Spring Security OAuth2 + RBAC | ۵ | `sec(security): configure OAuth2 and RBAC` | `[ ]` |
-| `2.2.2` | B1-10 | ایجاد migrationهای دیتابیس (Flyway/Liquibase) | ۴ | `chore(db): add initial database migrations` | `[ ]` |
-| `2.3.1` | B1-01 | پیاده‌سازی ماژول identity-access (کاربران، نقش‌ها، SSO) | ۸ | `feat(identity): implement user, role, and SSO module` | `[ ]` |
-| `2.4.1` | B1-02 | پیاده‌سازی ماژول software-management (CRUD شناسنامه) | ۶ | `feat(software): implement software CRUD` | `[ ]` |
-| `2.4.2` | B1-03 | اختصاص کد یکتا به هر نرم‌افزار | ۳ | `feat(software): implement unique software code generation` | `[ ]` |
-| `2.4.3` | B1-04 | مدیریت نسخه‌های نرم‌افزار | ۵ | `feat(software): implement software versioning` | `[ ]` |
-| `2.5.1` | B1-05 | پیاده‌سازی ماژول technology-management | ۴ | `feat(technology): implement technology catalog` | `[ ]` |
-| `2.5.2` | B1-06 | پیاده‌سازی ماژول infrastructure-management | ۴ | `feat(infra): implement environment and server module` | `[ ]` |
-| `2.6.1` | B1-07 | پیاده‌سازی ماژول document-management (ذخیره فایل در دیتابیس) | ۸ | `feat(document): implement document upload to DB` | `[ ]` |
-| `2.7.1` | B1-08 | پیاده‌سازی ماژول audit-management | ۴ | `feat(audit): implement change history tracking` | `[ ]` |
-| `2.8.1` | B1-15 | قالب و نسخه‌بندی چک‌لیست پویا | ۷ | `feat(checklist): implement checklist template and versioning` | `[ ]` |
-| `2.8.2` | B1-16 | ثبت پاسخ، شاهد و محاسبه امتیاز | ۵ | `feat(checklist): implement response, evidence, and scoring` | `[ ]` |
-| `2.8.3` | B1-17 | ثبت فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی) | ۴ | `feat(analysis): implement analysis and design APIs` | `[ ]` |
-| `2.9.1` | B1-11 | تست یکپارچه بک‌اند با PostgreSQL | ۶ | `test(backend): integration tests with PostgreSQL` | `[ ]` |
-| `2.10.1` | B1-12 | تولید اسناد Swagger/OpenAPI | ۲ | `docs(api): generate Swagger documentation` | `[ ]` |
-| `2.10.2` | B1-13 | Code Review ماژول‌های بک‌اند | ۳ | `chore(backend): code review backend modules` | `[ ]` |
-| `2.10.3` | B1-14 | جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند | ۲ | `chore(backend): prepare for frontend integration` | `[ ]` |
+| `2.2.1` | B1-09 | پیکربندی امنیت Spring Security OAuth2 + RBAC | ۵ | `sec(security): configure OAuth2 and RBAC` | `[x]` |
+| `2.2.2` | B1-10 | ایجاد migrationهای دیتابیس (Flyway/Liquibase) | ۴ | `chore(db): add initial database migrations` | `[x]` |
+| `2.3.1` | B1-01 | پیاده‌سازی ماژول identity-access (کاربران، نقش‌ها، SSO) | ۸ | `feat(identity): implement user, role, and SSO module` | `[x]` |
+| `2.4.1` | B1-02 | پیاده‌سازی ماژول software-management (CRUD شناسنامه) | ۶ | `feat(software): implement software CRUD` | `[x]` |
+| `2.4.2` | B1-03 | اختصاص کد یکتا به هر نرم‌افزار | ۳ | `feat(software): implement unique software code generation` | `[x]` |
+| `2.4.3` | B1-04 | مدیریت نسخه‌های نرم‌افزار | ۵ | `feat(software): implement software versioning` | `[x]` |
+| `2.5.1` | B1-05 | پیاده‌سازی ماژول technology-management | ۴ | `feat(technology): implement technology catalog` | `[x]` |
+| `2.5.2` | B1-06 | پیاده‌سازی ماژول infrastructure-management | ۴ | `feat(infra): implement environment and server module` | `[x]` |
+| `2.6.1` | B1-07 | پیاده‌سازی ماژول document-management (ذخیره فایل در دیتابیس) | ۸ | `feat(document): implement document upload to DB` | `[x]` |
+| `2.7.1` | B1-08 | پیاده‌سازی ماژول audit-management | ۴ | `feat(audit): implement change history tracking` | `[x]` |
+| `2.8.1` | B1-15 | قالب و نسخه‌بندی چک‌لیست پویا | ۷ | `feat(checklist): implement checklist template and versioning` | `[x]` |
+| `2.8.2` | B1-16 | ثبت پاسخ، شاهد و محاسبه امتیاز | ۵ | `feat(checklist): implement response, evidence, and scoring` | `[x]` |
+| `2.8.3` | B1-17 | ثبت فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی) | ۴ | `feat(analysis): implement analysis and design APIs` | `[x]` |
+| `2.9.1` | B1-11 | تست یکپارچه بک‌اند با PostgreSQL | ۶ | `test(backend): integration tests with PostgreSQL` | `[x]` |
+| `2.10.1` | B1-12 | تولید اسناد Swagger/OpenAPI | ۲ | `docs(api): generate Swagger documentation` | `[x]` |
+| `2.10.2` | B1-13 | Code Review ماژول‌های بک‌اند | ۳ | `chore(backend): code review backend modules` | `[x]` |
+| `2.10.3` | B1-14 | جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند | ۲ | `chore(backend): prepare for frontend integration` | `[x]` |
 
 ### ۱۳.۱۳.۳ فاز دو
 
