@@ -13,6 +13,7 @@ param(
 if (-not $JavaHome) {
     $javaPatterns = @(
         'D:\apps\java\jdk-17*',
+        'D:\app\java\jdk-17*',
         'C:\Program Files\Java\jdk-17*',
         'C:\Program Files\Eclipse Adoptium\jdk-17*',
         'C:\Program Files\Microsoft\jdk-17*'
@@ -26,7 +27,10 @@ if (-not $JavaHome) {
     }
 }
 if (-not $JavaHome -and $env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME 'bin\java.exe'))) {
-    $JavaHome = $env:JAVA_HOME
+    $javaVersionOutput = & (Join-Path $env:JAVA_HOME 'bin\java.exe') -version 2>&1 | Out-String
+    if ($javaVersionOutput -match 'version "17\.') {
+        $JavaHome = $env:JAVA_HOME
+    }
 }
 if (-not $JavaHome) {
     throw 'JDK 17 not found. Set JAVA_HOME to a JDK 17 installation or pass -JavaHome.'
@@ -35,6 +39,7 @@ if (-not $JavaHome) {
 if (-not $MavenHome) {
     $mavenCandidates = @(
         'D:\apps\apache-maven',
+        'D:\app\apache-maven',
         'C:\Program Files\Apache\maven',
         'C:\Program Files\Apache\apache-maven',
         'C:\apache-maven'
