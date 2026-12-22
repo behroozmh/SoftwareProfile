@@ -29,6 +29,10 @@ export const routes: Routes = [
         loadChildren: () => import('./features/software/software.routes').then((m) => m.SOFTWARE_ROUTES),
       },
       {
+        path: 'checklist',
+        loadChildren: () => import('./features/checklist/checklist.routes').then((m) => m.CHECKLIST_ROUTES),
+      },
+      {
         path: 'forbidden',
         title: 'دسترسی غیرمجاز | SoftwareProfile',
         loadComponent: () => import('./features/errors/forbidden.page').then((m) => m.ForbiddenPage),

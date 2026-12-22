@@ -1,0 +1,119 @@
+<section class="page-header">
+  <div>
+    <h1>ساختار قالب چک‌لیست</h1>
+    @if (template(); as detail) {
+      <p>
+        {{ detail.title }} — نسخه {{ detail.versionNumber }} — {{ detail.categories.length }} دسته و
+        {{ totalQuestions() }} سؤال
+      </p>
+    }
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline" routerLink="/checklist/templates">بازگشت به قالب‌ها</a>
+    <a class="btn btn-outline" routerLink="/checklist/instances">چک‌لیست‌های نرم‌افزارها</a>
+    @if (canManage() && template()) {
+      <button type="button" class="btn btn-primary" [disabled]="creatingVersion()" (click)="createVersion()">
+        {{ creatingVersion() ? 'در حال ایجاد نسخه...' : 'ایجاد نسخه جدید قالب' }}
+      </button>
+    }
+  </div>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <app-loading label="در حال بارگذاری ساختار قالب..." />
+} @else if (template(); as detail) {
+  <section class="page-card">
+    <div class="card-header">
+      <div>
+        <h2>{{ detail.title }}</h2>
+        <p class="muted">{{ detail.description || 'توضیحی برای این قالب ثبت نشده است.' }}</p>
+      </div>
+      <span class="badge" [class.badge-success]="detail.isActive !== false" [class.badge-danger]="detail.isActive === false">
+        {{ detail.isActive === false ? 'غیرفعال' : 'فعال' }}
+      </span>
+    </div>
+
+    @if (versions().length > 0) {
+      <div class="version-strip" aria-label="تاریخچه نسخه‌های قالب">
+        @for (version of versions(); track version.id) {
+          <span class="version-chip" [class.active]="version.isActive">
+            نسخه {{ version.versionNumber }}
+            @if (version.isActive) {
+              (فعال)
+            }
+            — {{ version.createdDate | jalaliDate }}
+          </span>
+        }
+      </div>
+    }
+  </section>
+
+  @if (detail.categories.length === 0) {
+    <section class="page-card">
+      <app-empty-state
+        title="این قالب هیچ دسته‌بندی‌ای ندارد"
+        description="ساختار قالب از پایگاه داده خوانده می‌شود؛ برای این نسخه دسته‌ای ثبت نشده است."
+      />
+    </section>
+  } @else {
+    @for (category of detail.categories; track category.id) {
+      <section class="page-card category-card">
+        <div class="card-header">
+          <div>
+            <h2>
+              @if (category.code) {
+                <span class="inline-code">{{ category.code }}</span>
+              }
+              {{ category.title }}
+            </h2>
+            <p class="muted">{{ category.description || 'بدون توضیح' }}</p>
+          </div>
+          <span class="badge badge-info">{{ category.questions.length }} سؤال</span>
+        </div>
+
+        @if (category.questions.length === 0) {
+          <p class="muted">سؤالی برای این دسته ثبت نشده است.</p>
+        } @else {
+          <div class="question-list">
+            @for (question of category.questions; track question.id; let qi = $index) {
+              <article class="question-card">
+                <div class="question-head">
+                  <strong>{{ qi + 1 }}. {{ question.questionText }}</strong>
+                  <div class="question-meta">
+                    <span class="badge badge-neutral">{{ answerTypeLabel(question.answerType) }}</span>
+                    <span class="badge" [class.badge-danger]="question.isRequired" [class.badge-neutral]="!question.isRequired">
+                      {{ question.isRequired ? 'اجباری' : 'اختیاری' }}
+                    </span>
+                    <span class="badge badge-info">وزن: {{ question.weight ?? 1 }}</span>
+                  </div>
+                </div>
+                <div class="question-details">
+                  @if (question.acceptanceCriteria) {
+                    <p><strong>معیار پذیرش:</strong> {{ question.acceptanceCriteria }}</p>
+                  }
+                  @if (question.responsibleRole) {
+                    <p><strong>نقش مسئول:</strong> {{ roleLabel(question.responsibleRole) }}</p>
+                  }
+                  @if (question.options.length > 0) {
+                    <div class="option-list">
+                      @for (option of question.options; track option.id) {
+                        <span class="option-chip">
+                          {{ option.optionText }}
+                          <small>امتیاز: {{ option.score ?? '—' }}</small>
+                        </span>
+                      }
+                    </div>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  }
+}
