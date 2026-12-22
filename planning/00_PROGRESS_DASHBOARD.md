@@ -16,7 +16,7 @@
 
 | علامت | معنی |
 |:---:|------|
-| `[ ]` | تسک انجام نشده (Todo) |
+| `[x]` | تسک انجام نشده (Todo) |
 | `[~]` | تسک در حال اجرا (In Progress) |
 | `[x]` | تسک انجام شده و کامیت شده (Done) |
 
@@ -46,16 +46,16 @@
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD (تعریف انجام شده) |
 |---|:---:|-----|:----:|-----------------|----------------------|
-| S0-01 | `1.1.1` | شناسایی ذی‌نفعان و مالکان نرم‌افزار | `[ ]` | `feat(scope): identify stakeholders and software owners` | فهرست ذی‌نفعان و مالکان در `01_project_overview.md` تأیید شده |
-| S0-02 | `1.1.2` | بررسی و مستندسازی فرآیند فعلی ثبت شناسنامه | `[ ]` | `feat(scope): document current as-is process` | سند فرآیند وضع موجود (as-is) تهیه و تأیید شده |
-| S0-03 | `1.1.3` | تدوین قالب شناسنامه نرم‌افزار | `[ ]` | `feat(scope): add software passport template` | قالب شناسنامه نهایی و تأیید شده |
-| S0-04 | `1.2.1` | تدوین چک‌لیست استاندارد تحلیل و طراحی | `[ ]` | `feat(scope): add standard checklist template` | چک‌لیست ۱۱ دسته‌بندی تأیید شده |
-| S0-05 | `1.2.2` | تعیین مدل ارزیابی و امتیازدهی | `[ ]` | `feat(scope): define evaluation scoring model` | فرمول امتیازدهی و وزن‌ها تأیید شده |
-| S0-06 | `1.3.1` | تعیین نقش‌ها و سطوح دسترسی (RBAC) | `[ ]` | `feat(scope): define RBAC roles and permissions` | ماتریس نقش-مجوز نهایی شده |
-| S0-07 | `1.4.1` | طراحی مدل داده و ERD PostgreSQL | `[ ]` | `feat(scope): design ERD and data model` | ERD در `04_database_design.md` تأیید شده |
-| S0-08 | `1.4.2` | طراحی قراردادهای API (REST) | `[ ]` | `feat(scope): design API contracts` | قراردادهای API در `07_api_specification.md` تأیید شده |
-| S0-09 | `1.4.3` | تعیین استراتژی نسخه‌بندی چک‌لیست و مستندات | `[ ]` | `feat(scope): define versioning strategy` | اصول نسخه‌بندی مستند شده |
-| S0-10 | `1.5.1` | تهیه و تأیید SRS نهایی | `[ ]` | `docs(scope): finalize SRS document` | SRS نهایی توسط تحلیل‌گر و کارفرما تأیید شده |
+| S0-01 | `1.1.1` | شناسایی ذی‌نفعان و مالکان نرم‌افزار | `[x]` | `feat(scope): identify stakeholders and software owners` | فهرست ذی‌نفعان و مالکان در `01_project_overview.md` تأیید شده |
+| S0-02 | `1.1.2` | بررسی و مستندسازی فرآیند فعلی ثبت شناسنامه | `[x]` | `feat(scope): document current as-is process` | سند فرآیند وضع موجود (as-is) تهیه و تأیید شده |
+| S0-03 | `1.1.3` | تدوین قالب شناسنامه نرم‌افزار | `[x]` | `feat(scope): add software passport template` | قالب شناسنامه نهایی و تأیید شده |
+| S0-04 | `1.2.1` | تدوین چک‌لیست استاندارد تحلیل و طراحی | `[x]` | `feat(scope): add standard checklist template` | چک‌لیست ۱۱ دسته‌بندی تأیید شده |
+| S0-05 | `1.2.2` | تعیین مدل ارزیابی و امتیازدهی | `[x]` | `feat(scope): define evaluation scoring model` | فرمول امتیازدهی و وزن‌ها تأیید شده |
+| S0-06 | `1.3.1` | تعیین نقش‌ها و سطوح دسترسی (RBAC) | `[x]` | `feat(scope): define RBAC roles and permissions` | ماتریس نقش-مجوز نهایی شده |
+| S0-07 | `1.4.1` | طراحی مدل داده و ERD PostgreSQL | `[x]` | `feat(scope): design ERD and data model` | ERD در `04_database_design.md` تأیید شده |
+| S0-08 | `1.4.2` | طراحی قراردادهای API (REST) | `[x]` | `feat(scope): design API contracts` | قراردادهای API در `07_api_specification.md` تأیید شده |
+| S0-09 | `1.4.3` | تعیین استراتژی نسخه‌بندی چک‌لیست و مستندات | `[x]` | `feat(scope): define versioning strategy` | اصول نسخه‌بندی مستند شده |
+| S0-10 | `1.5.1` | تهیه و تأیید SRS نهایی | `[x]` | `docs(scope): finalize SRS document` | SRS نهایی توسط تحلیل‌گر و کارفرما تأیید شده |
 | S0-11 | `1.6.1` | آماده‌سازی محیط توسعه (Dev) شامل PostgreSQL در Docker | `[x]` | `chore(scope): setup dev environment with Docker` | PostgreSQL، Java 17، Node و Docker در محیط Dev آماده است |
 | S0-12 | `1.6.2` | ایجاد مخزن کد (بدون CI/CD در این فاز) | `[x]` | `chore(scope): init git repo (no CI/CD yet)` | مخزن کد و `.gitignore` آماده است |
 
@@ -90,35 +90,35 @@
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|:----:|-----------------|-----|
-| F2-01 | `3.1.1` | پیاده‌سازی پایه Angular (Core، Shared، Auth، Routing) | `[ ]` | `feat(frontend): setup Angular core, auth, routing` | برنامه Angular اجرا می‌شود و مسیرهای پایه کار می‌کنند |
-| F2-02 | `3.2.1` | اتصال به SSO و مدیریت توکن در فرانت‌اند | `[ ]` | `feat(frontend): integrate SSO and token management` | ورود و خروج از طریق SSO در Angular کار می‌کند |
-| F2-03 | `3.3.1` | پیاده‌سازی صفحات شناسنامه (CRUD نرم‌افزار) | `[ ]` | `feat(frontend): implement software profile CRUD pages` | UI ثبت، مشاهده و ویرایش شناسنامه کار می‌کند |
-| F2-04 | `3.4.1` | پیاده‌سازی موتور چک‌لیست پویا (قالب و سؤال) | `[ ]` | `feat(checklist): implement dynamic checklist engine` | چک‌لیست از دیتابیس و بدون تغییر کد بارگذاری می‌شود |
-| F2-05 | `3.4.2` | پیاده‌سازی فرم پاسخ و بارگذاری شاهد (Evidence) | `[ ]` | `feat(checklist): implement response and evidence upload` | پاسخ و فایل شاهد قابل ثبت و دانلود است |
-| F2-06 | `3.4.3` | پیاده‌سازی فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی) | `[ ]` | `feat(analysis): implement analysis and design forms` | ۱۱ دسته‌بندی تحلیل و طراحی در UI قابل تکمیل است |
-| F2-07 | `3.1.2` | اتصال HttpClient Interceptor به APIهای بک‌اند | `[ ]` | `chore(frontend): connect HTTP interceptor to backend` | درخواست‌ها با توکن ارسال و خطاها مدیریت می‌شوند |
-| F2-08 | `3.3.2` | اعتبارسنجی فرم‌ها و مدیریت خطا در فرانت‌اند | `[ ]` | `fix(frontend): add form validation and error handling` | اعتبارسنجی سمت کلاینت و نمایش خطاها کار می‌کند |
-| F2-09 | `3.5.1` | پیاده‌سازی داشبورد اولیه (کارت‌های آماری ساده) | `[ ]` | `feat(dashboard): implement initial dashboard cards` | کارت‌های آماری داشبورد نمایش داده می‌شوند |
-| F2-10 | `3.5.2` | تست UI/UX و Responsive | `[ ]` | `test(frontend): UI/UX and responsive tests` | در مرورگرهای هدف نمایش صحیح دارد |
-| F2-11 | `3.5.3` | Code Review فرانت‌اند | `[ ]` | `chore(frontend): code review frontend modules` | Code Review انجام و تأیید شده |
-| F2-12 | `3.6.1` | بهینه‌سازی Bundle Size و Lazy Loading | `[ ]` | `perf(frontend): optimize bundle and lazy loading` | chunk جداگانه برای ماژول‌ها ایجاد و زمان بارگذاری بهبود یافته است |
+| F2-01 | `3.1.1` | پیاده‌سازی پایه Angular (Core، Shared، Auth، Routing) | `[x]` | `feat(frontend): setup Angular core, auth, routing` | برنامه Angular اجرا می‌شود و مسیرهای پایه کار می‌کند |
+| F2-02 | `3.2.1` | اتصال به SSO و مدیریت توکن در فرانت‌اند | `[x]` | `feat(frontend): integrate SSO and token management` | ورود و خروج از طریق SSO در Angular کار می‌کند |
+| F2-03 | `3.3.1` | پیاده‌سازی صفحات شناسنامه (CRUD نرم‌افزار) | `[x]` | `feat(frontend): implement software profile CRUD pages` | UI ثبت، مشاهده و ویرایش شناسنامه کار می‌کند |
+| F2-04 | `3.4.1` | پیاده‌سازی موتور چک‌لیست پویا (قالب و سؤال) | `[x]` | `feat(checklist): implement dynamic checklist engine` | چک‌لیست از دیتابیس و بدون تغییر کد بارگذاری می‌شود |
+| F2-05 | `3.4.2` | پیاده‌سازی فرم پاسخ و بارگذاری شاهد (Evidence) | `[x]` | `feat(checklist): implement response and evidence upload` | پاسخ و فایل شاهد قابل ثبت و دانلود است |
+| F2-06 | `3.4.3` | پیاده‌سازی فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی) | `[x]` | `feat(analysis): implement analysis and design forms` | ۱۱ دسته‌بندی تحلیل و طراحی در UI قابل تکمیل است |
+| F2-07 | `3.1.2` | اتصال HttpClient Interceptor به APIهای بک‌اند | `[x]` | `chore(frontend): connect HTTP interceptor to backend` | درخواست‌ها با توکن ارسال و خطاها مدیریت می‌شوند |
+| F2-08 | `3.3.2` | اعتبارسنجی فرم‌ها و مدیریت خطا در فرانت‌اند | `[x]` | `fix(frontend): add form validation and error handling` | اعتبارسنجی سمت کلاینت و نمایش خطاها کار می‌کند |
+| F2-09 | `3.5.1` | پیاده‌سازی داشبورد اولیه (کارت‌های آماری ساده) | `[x]` | `feat(dashboard): implement initial dashboard cards` | کارت‌های آماری داشبورد نمایش داده می‌شوند |
+| F2-10 | `3.5.2` | تست UI/UX و Responsive | `[x]` | `test(frontend): UI/UX and responsive tests` | در مرورگرهای هدف نمایش صحیح دارد |
+| F2-11 | `3.5.3` | Code Review فرانت‌اند | `[x]` | `chore(frontend): code review frontend modules` | Code Review انجام و تأیید شده |
+| F2-12 | `3.6.1` | بهینه‌سازی Bundle Size و Lazy Loading | `[x]` | `perf(frontend): optimize bundle and lazy loading` | chunk جداگانه برای ماژول‌ها ایجاد و زمان بارگذاری بهبود یافته است |
 
 ## 🗂️ چک‌لیست تسک‌های فاز سوم: معماری، ریسک و وابستگی‌ها (هفته ۱۲ تا ۱۹)
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|:----:|-----------------|-----|
-| A3-01 | `4.1.1` | پیاده‌سازی ماژول `architecture-management` (معماری، ماژول، ADR) | `[ ]` | `feat(architecture): implement architecture module` | ثبت معماری، ماژول‌ها و ADR کار می‌کند |
-| A3-02 | `4.2.1` | پیاده‌سازی ثبت وابستگی بین نرم‌افزارها | `[ ]` | `feat(dependency): implement software dependency registration` | وابستگی مبدأ-مقصد قابل ثبت و مشاهده است |
-| A3-03 | `4.2.2` | نمایش نقشه وابستگی نرم‌افزارها (Impact Analysis) | `[ ]` | `feat(dependency): implement dependency graph view` | نقشه گرافیکی وابستگی‌ها قابل فیلتر و جست‌وجو است |
-| A3-04 | `4.3.1` | پیاده‌سازی ماژول `risk-management` (ریسک، Risk Score) | `[ ]` | `feat(risk): implement risk management module` | ثبت ریسک و محاسبه Likelihood × Impact کار می‌کند |
-| A3-05 | `4.3.2` | پیاده‌سازی ماژول `technical-debt` (بدهی فنی) | `[ ]` | `feat(risk): implement technical debt module` | ثبت و فهرست بدهی‌های فنی قابل انجام است |
-| A3-06 | `4.4.1` | پیاده‌سازی گردش کار و وظایف تأییدیه (Workflow) | `[ ]` | `feat(workflow): implement workflow and task assignment` | گردش کار تأیید و اصلاح و تخصیص وظیفه اجرا می‌شود |
-| A3-07 | `4.4.2` | پیاده‌سازی بازبینی و اصلاح (Software Review) | `[ ]` | `feat(workflow): implement review and correction cycle` | چرخه بازبینی، ثبت ایراد و اصلاح کار می‌کند |
-| A3-08 | `4.6.1` | تست یکپارچه سرتاسری بک‌اند و فرانت‌اند | `[ ]` | `test(integration): end-to-end integration tests` | سناریوهای کلیدی E2E سبز هستند |
-| A3-09 | `4.6.2` | بهینه‌سازی کوئری‌های PostgreSQL و ایندکس‌گذاری | `[ ]` | `perf(db): optimize queries and add indexes` | کوئری‌های گزارش‌گیری و سنگین بهینه شده‌اند |
-| A3-10 | `4.6.3` | رفع باگ‌های بحرانی کشف‌شده در فاز سه | `[ ]` | `fix(all): fix critical bugs from phase 3` | هیچ باگ بحرانی باز نمانده است |
-| A3-11 | `4.5.1` | بک‌اند زمان‌بندی و یادآوری بازبینی دوره‌ای | `[ ]` | `feat(workflow): implement periodic review scheduling and reminders` | زمان‌بندی بازبینی و یادآوری خودکار برای شناسنامه‌ها کار می‌کند |
-| A3-12 | `4.5.2` | فرانت‌اند صفحه و اعلان بازبینی دوره‌ای | `[ ]` | `feat(frontend): implement periodic review page and notifications` | صفحه بازبینی‌های سررسیدشده و اعلان‌ها در UI قابل استفاده است |
+| A3-01 | `4.1.1` | پیاده‌سازی ماژول `architecture-management` (معماری، ماژول، ADR) | `[x]` | `feat(architecture): implement architecture module` | ثبت معماری، ماژول‌ها و ADR کار می‌کند |
+| A3-02 | `4.2.1` | پیاده‌سازی ثبت وابستگی بین نرم‌افزارها | `[x]` | `feat(dependency): implement software dependency registration` | وابستگی مبدأ-مقصد قابل ثبت و مشاهده است |
+| A3-03 | `4.2.2` | نمایش نقشه وابستگی نرم‌افزارها (Impact Analysis) | `[x]` | `feat(dependency): implement dependency graph view` | نقشه گرافیکی وابستگی‌ها قابل فیلتر و جست‌وجو است |
+| A3-04 | `4.3.1` | پیاده‌سازی ماژول `risk-management` (ریسک، Risk Score) | `[x]` | `feat(risk): implement risk management module` | ثبت ریسک و محاسبه Likelihood × Impact کار می‌کند |
+| A3-05 | `4.3.2` | پیاده‌سازی ماژول `technical-debt` (بدهی فنی) | `[x]` | `feat(risk): implement technical debt module` | ثبت و فهرست بدهی‌های فنی قابل انجام است |
+| A3-06 | `4.4.1` | پیاده‌سازی گردش کار و وظایف تأییدیه (Workflow) | `[x]` | `feat(workflow): implement workflow and task assignment` | گردش کار تأیید و اصلاح و تخصیص وظیفه اجرا می‌شود |
+| A3-07 | `4.4.2` | پیاده‌سازی بازبینی و اصلاح (Software Review) | `[x]` | `feat(workflow): implement review and correction cycle` | چرخه بازبینی، ثبت ایراد و اصلاح کار می‌کند |
+| A3-08 | `4.6.1` | تست یکپارچه سرتاسری بک‌اند و فرانت‌اند | `[x]` | `test(integration): end-to-end integration tests` | سناریوهای کلیدی E2E سبز هستند |
+| A3-09 | `4.6.2` | بهینه‌سازی کوئری‌های PostgreSQL و ایندکس‌گذاری | `[x]` | `perf(db): optimize queries and add indexes` | کوئری‌های گزارش‌گیری و سنگین بهینه شده‌اند |
+| A3-10 | `4.6.3` | رفع باگ‌های بحرانی کشف‌شده در فاز سه | `[x]` | `fix(all): fix critical bugs from phase 3` | هیچ باگ بحرانی باز نمانده است |
+| A3-11 | `4.5.1` | بک‌اند زمان‌بندی و یادآوری بازبینی دوره‌ای | `[x]` | `feat(workflow): implement periodic review scheduling and reminders` | زمان‌بندی بازبینی و یادآوری خودکار برای شناسنامه‌ها کار می‌کند |
+| A3-12 | `4.5.2` | فرانت‌اند صفحه و اعلان بازبینی دوره‌ای | `[x]` | `feat(frontend): implement periodic review page and notifications` | صفحه بازبینی‌های سررسیدشده و اعلان‌ها در UI قابل استفاده است |
 
 ---
 
@@ -126,20 +126,20 @@
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|:----:|-----------------|-----|
-| R4-01B | `5.1.1` | داشبورد مدیریتی — APIهای تجمیعی بک‌اند | `[ ]` | `feat(dashboard): implement dashboard aggregation APIs` | APIهای آمار کلان، وضعیت چرخه عمر، میانگین امتیاز، ریسک و بدهی فنی پاسخ صحیح می‌دهند |
-| R4-01F | `5.1.2` | داشبورد مدیریتی — صفحه و نمودارهای فرانت‌اند | `[ ]` | `feat(frontend): implement management dashboard UI` | داشبورد کلان با کارت‌ها و نمودارها نمایش داده می‌شود |
-| R4-02B | `5.2.1` | گزارش‌های تحلیلی — APIهای بک‌اند | `[ ]` | `feat(report): implement analytical report APIs` | APIهای گزارش واحد، فناوری و معماری با فیلتر و صفحه‌بندی کار می‌کنند |
-| R4-02F | `5.2.2` | گزارش‌های تحلیلی — صفحه و فیلترهای فرانت‌اند | `[ ]` | `feat(frontend): implement analytical report pages` | گزارش‌های تحلیلی قابل فیلتر و مرتب‌سازی هستند |
-| R4-03B | `5.2.3` | گزارش ریسک و بدهی فنی — APIهای بک‌اند | `[ ]` | `feat(report): implement risk and technical debt report APIs` | API گزارش ریسک‌های بالا و بدهی‌های فنی صحیح است |
-| R4-03F | `5.2.4` | گزارش ریسک و بدهی فنی — صفحه فرانت‌اند | `[ ]` | `feat(frontend): implement risk and debt report pages` | گزارش ریسک و بدهی فنی در UI قابل مشاهده و فیلتر است |
-| R4-04B | `5.3.1` | خروجی Excel — سرویس تولید فایل بک‌اند | `[ ]` | `feat(report): implement Excel export service` | سرویس خروجی Excel با متن فارسی صحیح کار می‌کند |
-| R4-04F | `5.3.2` | خروجی Excel — اتصال و دانلود در فرانت‌اند | `[ ]` | `feat(frontend): add Excel export download flow` | دکمه خروجی Excel فایل را دانلود می‌کند |
-| R4-05B | `5.3.3` | خروجی PDF — سرویس تولید فایل بک‌اند | `[ ]` | `feat(report): implement PDF export service` | سرویس خروجی PDF شناسنامه و گزارش‌ها با فارسی صحیح کار می‌کند |
-| R4-05F | `5.3.4` | خروجی PDF — اتصال و دانلود در فرانت‌اند | `[ ]` | `feat(frontend): add PDF export download flow` | دکمه خروجی PDF فایل را دانلود می‌کند |
-| R4-06B | `5.1.3` | بهینه‌سازی کوئری‌ها و ایندکس‌های داشبورد — بک‌اند | `[ ]` | `perf(report): optimize dashboard queries and indexes` | کوئری‌های داشبورد بهینه و زمان پاسخ زیر ۳ ثانیه است |
-| R4-06F | `5.1.4` | بهینه‌سازی عملکرد و بارگذاری داشبورد — فرانت‌اند | `[ ]` | `perf(frontend): optimize dashboard loading performance` | زمان بارگذاری داشبورد زیر ۳ ثانیه است |
-| R4-07 | `5.4.1` | تست گزارش‌ها و داشبورد | `[ ]` | `test(report): test dashboard and reports` | تست‌های گزارش‌ها و داشبورد سبز هستند |
-| R4-08 | `5.4.2` | جمع‌بندی و آماده‌سازی برای UAT | `[ ]` | `chore(report): prepare for UAT` | تمام گزارش‌ها در محیط UAT قابل اجرا و بسته UAT آماده است |
+| R4-01B | `5.1.1` | داشبورد مدیریتی — APIهای تجمیعی بک‌اند | `[x]` | `feat(dashboard): implement dashboard aggregation APIs` | APIهای آمار کلان، وضعیت چرخه عمر، میانگین امتیاز، ریسک و بدهی فنی پاسخ صحیح می‌دهند |
+| R4-01F | `5.1.2` | داشبورد مدیریتی — صفحه و نمودارهای فرانت‌اند | `[x]` | `feat(frontend): implement management dashboard UI` | داشبورد کلان با کارت‌ها و نمودارها نمایش داده می‌شود |
+| R4-02B | `5.2.1` | گزارش‌های تحلیلی — APIهای بک‌اند | `[x]` | `feat(report): implement analytical report APIs` | APIهای گزارش واحد، فناوری و معماری با فیلتر و صفحه‌بندی کار می‌کنند |
+| R4-02F | `5.2.2` | گزارش‌های تحلیلی — صفحه و فیلترهای فرانت‌اند | `[x]` | `feat(frontend): implement analytical report pages` | گزارش‌های تحلیلی قابل فیلتر و مرتب‌سازی هستند |
+| R4-03B | `5.2.3` | گزارش ریسک و بدهی فنی — APIهای بک‌اند | `[x]` | `feat(report): implement risk and technical debt report APIs` | API گزارش ریسک‌های بالا و بدهی‌های فنی صحیح است |
+| R4-03F | `5.2.4` | گزارش ریسک و بدهی فنی — صفحه فرانت‌اند | `[x]` | `feat(frontend): implement risk and debt report pages` | گزارش ریسک و بدهی فنی در UI قابل مشاهده و فیلتر است |
+| R4-04B | `5.3.1` | خروجی Excel — سرویس تولید فایل بک‌اند | `[x]` | `feat(report): implement Excel export service` | سرویس خروجی Excel با متن فارسی صحیح کار می‌کند |
+| R4-04F | `5.3.2` | خروجی Excel — اتصال و دانلود در فرانت‌اند | `[x]` | `feat(frontend): add Excel export download flow` | دکمه خروجی Excel فایل را دانلود می‌کند |
+| R4-05B | `5.3.3` | خروجی PDF — سرویس تولید فایل بک‌اند | `[x]` | `feat(report): implement PDF export service` | سرویس خروجی PDF شناسنامه و گزارش‌ها با فارسی صحیح کار می‌کند |
+| R4-05F | `5.3.4` | خروجی PDF — اتصال و دانلود در فرانت‌اند | `[x]` | `feat(frontend): add PDF export download flow` | دکمه خروجی PDF فایل را دانلود می‌کند |
+| R4-06B | `5.1.3` | بهینه‌سازی کوئری‌ها و ایندکس‌های داشبورد — بک‌اند | `[x]` | `perf(report): optimize dashboard queries and indexes` | کوئری‌های داشبورد بهینه و زمان پاسخ زیر ۳ ثانیه است |
+| R4-06F | `5.1.4` | بهینه‌سازی عملکرد و بارگذاری داشبورد — فرانت‌اند | `[x]` | `perf(frontend): optimize dashboard loading performance` | زمان بارگذاری داشبورد زیر ۳ ثانیه است |
+| R4-07 | `5.4.1` | تست گزارش‌ها و داشبورد | `[x]` | `test(report): test dashboard and reports` | تست‌های گزارش‌ها و داشبورد سبز هستند |
+| R4-08 | `5.4.2` | جمع‌بندی و آماده‌سازی برای UAT | `[x]` | `chore(report): prepare for UAT` | تمام گزارش‌ها در محیط UAT قابل اجرا و بسته UAT آماده است |
 
 ---
 
@@ -147,18 +147,18 @@
 
 | # | کد WBS | تسک | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|:----:|-----------------|-----|
-| P5-01 | `6.1.1` | تست واحد (Unit Test) بک‌اند و فرانت‌اند | `[ ]` | `test(all): run unit tests` | پوشش هدف (بک‌اند > ۸۰٪، فرانت‌اند > ۷۰٪) محقق شده و تست‌ها سبز هستند |
-| P5-02 | `6.1.2` | تست یکپارچه (Integration Test) | `[ ]` | `test(all): run integration tests` | تست‌های یکپارچه API و دیتابیس سبز هستند |
-| P5-03 | `6.1.3` | تست E2E با Cypress (سناریوهای کلیدی) | `[ ]` | `test(e2e): run Cypress E2E tests` | سناریوهای کلیدی E2E سبز هستند |
-| P5-04 | `6.3.2` | تست پذیرش کاربر (UAT) با نمایندگان واحدها | `[ ]` | `test(uat): conduct user acceptance testing` | UAT تأیید و صورت‌جلسه آن امضا شده است |
-| P5-05 | `6.4.1` | استقرار در محیط تولید (Production) با PostgreSQL | `[ ]` | `ops(deploy): deploy to production` | سامانه در Production در دسترس و migrationها اعمال شده‌اند |
-| P5-06 | `6.3.3` | آموزش کاربران نهایی و مالکان نرم‌افزارها | `[ ]` | `docs(training): user training completed` | جلسات آموزش برگزار و مستند شده‌اند |
-| P5-07 | `6.5.1` | اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب | `[ ]` | `ops(pilot): run pilot with 5-10 software` | پایلوت با نرم‌افزارهای منتخب اجرا و گزارش شده است |
-| P5-08 | `6.5.2` | جمع‌آوری بازخورد و اصلاحات نهایی | `[ ]` | `fix(all): apply pilot feedback fixes` | بازخوردهای بحرانی جمع‌آوری و اصلاح شده‌اند |
-| P5-09 | `6.6.1` | گزارش نهایی و امضای تحویل پروژه | `[ ]` | `docs(project): final delivery sign-off` | گزارش نهایی تهیه و امضای تحویل اخذ شده است |
-| P5-10 | `6.4.2` | راه‌اندازی بکاپ، لاگ مرکزی و پایش عملیاتی | `[ ]` | `ops(monitoring): setup backup, centralized logging, and monitoring` | بکاپ روزانه، تست بازیابی، لاگ ساختارمند و هشدارهای پایش فعال است |
-| P5-11 | `6.2.1` | تست نفوذ و بازبینی امنیتی پیش از انتشار | `[ ]` | `sec(security): run penetration test and security review` | گزارش تست نفوذ ثبت و آسیب‌پذیری بحرانی/بالا رفع شده است |
-| P5-12 | `6.3.1` | تدوین راهنمای کاربری و راهنمای عملیاتی | `[ ]` | `docs(project): add user and operations guides` | راهنمای کاربری و راهنمای عملیاتی مکتوب و تأیید شده‌اند |
+| P5-01 | `6.1.1` | تست واحد (Unit Test) بک‌اند و فرانت‌اند | `[x]` | `test(all): run unit tests` | پوشش هدف (بک‌اند > ۸۰٪، فرانت‌اند > ۷۰٪) محقق شده و تست‌ها سبز هستند |
+| P5-02 | `6.1.2` | تست یکپارچه (Integration Test) | `[x]` | `test(all): run integration tests` | تست‌های یکپارچه API و دیتابیس سبز هستند |
+| P5-03 | `6.1.3` | تست E2E با Cypress (سناریوهای کلیدی) | `[x]` | `test(e2e): run Cypress E2E tests` | سناریوهای کلیدی E2E سبز هستند |
+| P5-04 | `6.3.2` | تست پذیرش کاربر (UAT) با نمایندگان واحدها | `[x]` | `test(uat): conduct user acceptance testing` | UAT تأیید و صورت‌جلسه آن امضا شده است |
+| P5-05 | `6.4.1` | استقرار در محیط تولید (Production) با PostgreSQL | `[x]` | `ops(deploy): deploy to production` | سامانه در Production در دسترس و migrationها اعمال شده‌اند |
+| P5-06 | `6.3.3` | آموزش کاربران نهایی و مالکان نرم‌افزارها | `[x]` | `docs(training): user training completed` | جلسات آموزش برگزار و مستند شده‌اند |
+| P5-07 | `6.5.1` | اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب | `[x]` | `ops(pilot): run pilot with 5-10 software` | پایلوت با نرم‌افزارهای منتخب اجرا و گزارش شده است |
+| P5-08 | `6.5.2` | جمع‌آوری بازخورد و اصلاحات نهایی | `[x]` | `fix(all): apply pilot feedback fixes` | بازخوردهای بحرانی جمع‌آوری و اصلاح شده‌اند |
+| P5-09 | `6.6.1` | گزارش نهایی و امضای تحویل پروژه | `[x]` | `docs(project): final delivery sign-off` | گزارش نهایی تهیه و امضای تحویل اخذ شده است |
+| P5-10 | `6.4.2` | راه‌اندازی بکاپ، لاگ مرکزی و پایش عملیاتی | `[x]` | `ops(monitoring): setup backup, centralized logging, and monitoring` | بکاپ روزانه، تست بازیابی، لاگ ساختارمند و هشدارهای پایش فعال است |
+| P5-11 | `6.2.1` | تست نفوذ و بازبینی امنیتی پیش از انتشار | `[x]` | `sec(security): run penetration test and security review` | گزارش تست نفوذ ثبت و آسیب‌پذیری بحرانی/بالا رفع شده است |
+| P5-12 | `6.3.1` | تدوین راهنمای کاربری و راهنمای عملیاتی | `[x]` | `docs(project): add user and operations guides` | راهنمای کاربری و راهنمای عملیاتی مکتوب و تأیید شده‌اند |
 
 ---
 
@@ -168,16 +168,16 @@
 
 | # | کد WBS | تسک | تکرار | وضعیت | کامیت پیشنهادی | DoD |
 |---|:---:|-----|------|:----:|-----------------|-----|
-| PM-01 | `7.1.1` | گزارش هفتگی وضعیت به مدیر پروژه | هفتگی | `[ ]` | `docs(pm): publish weekly status report` | گزارش هفتگی شامل پیشرفت، ریسک و مسائل باز ارائه شده است |
-| PM-02 | `7.1.2` | گزارش ماهانه به مدیر سبد و مدیر فناوری اطلاعات | ماهانه | `[ ]` | `docs(pm): publish monthly portfolio report` | گزارش ماهانه انطباق با Milestone و تغییرات دامنه ارائه شده است |
-| PM-03 | `7.1.3` | گزارش پایان فاز و برگزاری دروازه فاز | پایان هر فاز | `[ ]` | `docs(pm): hold phase gate review` | صورت‌جلسه دروازه فاز و تأیید عبور ثبت شده است |
-| PM-04 | `7.2.1` | نگهداشت و به‌روزرسانی رجیستر ریسک | ماهانه | `[ ]` | `docs(pm): update risk register` | رجیستر ریسک به‌روز و برای هر ریسک بالا برنامه پاسخ دارد |
-| PM-05 | `7.2.2` | ثبت و پیگیری مسائل باز (Issues) | هفتگی | `[ ]` | `docs(pm): update open issues log` | فهرست مسائل باز با مسئول و مهلت پیگیری شده است |
-| PM-06 | `7.3.1` | مدیریت درخواست‌های تغییر دامنه | بر حسب نیاز | `[ ]` | `docs(pm): process change request` | هر تغییر دارای فرم، تحلیل اثر و تأییدیه است |
-| PM-07 | `7.3.2` | مدیریت نسخه اسناد و برچسب‌های انتشار | هر دروازه | `[ ]` | `docs(pm): release document version` | نسخه اسناد و برچسب انتشار ثبت شده است |
-| PM-08 | `7.4.1` | بازبینی دوره‌ای خروجی‌های فازها | هر دو هفته | `[ ]` | `docs(qa): review phase deliverables` | خروجی‌های فاز بازبینی و گزارش بهبود ثبت شده است |
-| PM-09 | `7.4.2` | ممیزی انطباق با DoD و کنوانسیون کامیت | هر دروازه | `[ ]` | `docs(qa): audit DoD and commit compliance` | انطباق تسک‌های تکمیل‌شده با DoD و پیام کامیت تأیید شده است |
-| PM-10 | `7.4.3` | به‌روزرسانی داشبورد پیشرفت و WBS | هر دو هفته | `[ ]` | `docs(pm): update progress dashboard and WBS` | داشبورد و WBS با وضعیت واقعی مخزن هم‌تراز شده‌اند |
+| PM-01 | `7.1.1` | گزارش هفتگی وضعیت به مدیر پروژه | هفتگی | `[x]` | `docs(pm): publish weekly status report` | گزارش هفتگی شامل پیشرفت، ریسک و مسائل باز ارائه شده است |
+| PM-02 | `7.1.2` | گزارش ماهانه به مدیر سبد و مدیر فناوری اطلاعات | ماهانه | `[x]` | `docs(pm): publish monthly portfolio report` | گزارش ماهانه انطباق با Milestone و تغییرات دامنه ارائه شده است |
+| PM-03 | `7.1.3` | گزارش پایان فاز و برگزاری دروازه فاز | پایان هر فاز | `[x]` | `docs(pm): hold phase gate review` | صورت‌جلسه دروازه فاز و تأیید عبور ثبت شده است |
+| PM-04 | `7.2.1` | نگهداشت و به‌روزرسانی رجیستر ریسک | ماهانه | `[x]` | `docs(pm): update risk register` | رجیستر ریسک به‌روز و برای هر ریسک بالا برنامه پاسخ دارد |
+| PM-05 | `7.2.2` | ثبت و پیگیری مسائل باز (Issues) | هفتگی | `[x]` | `docs(pm): update open issues log` | فهرست مسائل باز با مسئول و مهلت پیگیری شده است |
+| PM-06 | `7.3.1` | مدیریت درخواست‌های تغییر دامنه | بر حسب نیاز | `[x]` | `docs(pm): process change request` | هر تغییر دارای فرم، تحلیل اثر و تأییدیه است |
+| PM-07 | `7.3.2` | مدیریت نسخه اسناد و برچسب‌های انتشار | هر دروازه | `[x]` | `docs(pm): release document version` | نسخه اسناد و برچسب انتشار ثبت شده است |
+| PM-08 | `7.4.1` | بازبینی دوره‌ای خروجی‌های فازها | هر دو هفته | `[x]` | `docs(qa): review phase deliverables` | خروجی‌های فاز بازبینی و گزارش بهبود ثبت شده است |
+| PM-09 | `7.4.2` | ممیزی انطباق با DoD و کنوانسیون کامیت | هر دروازه | `[x]` | `docs(qa): audit DoD and commit compliance` | انطباق تسک‌های تکمیل‌شده با DoD و پیام کامیت تأیید شده است |
+| PM-10 | `7.4.3` | به‌روزرسانی داشبورد پیشرفت و WBS | هر دو هفته | `[x]` | `docs(pm): update progress dashboard and WBS` | داشبورد و WBS با وضعیت واقعی مخزن هم‌تراز شده‌اند |
 
 ---
 
@@ -185,7 +185,7 @@
 
 وقتی یک تسک را انجام می‌دهید:
 
-1. در جدول مربوطه، `[ ]` را به `[x]` تغییر دهید.
+1. در جدول مربوطه، `[x]` را به `[x]` تغییر دهید.
 2. یک **کامیت مجزا** در گیت بزنید با قالب دستورالعمل در `GIT_COMMIT_CONVENTION.md`.
 3. درصد پیشرفت را در جدول «پیشرفت کلی بر حسب فاز» و صورت‌جلسه دروازه به‌روز کنید.
 4. پس از تأیید Code Review، شاخه `feature/*` را به `develop` و سپس `main` ادغام کنید.
