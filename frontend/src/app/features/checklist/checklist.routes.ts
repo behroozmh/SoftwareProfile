@@ -19,5 +19,15 @@ export const CHECKLIST_ROUTES: Routes = [
     title: 'جزئیات قالب چک‌لیست | SoftwareProfile',
     loadComponent: () => import('./template-detail.page').then((m) => m.ChecklistTemplateDetailPage),
   },
+  {
+    path: 'instances',
+    title: 'چک‌لیست‌های نرم‌افزار | SoftwareProfile',
+    loadComponent: () => import('./instance-list.page').then((m) => m.ChecklistInstanceListPage),
+  },
+  {
+    path: 'instances/:id',
+    title: 'تکمیل چک‌لیست | SoftwareProfile',
+    loadComponent: () => import('./instance-detail.page').then((m) => m.ChecklistInstanceDetailPage),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'templates' },
 ];
