@@ -17,5 +17,22 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: softwareprofile-backend
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-software_portfolio}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-portfolio_user}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required; copy .env.example to .env}
+      TZ: Asia/Tehran
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
 volumes:
   pgdata:
