@@ -146,7 +146,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 cd backend
 mvn -pl application -am spring-boot:run
 ```
-برای اجرای کل استک (PostgreSQL + بک‌اند) در Docker (نیازمند دسترسی به رجیستری Docker Hub برای Build ایمیج):
+برای اجرای کل استک (PostgreSQL + بک‌اند) در Docker (ایمیج بک‌اند به‌صورت چندمرحله‌ای از سورس Build می‌شود و به Build محلی Maven نیاز ندارد):
 ```powershell
 docker compose --profile app up -d --build
 ```
