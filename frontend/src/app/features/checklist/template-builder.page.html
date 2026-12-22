@@ -1,0 +1,208 @@
+<section class="page-header">
+  <div>
+    <h1>ایجاد قالب چک‌لیست پویا</h1>
+    <p>دسته‌بندی‌ها، سؤالات، نوع پاسخ و گزینه‌ها را تعریف کنید؛ ساختار در پایگاه داده ذخیره می‌شود.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline" routerLink="/checklist/templates">بازگشت به قالب‌ها</a>
+  </div>
+</section>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <section class="page-card">
+    <h2>اطلاعات قالب</h2>
+    @if (error()) {
+      <div class="alert alert-error" role="alert">{{ error() }}</div>
+    }
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="templateTitle">عنوان قالب <span class="required">*</span></label>
+        <input
+          id="templateTitle"
+          type="text"
+          formControlName="title"
+          maxlength="200"
+          placeholder="چک‌لیست تحلیل و طراحی"
+          [attr.aria-invalid]="titleControl.touched && titleControl.invalid"
+        />
+        @if (titleControl.touched && titleControl.invalid) {
+          <small class="field-error">عنوان قالب الزامی است (حداکثر ۲۰۰ نویسه).</small>
+        }
+      </div>
+      <div class="form-field">
+        <label for="templateDescription">توضیحات</label>
+        <input id="templateDescription" type="text" formControlName="description" placeholder="نسخه ۱ — چک‌لیست استاندارد" />
+      </div>
+    </div>
+  </section>
+
+  <section class="page-card">
+    <div class="card-header">
+      <div>
+        <h2>دسته‌بندی‌ها و سؤالات</h2>
+        <p class="muted">تعداد دسته‌ها و سؤالات نامحدود است و در زمان تکمیل چک‌لیست به‌صورت پویا رندر می‌شود.</p>
+      </div>
+      <button type="button" class="btn btn-outline" (click)="addCategory()">+ افزودن دسته</button>
+    </div>
+
+    @if (categories.length === 0) {
+      <div class="empty-state">
+        <h3>دسته‌ای تعریف نشده است</h3>
+        <p>برای شروع یک دسته‌بندی اضافه کنید.</p>
+        <button type="button" class="btn btn-primary" (click)="addCategory()">افزودن دسته‌بندی</button>
+      </div>
+    }
+
+    <div formArrayName="categories">
+      @for (category of categories.controls; track category; let ci = $index) {
+        <section class="sub-card category-editor" [formGroupName]="ci">
+          <div class="card-header">
+            <h3>دسته {{ ci + 1 }}</h3>
+            <button type="button" class="btn btn-danger btn-sm" (click)="removeCategory(ci)">حذف دسته</button>
+          </div>
+          <div class="form-grid form-grid-4">
+            <div class="form-field">
+              <label [attr.for]="'cat-code-' + ci">کد دسته</label>
+              <input [attr.id]="'cat-code-' + ci" type="text" formControlName="code" dir="ltr" placeholder="RE" />
+            </div>
+            <div class="form-field">
+              <label [attr.for]="'cat-title-' + ci">عنوان دسته <span class="required">*</span></label>
+              <input
+                [attr.id]="'cat-title-' + ci"
+                type="text"
+                formControlName="title"
+                maxlength="200"
+                placeholder="تحلیل نیازمندی‌ها"
+                [attr.aria-invalid]="categoryGroup(ci).get('title')?.touched && categoryGroup(ci).get('title')?.invalid"
+              />
+              @if (categoryGroup(ci).get('title')?.touched && categoryGroup(ci).get('title')?.invalid) {
+                <small class="field-error">عنوان دسته الزامی است.</small>
+              }
+            </div>
+            <div class="form-field span-2">
+              <label [attr.for]="'cat-desc-' + ci">توضیحات دسته</label>
+              <input [attr.id]="'cat-desc-' + ci" type="text" formControlName="description" />
+            </div>
+          </div>
+
+          <div class="section-subheader">
+            <strong>سؤالات دسته</strong>
+            <button type="button" class="btn btn-outline btn-sm" (click)="addQuestion(ci)">+ افزودن سؤال</button>
+          </div>
+
+          <div formArrayName="questions">
+            @for (question of questionsArray(ci).controls; track question; let qi = $index) {
+              <article class="question-editor" [formGroupName]="qi">
+                <div class="question-editor-head">
+                  <strong>سؤال {{ qi + 1 }}</strong>
+                  <button type="button" class="btn btn-danger btn-sm" (click)="removeQuestion(ci, qi)">حذف سؤال</button>
+                </div>
+                <div class="form-grid form-grid-4">
+                  <div class="form-field span-2">
+                    <label [attr.for]="'q-text-' + ci + '-' + qi">متن سؤال <span class="required">*</span></label>
+                    <input
+                      [attr.id]="'q-text-' + ci + '-' + qi"
+                      type="text"
+                      formControlName="questionText"
+                      placeholder="آیا نیازمندی‌ها مستند شده‌اند؟"
+                      [attr.aria-invalid]="questionGroup(ci, qi).get('questionText')?.touched && questionGroup(ci, qi).get('questionText')?.invalid"
+                    />
+                    @if (questionGroup(ci, qi).get('questionText')?.touched && questionGroup(ci, qi).get('questionText')?.invalid) {
+                      <small class="field-error">متن سؤال الزامی است.</small>
+                    }
+                  </div>
+                  <div class="form-field">
+                    <label [attr.for]="'q-type-' + ci + '-' + qi">نوع پاسخ</label>
+                    <select
+                      [attr.id]="'q-type-' + ci + '-' + qi"
+                      formControlName="answerType"
+                      (change)="onAnswerTypeChange(ci, qi)"
+                    >
+                      @for (type of answerTypes; track type.value) {
+                        <option [value]="type.value">{{ type.label }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label [attr.for]="'q-weight-' + ci + '-' + qi">وزن</label>
+                    <input
+                      [attr.id]="'q-weight-' + ci + '-' + qi"
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      formControlName="weight"
+                    />
+                    @if (questionGroup(ci, qi).get('weight')?.touched && questionGroup(ci, qi).get('weight')?.invalid) {
+                      <small class="field-error">وزن باید عددی بزرگ‌تر یا مساوی صفر باشد.</small>
+                    }
+                  </div>
+                  <div class="form-field">
+                    <label [attr.for]="'q-role-' + ci + '-' + qi">نقش مسئول</label>
+                    <select [attr.id]="'q-role-' + ci + '-' + qi" formControlName="responsibleRole">
+                      <option value="">بدون نقش مشخص</option>
+                      @for (role of roles; track role) {
+                        <option [value]="role">{{ roleLabels[role] || role }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="form-field checkbox-field">
+                    <label [attr.for]="'q-req-' + ci + '-' + qi">الزام پاسخ</label>
+                    <label class="checkbox-label">
+                      <input [attr.id]="'q-req-' + ci + '-' + qi" type="checkbox" formControlName="isRequired" />
+                      <span>پاسخ به این سؤال الزامی است</span>
+                    </label>
+                  </div>
+                  <div class="form-field span-2">
+                    <label [attr.for]="'q-criteria-' + ci + '-' + qi">معیار پذیرش</label>
+                    <input [attr.id]="'q-criteria-' + ci + '-' + qi" type="text" formControlName="acceptanceCriteria" />
+                  </div>
+                </div>
+
+                @if (questionGroup(ci, qi).get('answerType')?.value === 'choice') {
+                  <div class="option-editor-wrap">
+                    <div class="section-subheader">
+                      <span>گزینه‌ها و امتیاز هر گزینه <span class="required">*</span></span>
+                      <button type="button" class="btn btn-outline btn-sm" (click)="addOption(ci, qi)">+ افزودن گزینه</button>
+                    </div>
+                    <div formArrayName="options">
+                      @for (option of optionsArray(ci, qi).controls; track option; let oi = $index) {
+                        <div class="option-row" [formGroupName]="oi">
+                          <div class="form-field">
+                            <label [attr.for]="'opt-text-' + ci + '-' + qi + '-' + oi">متن گزینه</label>
+                            <input
+                              [attr.id]="'opt-text-' + ci + '-' + qi + '-' + oi"
+                              type="text"
+                              formControlName="optionText"
+                              placeholder="کامل"
+                            />
+                          </div>
+                          <div class="form-field option-score-field">
+                            <label [attr.for]="'opt-score-' + ci + '-' + qi + '-' + oi">امتیاز</label>
+                            <input
+                              [attr.id]="'opt-score-' + ci + '-' + qi + '-' + oi"
+                              type="number"
+                              min="0"
+                              formControlName="score"
+                            />
+                          </div>
+                          <button type="button" class="btn btn-danger btn-sm" (click)="removeOption(ci, qi, oi)">حذف</button>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </section>
+
+  <div class="page-card form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+      {{ submitting() ? 'در حال ایجاد قالب...' : 'ایجاد قالب چک‌لیست' }}
+    </button>
+    <a class="btn btn-outline" routerLink="/checklist/templates">انصراف</a>
+  </div>
+</form>

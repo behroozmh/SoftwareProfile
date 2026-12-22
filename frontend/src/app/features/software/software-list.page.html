@@ -1,0 +1,127 @@
+<section class="page-header">
+  <div>
+    <h1>شناسنامه نرم‌افزارها</h1>
+    <p>ثبت، جست‌وجو و مدیریت شناسنامه دارایی‌های نرم‌افزاری سازمان</p>
+  </div>
+  <div class="page-actions">
+    @if (canEdit()) {
+      <a class="btn btn-primary" routerLink="/software/new">+ ثبت نرم‌افزار</a>
+    }
+  </div>
+</section>
+
+<section class="page-card">
+  <form class="filters" (ngSubmit)="applyFilters()" aria-label="فیلتر نرم‌افزارها">
+    <div class="form-field">
+      <label for="filter-name">جست‌وجو (نام یا کد)</label>
+      <input
+        id="filter-name"
+        type="text"
+        placeholder="مثلاً سامانه اسناد یا SW-000001"
+        [ngModel]="filterName()"
+        (ngModelChange)="filterName.set($event)"
+        name="filterName"
+      />
+    </div>
+    <div class="form-field">
+      <label for="filter-owner">واحد مالک</label>
+      <input
+        id="filter-owner"
+        type="text"
+        placeholder="واحد فناوری اطلاعات"
+        [ngModel]="filterOwnerUnit()"
+        (ngModelChange)="filterOwnerUnit.set($event)"
+        name="filterOwnerUnit"
+      />
+    </div>
+    <div class="form-field">
+      <label for="filter-status">وضعیت چرخه عمر</label>
+      <select
+        id="filter-status"
+        [ngModel]="filterStatus()"
+        (ngModelChange)="filterStatus.set($event)"
+        name="filterStatus"
+      >
+        <option value="">همه وضعیت‌ها</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">اعمال فیلتر</button>
+      <button type="button" class="btn btn-outline" (click)="resetFilters()">پاک‌سازی</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="alert alert-error" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <app-loading label="در حال بارگذاری فهرست نرم‌افزارها..." />
+  } @else if (items().length === 0) {
+    <app-empty-state
+      title="نرم‌افزاری یافت نشد"
+      description="با تغییر فیلترها جست‌وجو کنید یا در صورت داشتن دسترسی، نخستین شناسنامه را ثبت کنید."
+    >
+      @if (canEdit()) {
+        <a class="btn btn-primary" routerLink="/software/new">ثبت شناسنامه جدید</a>
+      }
+    </app-empty-state>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>کد</th>
+            <th>نام نرم‌افزار</th>
+            <th>واحد مالک</th>
+            <th>وضعیت چرخه عمر</th>
+            <th>اهمیت</th>
+            <th>نسخه</th>
+            <th>تاریخ ثبت</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td><span class="inline-code">{{ item.code }}</span></td>
+              <td>
+                <strong>{{ item.nameFa }}</strong>
+                @if (item.nameEn) {
+                  <div class="muted small-text" dir="ltr">{{ item.nameEn }}</div>
+                }
+              </td>
+              <td>{{ item.ownerUnit || '—' }}</td>
+              <td><app-status-badge [value]="item.lifecycleStatus" /></td>
+              <td>{{ levelLabel(item.importanceLevel, importanceLevels) }}</td>
+              <td>{{ item.version ?? '—' }}</td>
+              <td>{{ item.createdDate | jalaliDate }}</td>
+              <td>
+                <div class="actions-cell">
+                  <a class="btn btn-ghost btn-sm" [routerLink]="['/software', item.id]">مشاهده</a>
+                  @if (canEdit()) {
+                    <a class="btn btn-ghost btn-sm" [routerLink]="['/software', item.id, 'edit']">ویرایش</a>
+                  }
+                  @if (canDelete()) {
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm"
+                      [disabled]="deletingId() === item.id"
+                      (click)="deleteSoftware(item)"
+                    >
+                      {{ deletingId() === item.id ? 'در حال حذف...' : 'حذف' }}
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination [pagination]="pagination()" (pageChange)="onPageChange($event)" />
+  }
+</section>

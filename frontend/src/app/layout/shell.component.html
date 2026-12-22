@@ -1,0 +1,82 @@
+<div class="app-shell" [class.sidebar-open]="sidebarOpen()">
+  <aside class="sidebar" aria-label="ناوبری اصلی">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SP</div>
+      <div>
+        <strong>SoftwareProfile</strong>
+        <small>شناسنامه و سبد نرم‌افزار</small>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-link"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          (click)="closeSidebar()"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="muted">نسخه فاز دو — هسته فرانت‌اند</span>
+    </div>
+  </aside>
+
+  <div class="shell-main">
+    <header class="topbar">
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="باز و بسته کردن منو"
+        (click)="toggleSidebar()"
+      >
+        ☰
+      </button>
+      <div class="topbar-title">
+        <span>سامانه مدیریت سبد و شناسنامه نرم‌افزار</span>
+      </div>
+      <div class="topbar-user">
+        <div class="user-meta">
+          <strong>{{ auth.user()?.displayName || auth.user()?.username || 'کاربر' }}</strong>
+          <small>{{ roleLabel() }}</small>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">خروج</button>
+      </div>
+    </header>
+
+    <main class="content" role="main">
+      <router-outlet />
+    </main>
+  </div>
+
+  @if (sidebarOpen()) {
+    <button type="button" class="sidebar-backdrop" aria-label="بستن منو" (click)="closeSidebar()"></button>
+  }
+
+  @if (notifications.notification(); as note) {
+    <div
+      class="toast"
+      [class.toast-success]="note.kind === 'success'"
+      [class.toast-error]="note.kind === 'error'"
+      [class.toast-info]="note.kind === 'info'"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="toast-body">
+        <span>{{ note.message }}</span>
+        @if (note.traceId) {
+          <small>Trace: {{ note.traceId }}</small>
+        }
+      </div>
+      <button type="button" class="toast-close" aria-label="بستن پیام" (click)="notifications.clear()">
+        ×
+      </button>
+    </div>
+  }
+</div>

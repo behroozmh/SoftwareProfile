@@ -1,0 +1,345 @@
+<section class="page-header">
+  <div>
+    <h1>تکمیل چک‌لیست پویا</h1>
+    @if (!loading()) {
+      <p>
+        {{ templateTitle() || 'چک‌لیست' }} — نسخه {{ templateVersion() ?? '—' }}
+        @if (software(); as item) {
+          — نرم‌افزار: {{ item.nameFa }}
+        }
+      </p>
+    }
+  </div>
+  <div class="page-actions">
+    @if (softwareId()) {
+      <a class="btn btn-outline" routerLink="/checklist/instances" [queryParams]="{ softwareId: softwareId() }">
+        بازگشت به چک‌لیست‌ها
+      </a>
+      <a class="btn btn-outline" [routerLink]="['/software', softwareId()]">شناسنامه نرم‌افزار</a>
+      <a class="btn btn-outline" [routerLink]="['/analysis', softwareId()]">تحلیل و طراحی</a>
+    }
+  </div>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <app-loading label="در حال بارگذاری ساختار پویا و پاسخ‌های چک‌لیست..." />
+} @else if (!error()) {
+  <section class="page-card">
+    <div class="score-summary">
+      <div class="score-main">
+        <span class="muted">وضعیت نمونه</span>
+        <div><app-status-badge [value]="instance()?.status" /></div>
+      </div>
+      <div class="score-main">
+        <span class="muted">امتیاز کل (وزن‌دار)</span>
+        <strong class="score-value">{{ formatScore(score()?.overallScore ?? instance()?.totalScore) }}</strong>
+      </div>
+      <div class="score-main">
+        <span class="muted">آخرین ارزیابی</span>
+        <span>
+          {{ instance()?.assessedBy || '—' }} — {{ instance()?.assessedDate | jalaliDate: true }}
+        </span>
+      </div>
+      <div class="score-actions">
+        @if (canEdit()) {
+          <button type="button" class="btn btn-primary" [disabled]="savingAll()" (click)="saveAll()">
+            {{ savingAll() ? 'در حال ذخیره همه پاسخ‌ها...' : 'ذخیره همه پاسخ‌های واردشده' }}
+          </button>
+        } @else {
+          <span class="badge badge-neutral">دسترسی فقط‌خواندنی</span>
+        }
+      </div>
+    </div>
+
+    @if (score()?.categoryScores?.length) {
+      <div class="category-scores">
+        @for (item of score()?.categoryScores; track item.categoryId) {
+          <div class="category-score-item">
+            <div class="category-score-head">
+              <span>
+                @if (item.categoryCode) {
+                  <span class="inline-code">{{ item.categoryCode }}</span>
+                }
+                {{ item.categoryTitle }}
+              </span>
+              <strong>{{ formatScore(item.score) }}</strong>
+            </div>
+            <div class="progress-track" role="progressbar" [attr.aria-valuenow]="item.score" aria-valuemin="0" aria-valuemax="100">
+              <span class="progress-fill" [style.width]="scoreWidth(item.score)"></span>
+            </div>
+            <small class="muted">{{ item.questionCount }} سؤال — وزن کل {{ item.totalWeight }}</small>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  @if (rows().length === 0) {
+    <section class="page-card">
+      <div class="empty-state">
+        <h3>این قالب سؤالی ندارد</h3>
+        <p>ساختار قالب از پایگاه داده خوانده شده است اما برای نسخه فعال آن سؤالی ثبت نشده است.</p>
+      </div>
+    </section>
+  } @else {
+    <form [formGroup]="form" novalidate>
+      @for (row of rows(); track row.question.id; let i = $index) {
+        @if (i === 0 || rows()[i - 1].category.id !== row.category.id) {
+          <section class="card-header category-heading">
+            <div>
+              <h2>
+                @if (row.category.code) {
+                  <span class="inline-code">{{ row.category.code }}</span>
+                }
+                {{ row.category.title }}
+              </h2>
+              @if (row.category.description) {
+                <p class="muted">{{ row.category.description }}</p>
+              }
+            </div>
+            <span class="badge badge-info">{{ row.category.questions.length }} سؤال</span>
+          </section>
+        }
+
+        <section class="page-card question-response-card" [formGroup]="rowGroup(i)">
+          @let existing = responseFor(row.question.id);
+          @let rowError = rowErrors()[row.question.id];
+
+          <div class="question-head">
+            <strong>{{ i + 1 }}. {{ row.question.questionText }}</strong>
+            <div class="question-meta">
+              <span class="badge badge-neutral">{{ answerTypeLabel(row.question.answerType) }}</span>
+              <span class="badge" [class.badge-danger]="row.question.isRequired" [class.badge-neutral]="!row.question.isRequired">
+                {{ row.question.isRequired ? 'اجباری' : 'اختیاری' }}
+              </span>
+              <span class="badge badge-info">وزن: {{ row.question.weight ?? 1 }}</span>
+            </div>
+          </div>
+
+          @if (row.question.acceptanceCriteria) {
+            <p class="acceptance-criteria"><strong>معیار پذیرش:</strong> {{ row.question.acceptanceCriteria }}</p>
+          }
+
+          @if (rowError) {
+            <div class="alert alert-error" role="alert">{{ rowError }}</div>
+          }
+
+          <div class="response-grid">
+            <div class="form-field answer-field">
+              <label [attr.for]="'answer-' + i">پاسخ سؤال</label>
+              @switch (answerType(row.question)) {
+                @case ('boolean') {
+                  <select
+                    [attr.id]="'answer-' + i"
+                    formControlName="answerText"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  >
+                    <option value="">— انتخاب پاسخ —</option>
+                    <option value="بله">بله</option>
+                    <option value="خیر">خیر</option>
+                  </select>
+                }
+                @case ('choice') {
+                  <select
+                    [attr.id]="'answer-' + i"
+                    formControlName="answerText"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  >
+                    <option value="">— انتخاب گزینه —</option>
+                    @for (option of row.question.options; track option.id) {
+                      <option [value]="option.optionText">{{ optionLabel(option) }}</option>
+                    }
+                  </select>
+                }
+                @case ('text_long') {
+                  <textarea
+                    [attr.id]="'answer-' + i"
+                    formControlName="answerText"
+                    rows="3"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  ></textarea>
+                }
+                @case ('number') {
+                  <input
+                    [attr.id]="'answer-' + i"
+                    type="number"
+                    formControlName="answerText"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  />
+                }
+                @case ('score') {
+                  <input
+                    [attr.id]="'answer-' + i"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    formControlName="answerText"
+                    placeholder="۰ تا ۱۰۰"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  />
+                }
+                @case ('date') {
+                  <input
+                    [attr.id]="'answer-' + i"
+                    type="date"
+                    formControlName="answerText"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  />
+                }
+                @case ('link') {
+                  <input
+                    [attr.id]="'answer-' + i"
+                    type="url"
+                    dir="ltr"
+                    formControlName="answerText"
+                    placeholder="https://..."
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  />
+                }
+                @case ('table') {
+                  <textarea
+                    [attr.id]="'answer-' + i"
+                    formControlName="answerText"
+                    rows="4"
+                    placeholder="محتوای جدول را وارد کنید"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  ></textarea>
+                }
+                @default {
+                  <input
+                    [attr.id]="'answer-' + i"
+                    type="text"
+                    formControlName="answerText"
+                    [disabled]="!canEdit()"
+                    (change)="syncScore(i)"
+                  />
+                }
+              }
+              @if (row.question.dependsOnQuestionId) {
+                <small class="field-hint">این سؤال به پاسخ سؤال دیگری وابسته است.</small>
+              }
+            </div>
+
+            <div class="form-field status-field">
+              <label [attr.for]="'status-' + i">وضعیت پاسخ</label>
+              <select [attr.id]="'status-' + i" formControlName="status" [disabled]="!canEdit()">
+                @for (status of statuses; track status) {
+                  <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-field score-field">
+              <label [attr.for]="'score-' + i">امتیاز (۰ تا ۱۰۰)</label>
+              <input
+                [attr.id]="'score-' + i"
+                type="number"
+                min="0"
+                max="100"
+                step="0.5"
+                formControlName="score"
+                [disabled]="!canEdit()"
+              />
+              <small class="field-hint">برای بله/خیر، انتخابی و عددی خودکار محاسبه می‌شود.</small>
+            </div>
+
+            <div class="form-field action-field">
+              @if (canEdit()) {
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="savingQuestionId() === row.question.id || savingAll()"
+                  (click)="saveRow(i)"
+                >
+                  {{ savingQuestionId() === row.question.id ? 'در حال ذخیره...' : 'ذخیره پاسخ' }}
+                </button>
+              }
+            </div>
+          </div>
+
+          @if (existing; as resp) {
+            <div class="evidence-box">
+              <div class="evidence-head">
+                <strong>شواهد و مستندات پیوست</strong>
+                @if (resp.answerFile) {
+                  <span class="muted small-text">آخرین فایل شاهد: <span dir="ltr">{{ resp.answerFile }}</span></span>
+                }
+              </div>
+
+              @if (evidenceFor(row.question.id).length > 0) {
+                <ul class="evidence-list">
+                  @for (evidence of evidenceFor(row.question.id); track evidence.id) {
+                    <li>
+                      <div>
+                        <strong dir="ltr">{{ evidence.fileName }}</strong>
+                        @if (evidence.description) {
+                          <span class="muted"> — {{ evidence.description }}</span>
+                        }
+                        <small class="muted evidence-meta">
+                          {{ evidence.uploadedBy || '—' }} — {{ evidence.uploadedDate | jalaliDate: true }}
+                        </small>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-ghost btn-sm"
+                        [disabled]="downloadingEvidenceId() === evidence.id"
+                        (click)="downloadEvidence(evidence)"
+                      >
+                        {{ downloadingEvidenceId() === evidence.id ? 'در حال دانلود...' : 'دانلود شاهد' }}
+                      </button>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="muted small-text">
+                  شاهدی در این نشست ثبت نشده است. در صورت وجود فایل شاهد قبلی، برای دریافت فهرست کامل شواهد با مدیر سامانه هماهنگ کنید.
+                </p>
+              }
+
+              @if (canEdit()) {
+                <div class="evidence-upload-row">
+                  <div class="form-field">
+                    <label [attr.for]="'evidence-file-' + i">فایل شاهد</label>
+                    <input [attr.id]="'evidence-file-' + i" #evidenceFile type="file" />
+                  </div>
+                  <div class="form-field">
+                    <label [attr.for]="'evidence-desc-' + i">توضیح شاهد</label>
+                    <input [attr.id]="'evidence-desc-' + i" #evidenceDesc type="text" placeholder="اختیاری" />
+                  </div>
+                  <div class="form-field align-end">
+                    <button
+                      type="button"
+                      class="btn btn-outline"
+                      [disabled]="uploadingQuestionId() === row.question.id"
+                      (click)="uploadEvidence(i, evidenceFile, evidenceDesc)"
+                    >
+                      {{ uploadingQuestionId() === row.question.id ? 'در حال بارگذاری...' : 'بارگذاری شاهد' }}
+                    </button>
+                  </div>
+                </div>
+                <small class="field-hint">
+                  فرمت‌های مجاز: {{ environment.upload.allowedExtensions.join('، ') }} — حداکثر {{ environment.upload.maxSizeMB }} مگابایت
+                </small>
+              }
+            </div>
+          } @else if (canEdit()) {
+            <p class="field-hint evidence-hint">برای بارگذاری شاهد، ابتدا پاسخ سؤال را ذخیره کنید.</p>
+          }
+        </section>
+      }
+    </form>
+  }
+}

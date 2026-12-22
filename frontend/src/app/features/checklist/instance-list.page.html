@@ -1,0 +1,154 @@
+<section class="page-header">
+  <div>
+    <h1>چک‌لیست‌های نرم‌افزارها</h1>
+    <p>برای هر نرم‌افزار می‌توانید از قالب‌های پویا نمونه چک‌لیست ایجاد و وضعیت تکمیل آن را پیگیری کنید.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline" routerLink="/checklist/templates">مدیریت قالب‌ها</a>
+  </div>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+}
+
+<section class="page-card">
+  <div class="card-header">
+    <div>
+      <h2>انتخاب نرم‌افزار</h2>
+      <p class="muted">نمونه‌های چک‌لیست هر نرم‌افزار بر اساس شناسه آن بارگذاری می‌شوند.</p>
+    </div>
+  </div>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="softwareFilter">نرم‌افزار</label>
+      <select
+        id="softwareFilter"
+        [ngModel]="selectedSoftwareId()"
+        (ngModelChange)="onSoftwareChange($event)"
+        [disabled]="loadingLookups()"
+      >
+        <option value="">— انتخاب نرم‌افزار —</option>
+        @for (software of softwares(); track software.id) {
+          <option [value]="software.id">{{ software.code }} — {{ software.nameFa }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</section>
+
+@if (canCreate()) {
+  <section class="page-card">
+    <h2>ایجاد نمونه چک‌لیست جدید</h2>
+    @if (createError()) {
+      <div class="alert alert-error" role="alert">{{ createError() }}</div>
+    }
+    <div class="form-grid form-grid-3">
+      <div class="form-field">
+        <label for="createSoftware">نرم‌افزار <span class="required">*</span></label>
+        <select
+          id="createSoftware"
+          [ngModel]="createSoftwareId()"
+          (ngModelChange)="createSoftwareId.set($event)"
+          [disabled]="loadingLookups()"
+        >
+          <option value="">— انتخاب نرم‌افزار —</option>
+          @for (software of softwares(); track software.id) {
+            <option [value]="software.id">{{ software.code }} — {{ software.nameFa }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="createTemplate">قالب چک‌لیست <span class="required">*</span></label>
+        <select
+          id="createTemplate"
+          [ngModel]="createTemplateId()"
+          (ngModelChange)="createTemplateId.set($event)"
+          [disabled]="loadingLookups()"
+        >
+          <option value="">— انتخاب قالب —</option>
+          @for (template of templates(); track template.id) {
+            <option [value]="template.id">
+              {{ template.title }} (نسخه {{ template.version ?? '—' }})
+            </option>
+          }
+        </select>
+      </div>
+      <div class="form-field align-end">
+        <button type="button" class="btn btn-primary" [disabled]="creating()" (click)="createInstance()">
+          {{ creating() ? 'در حال ایجاد...' : 'ایجاد و شروع تکمیل' }}
+        </button>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="page-card">
+  <div class="card-header">
+    <div>
+      <h2>نمونه‌های چک‌لیست</h2>
+      @if (selectedSoftwareId()) {
+        <p class="muted">نرم‌افزار: {{ softwareName(selectedSoftwareId()) }}</p>
+      }
+    </div>
+  </div>
+
+  @if (!selectedSoftwareId()) {
+    <app-empty-state
+      title="نرم‌افزاری انتخاب نشده است"
+      description="برای مشاهده نمونه‌های چک‌لیست، نرم‌افزار مورد نظر را از فهرست بالا انتخاب کنید."
+    />
+  } @else if (loadingInstances()) {
+    <app-loading label="در حال بارگذاری نمونه‌های چک‌لیست..." />
+  } @else if (instances().length === 0) {
+    <app-empty-state
+      title="چک‌لیستی برای این نرم‌افزار وجود ندارد"
+      description="در صورت داشتن دسترسی، یک نمونه چک‌لیست جدید از قالب‌های موجود ایجاد کنید."
+    />
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>نرم‌افزار</th>
+            <th>نسخه قالب</th>
+            <th>وضعیت</th>
+            <th>امتیاز کل</th>
+            <th>ارزیاب</th>
+            <th>تاریخ ارزیابی</th>
+            <th>تاریخ ایجاد</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (instance of instances(); track instance.id) {
+            <tr>
+              <td>{{ softwareName(instance.softwareId) }}</td>
+              <td>{{ instance.versionNumber ?? '—' }}</td>
+              <td><app-status-badge [value]="instance.status" /></td>
+              <td>
+                @if (instance.totalScore !== null && instance.totalScore !== undefined) {
+                  <strong>{{ instance.totalScore }}</strong>
+                } @else {
+                  —
+                }
+              </td>
+              <td>{{ instance.assessedBy || '—' }}</td>
+              <td>{{ instance.assessedDate | jalaliDate }}</td>
+              <td>{{ instance.createdDate | jalaliDate }}</td>
+              <td>
+                <a
+                  class="btn btn-primary btn-sm"
+                  [routerLink]="['/checklist/instances', instance.id]"
+                  [queryParams]="{ softwareId: instance.softwareId }"
+                >
+                  تکمیل / مشاهده
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

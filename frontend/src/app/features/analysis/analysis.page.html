@@ -1,0 +1,177 @@
+<section class="page-header">
+  <div>
+    <h1>فرم‌های تحلیل و طراحی</h1>
+    @if (software(); as softwareItem) {
+      <p>
+        <span class="inline-code">{{ softwareItem.code }}</span>
+        {{ softwareItem.nameFa }} — ۱۱ دسته‌بندی تحلیل و طراحی
+      </p>
+    }
+  </div>
+  <div class="page-actions">
+    @if (softwareId()) {
+      <a class="btn btn-outline" [routerLink]="['/software', softwareId()]">شناسنامه نرم‌افزار</a>
+      <a class="btn btn-outline" routerLink="/checklist/instances" [queryParams]="{ softwareId: softwareId() }">
+        چک‌لیست‌ها
+      </a>
+    }
+    <a class="btn btn-outline" routerLink="/analysis">انتخاب نرم‌افزار دیگر</a>
+  </div>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <app-loading label="در حال بارگذاری ۱۱ دسته‌بندی تحلیل و طراحی..." />
+} @else if (!error()) {
+  <section class="page-card">
+    <div class="analysis-progress">
+      <div class="card-header">
+        <div>
+          <h2>پیشرفت تکمیل دسته‌بندی‌ها</h2>
+          <p class="muted">{{ completedSections() }} از {{ sections().length }} دسته دارای محتوا هستند.</p>
+        </div>
+        <strong>{{ completedSections() }} / {{ sections().length }}</strong>
+      </div>
+      <div class="progress-track" role="progressbar" [attr.aria-valuenow]="completedSections()" aria-valuemin="0" [attr.aria-valuemax]="sections().length">
+        <span class="progress-fill" [style.width]="progressWidth()"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="analysis-layout">
+    <aside class="page-card analysis-sidebar" aria-label="دسته‌بندی‌های تحلیل و طراحی">
+      <h2>دسته‌بندی‌ها</h2>
+      <nav class="category-nav">
+        @for (section of sections(); track section.category) {
+          <button
+            type="button"
+            class="category-nav-item"
+            [class.active]="activeCategory() === section.category"
+            [attr.aria-current]="activeCategory() === section.category ? 'true' : null"
+            (click)="selectCategory(section.category)"
+          >
+            <span class="category-nav-icon" aria-hidden="true">{{ metaFor(section.category).icon }}</span>
+            <span class="category-nav-text">
+              <span class="category-nav-title">
+                <span class="inline-code">{{ section.category }}</span>
+                {{ section.title }}
+              </span>
+              <small class="muted">{{ metaFor(section.category).hint }}</small>
+            </span>
+            <span
+              class="category-dot"
+              [class.done]="hasContent(section.category)"
+              [attr.title]="hasContent(section.category) ? 'دارای محتوا' : 'بدون محتوا'"
+            ></span>
+          </button>
+        }
+      </nav>
+    </aside>
+
+    <div class="analysis-editor">
+      @if (selectedSection(); as section) {
+        <section class="page-card">
+          <div class="card-header">
+            <div>
+              <h2>
+                <span class="inline-code">{{ section.category }}</span>
+                {{ section.title }}
+              </h2>
+              <p class="muted">{{ metaFor(section.category).hint }}</p>
+            </div>
+            <span class="badge" [class.badge-success]="hasContent(section.category)" [class.badge-neutral]="!hasContent(section.category)">
+              {{ hasContent(section.category) ? 'تکمیل شده' : 'تکمیل نشده' }}
+            </span>
+          </div>
+
+          <div class="form-field">
+            <label for="analysisContent">محتوای تحلیل و طراحی</label>
+            <textarea
+              id="analysisContent"
+              rows="14"
+              [formControl]="form.controls.content"
+              [readonly]="!canEdit()"
+              placeholder="محتوا، تصمیم‌ها، مستندات و نکات این دسته‌بندی را اینجا ثبت کنید..."
+            ></textarea>
+            <small class="field-hint">
+              آخرین ویرایش: {{ section.updatedBy || '—' }} — {{ section.updatedDate | jalaliDate: true }}
+            </small>
+          </div>
+
+          <div class="form-actions">
+            @if (canEdit()) {
+              <button type="button" class="btn btn-primary" [disabled]="saving()" (click)="saveSection()">
+                {{ saving() ? 'در حال ذخیره...' : 'ذخیره محتوای دسته' }}
+              </button>
+            } @else {
+              <span class="badge badge-neutral">نقش شما فقط اجازه مشاهده دارد</span>
+            }
+          </div>
+        </section>
+
+        <section class="page-card">
+          <div class="card-header">
+            <div>
+              <h2>مستندات متصل به این دسته</h2>
+              <p class="muted">فقط مستندات همان نرم‌افزار قابل اتصال هستند.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" [routerLink]="['/software', softwareId()]">
+              مدیریت و بارگذاری مستندات
+            </a>
+          </div>
+
+          @if ((section.documentIds ?? []).length === 0) {
+            <p class="muted">هنوز مستندی به این دسته متصل نشده است.</p>
+          } @else {
+            <ul class="linked-document-list">
+              @for (documentId of section.documentIds; track documentId) {
+                <li>
+                  <span>
+                    <strong>{{ documentTitle(documentId) }}</strong>
+                    <small class="muted inline-code">{{ documentId }}</small>
+                  </span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    [disabled]="downloadingDocumentId() === documentId"
+                    (click)="downloadDocument(documentId)"
+                  >
+                    {{ downloadingDocumentId() === documentId ? 'در حال دانلود...' : 'دانلود مستند' }}
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+
+          @if (canEdit()) {
+            @if (documents().length === 0) {
+              <div class="alert alert-info">
+                برای این نرم‌افزار مستندی ثبت نشده است. ابتدا از بخش شناسنامه نرم‌افزار، مستند بارگذاری کنید.
+              </div>
+            } @else if (availableDocuments().length === 0) {
+              <p class="muted">همه مستندات این نرم‌افزار به این دسته متصل شده‌اند.</p>
+            } @else {
+              <div class="link-document-row">
+                <div class="form-field">
+                  <label for="documentToLink">انتخاب مستند برای اتصال</label>
+                  <select id="documentToLink" [formControl]="form.controls.documentId">
+                    <option value="">— انتخاب مستند —</option>
+                    @for (doc of availableDocuments(); track doc.id) {
+                      <option [value]="doc.id">{{ doc.title }} ({{ doc.documentType || 'مستند' }})</option>
+                    }
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary" [disabled]="linking()" (click)="linkDocument()">
+                  {{ linking() ? 'در حال اتصال...' : 'اتصال مستند' }}
+                </button>
+              </div>
+            }
+          }
+        </section>
+      }
+    </div>
+  </div>
+}

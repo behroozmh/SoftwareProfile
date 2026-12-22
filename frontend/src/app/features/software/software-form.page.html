@@ -1,0 +1,145 @@
+<section class="page-header">
+  <div>
+    <h1>{{ isEdit() ? 'ویرایش شناسنامه نرم‌افزار' : 'ثبت شناسنامه نرم‌افزار' }}</h1>
+    <p>
+      {{ isEdit() ? 'اطلاعات شناسنامه را به‌روزرسانی کنید.' : 'اطلاعات پایه دارایی نرم‌افزاری را وارد کنید؛ کد یکتا خودکار تولید می‌شود.' }}
+    </p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline" [routerLink]="isEdit() ? ['/software', softwareId()] : ['/software']">بازگشت</a>
+  </div>
+</section>
+
+<section class="page-card">
+  @if (loading()) {
+    <app-loading label="در حال دریافت اطلاعات شناسنامه..." />
+  } @else {
+    @if (error()) {
+      <div class="alert alert-error" role="alert">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>اطلاعات پایه</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="nameFa">نام فارسی نرم‌افزار <span class="required">*</span></label>
+          <input
+            id="nameFa"
+            type="text"
+            formControlName="nameFa"
+            maxlength="200"
+            placeholder="مثلاً سامانه مدیریت اسناد"
+            [attr.aria-invalid]="hasError('nameFa')"
+          />
+          @if (hasError('nameFa', 'required')) {
+            <small class="field-error">نام فارسی نرم‌افزار الزامی است.</small>
+          } @else if (hasError('nameFa', 'maxlength')) {
+            <small class="field-error">نام فارسی حداکثر ۲۰۰ نویسه می‌تواند باشد.</small>
+          }
+        </div>
+        <div class="form-field">
+          <label for="nameEn">نام انگلیسی</label>
+          <input
+            id="nameEn"
+            type="text"
+            formControlName="nameEn"
+            maxlength="200"
+            dir="ltr"
+            placeholder="Document Management System"
+            [attr.aria-invalid]="hasError('nameEn')"
+          />
+          @if (hasError('nameEn', 'maxlength')) {
+            <small class="field-error">نام انگلیسی حداکثر ۲۰۰ نویسه می‌تواند باشد.</small>
+          }
+        </div>
+        <div class="form-field span-2">
+          <label for="description">توضیحات</label>
+          <textarea id="description" formControlName="description" rows="3" placeholder="توضیح کوتاه درباره هدف و دامنه نرم‌افزار"></textarea>
+        </div>
+      </div>
+
+      <h2 class="section-title">مالکیت و مسئولیت‌ها</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="ownerUnit">واحد مالک / بهره‌بردار</label>
+          <input id="ownerUnit" type="text" formControlName="ownerUnit" maxlength="200" placeholder="واحد فناوری اطلاعات" />
+          @if (hasError('ownerUnit', 'maxlength')) {
+            <small class="field-error">حداکثر ۲۰۰ نویسه مجاز است.</small>
+          }
+        </div>
+        <div class="form-field">
+          <label for="businessGroup">گروه کسب‌وکار</label>
+          <input id="businessGroup" type="text" formControlName="businessGroup" maxlength="100" placeholder="فناوری، مالی، عملیات..." />
+          @if (hasError('businessGroup', 'maxlength')) {
+            <small class="field-error">حداکثر ۱۰۰ نویسه مجاز است.</small>
+          }
+        </div>
+        <div class="form-field">
+          <label for="productOwner">مالک محصول</label>
+          <input id="productOwner" type="text" formControlName="productOwner" maxlength="200" />
+        </div>
+        <div class="form-field">
+          <label for="projectManager">مدیر پروژه</label>
+          <input id="projectManager" type="text" formControlName="projectManager" maxlength="200" />
+        </div>
+        <div class="form-field">
+          <label for="technicalManager">مدیر فنی</label>
+          <input id="technicalManager" type="text" formControlName="technicalManager" maxlength="200" />
+        </div>
+        <div class="form-field">
+          <label for="productionTeam">تیم تولید / پشتیبانی</label>
+          <input id="productionTeam" type="text" formControlName="productionTeam" maxlength="200" />
+        </div>
+      </div>
+
+      <h2 class="section-title">چرخه عمر و طبقه‌بندی</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="lifecycleStatus">وضعیت چرخه عمر</label>
+          <select id="lifecycleStatus" formControlName="lifecycleStatus">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="importanceLevel">سطح اهمیت</label>
+          <select id="importanceLevel" formControlName="importanceLevel">
+            <option value="">انتخاب کنید</option>
+            @for (level of importanceLevels; track level.value) {
+              <option [value]="level.value">{{ level.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="sensitivityLevel">سطح حساسیت</label>
+          <select id="sensitivityLevel" formControlName="sensitivityLevel">
+            <option value="">انتخاب کنید</option>
+            @for (level of sensitivityLevels; track level.value) {
+              <option [value]="level.value">{{ level.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-field"></div>
+        <div class="form-field">
+          <label for="startDate">تاریخ شروع</label>
+          <input id="startDate" type="date" formControlName="startDate" />
+        </div>
+        <div class="form-field">
+          <label for="goLiveDate">تاریخ بهره‌برداری</label>
+          <input id="goLiveDate" type="date" formControlName="goLiveDate" [attr.aria-invalid]="showDateRangeError()" />
+          @if (showDateRangeError()) {
+            <small class="field-error">تاریخ بهره‌برداری نمی‌تواند پیش از تاریخ شروع باشد.</small>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+          {{ submitting() ? 'در حال ذخیره...' : isEdit() ? 'ذخیره تغییرات' : 'ثبت شناسنامه' }}
+        </button>
+        <a class="btn btn-outline" [routerLink]="isEdit() ? ['/software', softwareId()] : ['/software']">انصراف</a>
+      </div>
+    </form>
+  }
+</section>

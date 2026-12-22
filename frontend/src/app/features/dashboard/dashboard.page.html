@@ -1,0 +1,197 @@
+<section class="page-header">
+  <div>
+    <h1>داشبورد مدیریتی</h1>
+    <p>
+      خوش آمدید {{ auth.user()?.displayName || auth.user()?.username }}؛ نمای کلی سبد نرم‌افزارهای سازمان.
+    </p>
+  </div>
+  <div class="page-actions">
+    <button type="button" class="btn btn-outline" [disabled]="loading()" (click)="retry()">به‌روزرسانی آمار</button>
+    <a class="btn btn-primary" routerLink="/software">مدیریت نرم‌افزارها</a>
+  </div>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+  <div class="page-actions">
+    <button type="button" class="btn btn-primary" (click)="retry()">تلاش دوباره</button>
+  </div>
+} @else if (loading()) {
+  <app-loading label="در حال محاسبه آمار سبد نرم‌افزار..." />
+} @else if (metrics(); as data) {
+  <section class="stat-grid" aria-label="کارت‌های آماری">
+    <article class="stat-card stat-primary">
+      <span class="stat-icon" aria-hidden="true">▤</span>
+      <div>
+        <span class="stat-label">کل نرم‌افزارهای فعال</span>
+        <strong class="stat-value">{{ data.totalSoftware }}</strong>
+        <small class="muted">شناسنامه‌های ایجادشده در سامانه</small>
+      </div>
+    </article>
+    <article class="stat-card stat-success">
+      <span class="stat-icon" aria-hidden="true">●</span>
+      <div>
+        <span class="stat-label">نرم‌افزارهای عملیاتی</span>
+        <strong class="stat-value">{{ data.operationalSoftware }}</strong>
+        <small class="muted">در وضعیت «عملیاتی»</small>
+      </div>
+    </article>
+    <article class="stat-card stat-warning">
+      <span class="stat-icon" aria-hidden="true">◐</span>
+      <div>
+        <span class="stat-label">در حال تحلیل / طراحی / توسعه</span>
+        <strong class="stat-value">{{ data.inProgressSoftware }}</strong>
+        <small class="muted">وضعیت‌های «در حال ...»</small>
+      </div>
+    </article>
+    <article class="stat-card stat-info">
+      <span class="stat-icon" aria-hidden="true">☑</span>
+      <div>
+        <span class="stat-label">قالب‌های چک‌لیست</span>
+        <strong class="stat-value">{{ data.checklistTemplateCount }}</strong>
+        <small class="muted">قالب‌های پویا در پایگاه داده</small>
+      </div>
+    </article>
+    <article class="stat-card stat-neutral">
+      <span class="stat-icon" aria-hidden="true">○</span>
+      <div>
+        <span class="stat-label">پیشنهادی</span>
+        <strong class="stat-value">{{ data.proposedSoftware }}</strong>
+        <small class="muted">در انتظار ورود به چرخه تحلیل</small>
+      </div>
+    </article>
+    <article class="stat-card stat-danger">
+      <span class="stat-icon" aria-hidden="true">■</span>
+      <div>
+        <span class="stat-label">متوقف‌شده / بازنشسته</span>
+        <strong class="stat-value">{{ data.retiredOrStoppedSoftware }}</strong>
+        <small class="muted">نیازمند بررسی جایگزینی</small>
+      </div>
+    </article>
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="page-card">
+      <div class="card-header">
+        <div>
+          <h2>توزیع وضعیت چرخه عمر</h2>
+          <p class="muted">بر اساس {{ data.totalSoftware }} نرم‌افزار</p>
+        </div>
+      </div>
+      @if (data.lifecycleDistribution.length === 0) {
+        <p class="muted">برای نمایش توزیع، ابتدا نرم‌افزاری ثبت کنید.</p>
+      } @else {
+        <div class="bar-list">
+          @for (item of data.lifecycleDistribution; track item.status) {
+            <div class="bar-item">
+              <div class="bar-head">
+                <span><app-status-badge [value]="item.status" /></span>
+                <span class="muted">{{ item.count }} مورد ({{ item.percent }}٪)</span>
+              </div>
+              <div class="progress-track">
+                <span class="progress-fill" [style.width]="barWidth(item.count, data.totalSoftware)"></span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="page-card">
+      <div class="card-header">
+        <div>
+          <h2>توزیع سطح اهمیت</h2>
+          <p class="muted">طبقه‌بندی دارایی‌ها بر اساس اهمیت</p>
+        </div>
+      </div>
+      @if (data.importanceDistribution.length === 0) {
+        <p class="muted">داده‌ای برای نمایش وجود ندارد.</p>
+      } @else {
+        <div class="bar-list">
+          @for (item of data.importanceDistribution; track item.level) {
+            <div class="bar-item">
+              <div class="bar-head">
+                <span>{{ levelLabel(item.level) }}</span>
+                <span class="muted">{{ item.count }} مورد</span>
+              </div>
+              <div class="progress-track">
+                <span class="progress-fill" [style.width]="barWidth(item.count, data.totalSoftware)"></span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="page-card">
+      <div class="card-header">
+        <div>
+          <h2>آخرین نرم‌افزارهای ثبت‌شده</h2>
+          <p class="muted">۵ شناسنامه جدید</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" routerLink="/software">مشاهده همه</a>
+      </div>
+      @if (data.recentSoftware.length === 0) {
+        <p class="muted">هنوز نرم‌افزاری ثبت نشده است.</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>کد</th>
+                <th>نام</th>
+                <th>وضعیت</th>
+                <th>تاریخ ثبت</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (software of data.recentSoftware; track software.id) {
+                <tr>
+                  <td><span class="inline-code">{{ software.code }}</span></td>
+                  <td>
+                    <a [routerLink]="['/software', software.id]"><strong>{{ software.nameFa }}</strong></a>
+                  </td>
+                  <td><app-status-badge [value]="software.lifecycleStatus" /></td>
+                  <td>{{ software.createdDate | jalaliDate }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="page-card">
+      <div class="card-header">
+        <div>
+          <h2>دسترسی سریع</h2>
+          <p class="muted">میان‌برهای پرکاربرد سامانه</p>
+        </div>
+      </div>
+      <div class="quick-links">
+        <a class="quick-link" routerLink="/software/new">
+          <strong>ثبت شناسنامه نرم‌افزار</strong>
+          <small>ایجاد شناسنامه جدید با کد یکتا</small>
+        </a>
+        <a class="quick-link" routerLink="/software">
+          <strong>فهرست شناسنامه‌ها</strong>
+          <small>جست‌وجو، ویرایش و مدیریت نرم‌افزارها</small>
+        </a>
+        <a class="quick-link" routerLink="/checklist/templates">
+          <strong>قالب‌های چک‌لیست</strong>
+          <small>مشاهده و مدیریت چک‌لیست‌های پویا</small>
+        </a>
+        <a class="quick-link" routerLink="/checklist/instances">
+          <strong>تکمیل چک‌لیست نرم‌افزار</strong>
+          <small>پاسخ به سؤالات، ثبت شاهد و مشاهده امتیاز</small>
+        </a>
+        <a class="quick-link" routerLink="/analysis">
+          <strong>فرم‌های تحلیل و طراحی</strong>
+          <small>۱۱ دسته‌بندی تحلیل، طراحی و اتصال مستندات</small>
+        </a>
+      </div>
+    </section>
+  </div>
+}
