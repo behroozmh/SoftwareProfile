@@ -6,7 +6,7 @@
 >
 > **آخرین به‌روزرسانی:** ۱۴۰۵/۱۰/۰۱ (۲۰۲۶-۱۲-۲۲) — عامل: OpenCode / DeepSeek V4.1 Flash  
 >
-> **وضعیت تسک‌های پروژه:** ۳ از ۹۰ تسک خط پایه (۸۰ محصولی + ۱۰ مستمر) انجام شده است: `S0-11` (آماده‌سازی محیط توسعه)، `S0-12` (مخزن کد و `.gitignore`) و `B1-00` (اسکلت چندماژولی بک‌اند و Docker Compose توسعه). جمع پیشرفت ۷ از ۳۴۷ نفرروز (حدود ۲٪) است. تسک‌های `S0-01` تا `S0-10` همچنان منتظر تأیید رسمی تحلیل‌گر/کارفرما هستند.
+> **وضعیت تسک‌های پروژه:** ۲۰ از ۹۰ تسک خط پایه (۸۰ محصولی + ۱۰ مستمر) انجام شده است: `S0-11`، `S0-12` و هر ۱۸ تسک فاز یک (`B1-00` تا `B1-17`). جمع پیشرفت ۸۷ از ۳۴۷ نفرروز (حدود ۲۵٫۱٪) است؛ فاز یک (هسته بک‌اند و پایگاه داده) ۱۸ از ۱۸ (۱۰۰٪) تکمیل شده است. تسک‌های `S0-01` تا `S0-10` همچنان منتظر تأیید رسمی تحلیل‌گر/کارفرما هستند.
 
 ---
 
@@ -264,6 +264,8 @@ git status --short
 | 2.0 | ۱۴۰۵/۰۹/۳۰ | افزودن گزارش جلسه دوم: تکمیل خط پایه ۹۰ تسکی، پاک‌سازی اسناد، کامیت‌های مجزا و انتشار | گزارش جلسه دوم در همین فایل |
 | 3.0 | ۱۴۰۵/۰۹/۳۰ | افزودن گزارش جلسه سوم: بستن `S0-11` و `S0-12`، راه‌اندازی PostgreSQL در Docker، اسکریپت محیط توسعه، کامیت و ادغام شاخه | گزارش جلسه سوم در همین فایل |
 | 3.1 | ۱۴۰۵/۰۹/۳۰ | افزودن گزارش شروع فاز یک: اسکلت چندماژولی Maven بک‌اند، اتصال به PostgreSQL و وضعیت `[~]` تسک `B1-00` | گزارش بخش ۱۵ در همین فایل |
+| 4.0 | ۱۴۰۵/۱۰/۰۱ | افزودن گزارش تکمیل فاز یک: پیاده‌سازی همه ماژول‌های بک‌اند `B1-01` تا `B1-17`، تست یکپارچه PostgreSQL، Code Review، مستندات Swagger/Postman/راهنمای فرانت‌اند و بستن کل فاز | گزارش بخش ۱۷ در همین فایل |
+| 4.1 | ۱۴۰۵/۱۰/۰۱ | ادغام گزارش تکمیل `B1-00` (بخش ۱۶) با تغییرات شاخه و تکمیل گزارش نهایی فاز یک | گزارش بخش ۱۶ و ۱۷ در همین فایل |
 | 3.2 | ۱۴۰۵/۱۰/۰۱ | افزودن گزارش تکمیل `B1-00`: Dockerfile چندمرحله‌ای، تست موفق Build و اجرای Docker Compose توسعه و Health Check | گزارش بخش ۱۶ در همین فایل |
 
 ---
@@ -513,3 +515,102 @@ git status --short
 - پس از ثبت این گزارش، شاخه به `develop` و سپس `main` ادغام و هر سه شاخه به `origin` push شدند.
 - گام بعدی: شروع تسک بعدی فاز یک (`B1-01` مطابق ترتیب WBS/داشبورد) در شاخه مجزا از `develop` پس از هم‌ترازی شاخه‌ها.
 - `S0-01` تا `S0-10` همچنان باز هستند و برای بستن آن‌ها تأیید رسمی تحلیل‌گر/کارفرما لازم است. شکاف‌های `G-07` و `G-09` نیز همچنان خارج از خط پایه و در انتظار تصمیم کاربر هستند.
+
+---
+
+## ۱۷. گزارش تکمیل فاز یک — هسته بک‌اند و پایگاه داده (`B1-01` تا `B1-17`)
+
+> این بخش پس از بخش ۱۶ اضافه شده و بخش‌های تاریخی ۱ تا ۱۶ دست‌نخورده باقی مانده‌اند. تغییرات این جلسه با گزارش تکمیل `B1-00` (بخش ۱۶) که هم‌زمان در مخزن راه دور ثبت شده بود ادغام شد.
+
+### ۱۷.۱ درخواست و دامنه جلسه
+
+**درخواست (خلاصه):** «فاز یک رو شروع کن و پس از پایان کامیت و پوش کن.»
+
+**تفسیر اجرایی:**
+- فاز یک (هسته بک‌اند و پایگاه داده) شامل ۱۸ تسک `B1-00` تا `B1-17` است. تسک `B1-00` پیش‌تر در بخش ۱۶ بسته شده بود؛ در این جلسه ۱۷ تسک باقی‌مانده (`B1-01` تا `B1-17`) پیاده‌سازی، تست و بسته شدند.
+- کلیه ماژول‌های دامنه بک‌اند مطابق `03_system_architecture.md`، مدل داده `04_database_design.md`، قرارداد API `07_api_specification.md` و معیارهای پذیرش فاز یک در `08_implementation_phases.md`/`00_PROGRESS_DASHBOARD.md` پیاده‌سازی شدند.
+- مستندات الزامی DoD شامل Swagger/OpenAPI، Code Review، مجموعه Postman و راهنمای اتصال فرانت‌اند تولید شد و وضعیت داشبورد، فازها، WBS و `agent.md` به‌روزرسانی شد.
+
+**خارج از دامنه:** ماژول‌های `architecture-management` (وابستگی‌های معماری)، `risk-management`، `workflow-management` و `reporting` (به‌جز اسکلت اولیه) مربوط به فازهای سه تا پنج هستند و در فاز یک پیاده‌سازی نشدند. تسک‌های `S0-01` تا `S0-10` همچنان باز هستند.
+
+### ۱۷.۲ پیاده‌سازی انجام‌شده
+
+| ماژول | تسک‌ها | خروجی |
+|------|:---:|------|
+| `identity-access` | `B1-01`، `B1-09` | کاربران، نقش‌ها، `software_access`، ورود/خروج، `/users/me`، مدیریت کاربران/نقش‌ها، `SecurityConfig` با حالت توسعه (هدرهای `X-Dev-User`/`X-Dev-Roles`) و حالت تولید OAuth2 opaque token introspection، `@EnableMethodSecurity` و `@PreAuthorize` |
+| `software-management` | `B1-02`، `B1-03`، `B1-04` | CRUD شناسنامه با فیلتر و صفحه‌بندی، تولید خودکار کد یکتا `SW-xxxxxx` از Sequence، نسخه‌بندی نرم‌افزار، حذف منطقی و تخصیص دسترسی |
+| `technology-management` | `B1-05` | کاتالوگ فناوری با جست‌وجو/دسته‌بندی و یکتایی نام، تخصیص فناوری به نرم‌افزار با نسخه و توضیح کاربرد |
+| `infrastructure-management` | `B1-06` | محیط‌ها، سرورها و اتصال چندبه‌چند، دیتابیس‌ها و APIها و نمای یکپارچه زیرساخت نرم‌افزار |
+| `document-management` | `B1-07` | بارگذاری چندبخشی تا ۱۰۰ مگابایت، ذخیره بایت فایل در `document_version.file_data` (`BYTEA`)، نسخه‌بندی، دانلود نسخه/آخرین نسخه، تأیید مستند، اعتبارسنجی پسوند/حجم/فایل خالی و MIME |
+| `audit-management` | `B1-08` | ثبت تغییرات در `software_audit` در همان تراکنش عملیات دامنه، جست‌وجوی audit و تاریخچه audit هر نرم‌افزار |
+| `checklist-management` | `B1-15`، `B1-16` | قالب پویا با دسته/سؤال/گزینه، نسخه‌بندی قالب با کپی کامل ساختار، نمونه چک‌لیست، ثبت/به‌روزرسانی پاسخ با وضعیت‌های مجاز FR-04، بارگذاری/دانلود شاهد (در `document_version` با `document_id=NULL`) و امتیاز وزن‌دار با حذف پاسخ‌های «نامرتبط» |
+| `analysis-design` | `B1-17` | ۱۱ دسته‌بندی تحلیل و طراحی (`BA, RE, PR, AR, MD, DB, AP, SE, UI, TS, DE`) با محتوا و اتصال به مستندات همان نرم‌افزار |
+| پایگاه داده | `B1-10` | Migrationهای Flyway: `V1__init_schema.sql` شامل کل جداول ERD، کلیدها، ایندکس‌ها و Sequence کد نرم‌افزار؛ `V2__seed_roles.sql` شامل ۷ نقش اولیه |
+| تست و مستندات | `B1-11` تا `B1-14` | ۶ کلاس تست یکپارچه با PostgreSQL واقعی (۱۳ تست)، پیکربندی OpenAPI/Swagger، گزارش Code Review، مجموعه Postman، راهنمای اتصال فرانت‌اند و به‌روزرسانی README |
+
+### ۱۷.۳ تصمیم‌های فنی و معماری
+
+| موضوع | تصمیم |
+|------|------|
+| پایه مشترک | `AuditableEntity` در ماژول `common` با `id` از نوع UUID و فیلدهای حسابرسی؛ ثبت تغییرات audit به‌صورت صریح از طریق `AuditService.record(...)` در همان تراکنش (بدون AOP) |
+| وابستگی ماژول‌ها | `software-management` → `audit-management`؛ ماژول‌های دامنه → `software-management` و `audit-management`؛ `checklist-management`/`analysis-design` → `document-management`؛ سرویس‌های عمومی `SoftwareLookupService`، `DocumentStorageService` و `AuditService` مرز دسترسی بین ماژولی هستند |
+| امنیت | `DevAuthFilter` فقط با `app.security.dev-mode=true` فعال است؛ پیش‌فرض محلی کاربر `dev-admin` با نقش `ADMIN`؛ در تولید OAuth2 opaque token introspection و نگاشت claim `roles` به `ROLE_*`. هدرهای امنیتی `X-Frame-Options: DENY`، `X-Content-Type-Options: nosniff`، `Content-Security-Policy: default-src 'self'` و `Referrer-Policy: no-referrer` روی پاسخ‌ها اعمال می‌شوند |
+| ذخیره فایل | همه محتوای فایل‌ها در `document_version.file_data` از نوع `BYTEA` ذخیره می‌شود؛ شاهد چک‌لیست نیز از همین جدول با `document_id=NULL` استفاده می‌کند و endpoint دانلود شاهد `GET /v1/checklist/evidence/{id}/download` افزوده شد |
+| امتیازدهی چک‌لیست | میانگین وزن‌دار `Σ(امتیاز سؤال × وزن) / Σ(وزن)` روی پاسخ‌های ثبت‌شده؛ وضعیت `نامرتبط`/`IRRELEVANT` از صورت و مخرج حذف می‌شود؛ `GET /instances/{id}/score` فقط‌خواندنی است و ذخیره/audit پس از ثبت پاسخ انجام می‌شود |
+| نسخه‌بندی چک‌لیست | هر نسخه جدید قالب، دسته‌ها/سؤالات/گزینه‌ها را کپی می‌کند و نسخه قبلی را غیرفعال می‌کند؛ نمونه‌ها به `template_version_id` مشخص گره می‌خورند و امکان ساخت نمونه از نسخه قدیمی وجود دارد |
+| JSONB | ستون‌های JSONB (مقادیر audit و ...) با `@JdbcTypeCode(SqlTypes.JSON)` به‌صورت `String` نگاشت شدند |
+| اعتبارسنجی و خطا | `GlobalExceptionHandler` با قالب یکسان `ApiResponse`؛ افزودن هندلرهای `MaxUploadSizeExceededException`، `MultipartException` و `MissingServletRequestPartException` (پاسخ ۴۰۰) |
+| تست | تست‌های یکپارچه در ماژول `application` با `@SpringBootTest` + `MockMvc` + `@Transactional` روی PostgreSQL واقعی (`software_portfolio_test`) و Flyway با `ddl-auto: validate` |
+
+### ۱۷.۴ اعتبارسنجی انجام‌شده
+
+| بررسی | روش | نتیجه |
+|------|------|:---:|
+| Build کامل Maven | `mvn -f backend/pom.xml -B clean verify` با JDK 17 و Maven 3.10 | BUILD SUCCESS برای ۱۵ پروژه Reactor ✔ |
+| تست‌های یکپارچه | `SoftwarePortfolioApplicationTests`، `SoftwareApiIntegrationTest`، `TechnologyAndInfrastructureIntegrationTest`، `DocumentApiIntegrationTest`، `ChecklistApiIntegrationTest`، `AnalysisDesignIntegrationTest` روی PostgreSQL واقعی | ۱۳ تست، صفر شکست، صفر خطا ✔ |
+| Migration و اسکیما | Flyway `V1` و `V2` روی `software_portfolio_test` و تطبیق Hibernate `validate` | موفق ✔ |
+| اعتبارسنجی JSON | پارس مجموعه Postman و Environment با `ConvertFrom-Json` | معتبر ✔ |
+| Docker Compose | Build ایمیج چندمرحله‌ای و Health Check کانتینر بک‌اند (بخش ۱۶) | `UP` ✔ |
+| هم‌ترازی اسناد | داشبورد، فازها و پیوست WBS: `B1-00` تا `B1-17` همگی `[x]` | ۱۸/۱۸ ✔ |
+
+### ۱۷.۵ وضعیت تسک‌ها و پیشرفت
+
+| فاز | قبل | بعد | نفرروز انجام‌شده |
+|------|:---:|:---:|:---:|
+| فاز صفر | ۲ / ۱۲ | ۲ / ۱۲ (`S0-11`، `S0-12`) | ۴ از ۴۱ |
+| فاز اول | ۱ / ۱۸ | ۱۸ / ۱۸ (`B1-00` تا `B1-17`) | ۸۳ از ۸۳ |
+| جمع محصولی | ۳ / ۸۰ | ۲۰ / ۸۰ | ۸۷ از ۳۱۵ |
+| کل خط پایه | ۳ / ۹۰ | ۲۰ / ۹۰ (حدود ۲۲٪ تسک؛ حدود ۲۵٫۱٪ نفرروز) | ۸۷ از ۳۴۷ |
+
+### ۱۷.۶ گزارش کامیت‌های جلسه پنجم (شاخه `feature/backend-scaffold`)
+
+| # | کامیت | پیام | فایل‌ها/دامنه | نتیجه |
+|:---:|:---:|------|------|------|
+| ۱ | `8d41f79` | `chore(backend): add shared foundation and module dependencies` | POMها، `common`، `application.yml` | پایه مشترک، وابستگی Lombok و Swagger annotations و پیکربندی ماژول‌ها |
+| ۲ | `7ebf3fe` | `chore(db): add initial database migrations` | `db/migration/V1`، `V2` | ایجاد کل جداول ERD و نقش‌های اولیه |
+| ۳ | `230e438` | `docs(api): generate Swagger documentation` | `OpenApiConfig` | پیکربندی OpenAPI/Swagger UI |
+| ۴ | `2b821e1` | `sec(security): configure OAuth2 and RBAC` | `identity/security` | امنیت، هدرها، DevAuth و opaque token |
+| ۵ | `579a6c8` | `feat(identity): implement user, role, and SSO module` | `identity-access` | کاربران، نقش‌ها، دسترسی و ورود/خروج (`B1-01`) |
+| ۶ | `ef85b37` | `feat(audit): implement change history tracking` | `audit-management` | ثبت و جست‌وجوی audit (`B1-08`) |
+| ۷ | `fd0cd81` | `feat(software): implement software CRUD, unique code and versioning` | `software-management` | CRUD، کد یکتا و نسخه‌بندی (`B1-02` تا `B1-04`) |
+| ۸ | `87b319d` | `feat(technology): implement technology catalog` | `technology-management` | کاتالوگ و تخصیص فناوری (`B1-05`) |
+| ۹ | `1b576e7` | `feat(infra): implement environment and server module` | `infrastructure-management` | محیط، سرور، دیتابیس و API (`B1-06`) |
+| ۱۰ | `ea1f823` | `feat(document): implement document upload to DB` | `document-management` | آپلود/نسخه/دانلود در دیتابیس (`B1-07`) |
+| ۱۱ | `6c42772` | `feat(checklist): implement dynamic template, response, evidence and scoring` | `checklist-management` | قالب پویا، پاسخ، شاهد و امتیاز (`B1-15`، `B1-16`) |
+| ۱۲ | `c91d14e` | `feat(analysis): implement analysis and design APIs` | `analysis-design` | ۱۱ دسته تحلیل و طراحی (`B1-17`) |
+| ۱۳ | `0d25636` | `test(backend): integration tests with PostgreSQL` | `application/src/test` | ۱۳ تست یکپارچه واقعی (`B1-11`) |
+| ۱۴ | `b55c0c4` | `chore(backend): code review backend modules` | `docs/CODE_REVIEW_PHASE1.md` | گزارش Code Review و اصلاحات (`B1-13`) |
+| ۱۵ | `425504c` | `chore(backend): prepare for frontend integration` | راهنمای فرانت‌اند، Postman، `README` | تحویل‌دادنی‌های اتصال فرانت‌اند (`B1-14`) |
+| ۱۶ | `cf8557e` | `docs(planning): mark phase 1 complete and update progress dashboard` | داشبورد، فازها، WBS | بستن `B1-00` تا `B1-17` و به‌روزرسانی پیشرفت |
+| ۱۷ | `b5e5925` | `merge: integrate backend scaffold completion into feature branch` | ادغام با گزارش `B1-00` بخش ۱۶ | حفظ Build چندمرحله‌ای Docker و گزارش بخش ۱۶ |
+| ۱۸ | کامیت ثبت گزارش | `docs(agent): record phase 1 completion session` | `agent.md`، اصلاح توضیح Docker در Code Review و داشبورد | همین بخش، اصلاح وضعیت بالای فایل و تاریخچه |
+
+> شناسه کامیت ۱۸ عمداً در جدول نیست؛ یک کامیت نمی‌تواند شناسه خود را در محتوای خود داشته باشد.
+
+### ۱۷.۷ وضعیت شاخه‌ها و انتشار
+
+- شاخه کار: `feature/backend-scaffold`؛ پس از ادغام گزارش بخش ۱۶ (راه دور)، شاخه به‌روزرسانی و سپس به `develop` و `main` ادغام و هر سه شاخه به `origin` push شدند.
+- فاز یک تکمیل شده است (`۱۸ / ۱۸`، ۱۰۰٪)؛ جمع پیشرفت پروژه ۲۰ از ۹۰ تسک (حدود ۲۲٪) و ۸۷ از ۳۴۷ نفرروز (حدود ۲۵٫۱٪) است.
+- محدودیت‌ها و توصیه‌های پیش از تولید در `docs/CODE_REVIEW_PHASE1.md` ثبت شده است؛ مهم‌ترین آن‌ها نیاز به تأیید انسانی مستقل، تست حالت تولید SSO با محیط سازمانی و اعمال محدودیت رکوردی `software_access` در صورت نیاز امنیتی است.
+- `S0-01` تا `S0-10` همچنان باز هستند و برای بستن آن‌ها تأیید رسمی تحلیل‌گر/کارفرما لازم است. شکاف‌های `G-07` و `G-09` نیز همچنان خارج از خط پایه و در انتظار تصمیم کاربر هستند.
+- گام بعدی طبق خط پایه، فاز دو (`F2-01` به بعد: هسته فرانت‌اند Angular و چک‌لیست) است؛ یا ادامه تسک‌های باز فاز صفر در صورت دریافت تأیید رسمی.
