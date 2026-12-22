@@ -3,5 +3,6 @@
 *.iml
 *.log
 **/src/test
+**/target
 docker-compose*.yml
 .env
