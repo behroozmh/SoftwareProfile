@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/software_portfolio_test}
+    username: ${TEST_DB_USERNAME:portfolio_user}
+    password: ${TEST_DB_PASSWORD:softwareprofile_dev}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  security:
+    dev-mode: true
+    dev-default-user: dev-admin
+    dev-default-roles: ADMIN
