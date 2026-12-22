@@ -17,10 +17,21 @@ spring:
       hibernate:
         format_sql: true
         default_schema: public
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
   servlet:
     multipart:
       max-file-size: 100MB
       max-request-size: 100MB
+  security:
+    oauth2:
+      resourceserver:
+        opaquetoken:
+          introspection-uri: ${SSO_INTROSPECTION_URI:https://sso.organization.ir/oauth/introspect}
+          client-id: ${SSO_CLIENT_ID:software-portfolio-client}
+          client-secret: ${SSO_CLIENT_SECRET:change-me-in-local-env}
 
 server:
   port: ${SERVER_PORT:8080}
@@ -32,3 +43,20 @@ management:
     web:
       exposure:
         include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  security:
+    dev-mode: ${SECURITY_DEV_MODE:true}
+    dev-default-user: ${SECURITY_DEV_USER:dev-admin}
+    dev-default-roles: ${SECURITY_DEV_ROLES:ADMIN}
+  file:
+    storage:
+      type: database
+      allowed-types: pdf,doc,docx,xls,xlsx,png,jpg,jpeg,vsd,vsdx
+      max-size-bytes: 104857600

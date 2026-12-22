@@ -36,23 +36,23 @@ SRS، ERD، قراردادهای API، مدل گردش کار، قالب شنا�
 
 ### فعالیت‌ها
 - [x] B1-00 راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه → `chore(backend): scaffold multi-module project and dev docker compose`
-- [ ] B1-01 پیاده‌سازی ماژول `identity-access` (کاربران، نقش‌ها، SSO) → `feat(identity): implement user, role, and SSO module`
-- [ ] B1-02 پیاده‌سازی ماژول `software-management` (CRUD شناسنامه) → `feat(software): implement software CRUD`
-- [ ] B1-03 اختصاص کد یکتا به هر نرم‌افزار → `feat(software): implement unique software code generation`
-- [ ] B1-04 مدیریت نسخه‌های نرم‌افزار → `feat(software): implement software versioning`
-- [ ] B1-05 پیاده‌سازی ماژول `technology-management` (کاتالوگ فناوری) → `feat(technology): implement technology catalog`
-- [ ] B1-06 پیاده‌سازی ماژول `infrastructure-management` (محیط، سرور) → `feat(infra): implement environment and server module`
-- [ ] B1-07 پیاده‌سازی ماژول `document-management` (بارگذاری، نسخه‌بندی، ذخیره فایل در دیتابیس) → `feat(document): implement document upload to DB`
-- [ ] B1-08 پیاده‌سازی ماژول `audit-management` (تاریخچه تغییرات) → `feat(audit): implement change history tracking`
-- [ ] B1-09 پیکربندی امنیت Spring Security OAuth2 + RBAC → `sec(security): configure OAuth2 and RBAC`
-- [ ] B1-10 ایجاد migrationهای دیتابیس (Flyway/Liquibase) شامل جدول `document_version` → `chore(db): add initial database migrations`
-- [ ] B1-11 تست یکپارچه بک‌اند با PostgreSQL → `test(backend): integration tests with PostgreSQL`
-- [ ] B1-12 تولید اسناد Swagger/OpenAPI → `docs(api): generate Swagger documentation`
-- [ ] B1-13 Code Review ماژول‌های بک‌اند → `chore(backend): code review backend modules`
-- [ ] B1-14 جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند → `chore(backend): prepare for frontend integration`
-- [ ] B1-15 قالب و نسخه‌بندی چک‌لیست پویا (بک‌اند) → `feat(checklist): implement checklist template and versioning`
-- [ ] B1-16 ثبت پاسخ، شاهد و محاسبه امتیاز (بک‌اند) → `feat(checklist): implement response, evidence, and scoring`
-- [ ] B1-17 ثبت فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی — بک‌اند) → `feat(analysis): implement analysis and design APIs`
+- [x] B1-01 پیاده‌سازی ماژول `identity-access` (کاربران، نقش‌ها، SSO) → `feat(identity): implement user, role, and SSO module`
+- [x] B1-02 پیاده‌سازی ماژول `software-management` (CRUD شناسنامه) → `feat(software): implement software CRUD`
+- [x] B1-03 اختصاص کد یکتا به هر نرم‌افزار → `feat(software): implement unique software code generation`
+- [x] B1-04 مدیریت نسخه‌های نرم‌افزار → `feat(software): implement software versioning`
+- [x] B1-05 پیاده‌سازی ماژول `technology-management` (کاتالوگ فناوری) → `feat(technology): implement technology catalog`
+- [x] B1-06 پیاده‌سازی ماژول `infrastructure-management` (محیط، سرور) → `feat(infra): implement environment and server module`
+- [x] B1-07 پیاده‌سازی ماژول `document-management` (بارگذاری، نسخه‌بندی، ذخیره فایل در دیتابیس) → `feat(document): implement document upload to DB`
+- [x] B1-08 پیاده‌سازی ماژول `audit-management` (تاریخچه تغییرات) → `feat(audit): implement change history tracking`
+- [x] B1-09 پیکربندی امنیت Spring Security OAuth2 + RBAC → `sec(security): configure OAuth2 and RBAC`
+- [x] B1-10 ایجاد migrationهای دیتابیس (Flyway/Liquibase) شامل جدول `document_version` → `chore(db): add initial database migrations`
+- [x] B1-11 تست یکپارچه بک‌اند با PostgreSQL → `test(backend): integration tests with PostgreSQL`
+- [x] B1-12 تولید اسناد Swagger/OpenAPI → `docs(api): generate Swagger documentation`
+- [x] B1-13 Code Review ماژول‌های بک‌اند → `chore(backend): code review backend modules`
+- [x] B1-14 جمع‌بندی و آماده‌سازی برای اتصال فرانت‌اند → `chore(backend): prepare for frontend integration`
+- [x] B1-15 قالب و نسخه‌بندی چک‌لیست پویا (بک‌اند) → `feat(checklist): implement checklist template and versioning`
+- [x] B1-16 ثبت پاسخ، شاهد و محاسبه امتیاز (بک‌اند) → `feat(checklist): implement response, evidence, and scoring`
+- [x] B1-17 ثبت فرم‌های تحلیل و طراحی (۱۱ دسته‌بندی — بک‌اند) → `feat(analysis): implement analysis and design APIs`
 
 ### خروجی
 نسخه اولیه قابل استفاده بک‌اند برای ثبت شناسنامه‌ها، چک‌لیست، تحلیل و طراحی و پایگاه داده PostgreSQL. دروازه خروج: `G1 / MS-02`.
@@ -167,12 +167,12 @@ SRS، ERD، قراردادهای API، مدل گردش کار، قالب شنا�
 | فاز | بازه هفته | تاریخ شمسی | نفرروز | تعداد تسک | وضعیت |
 |------|:---:|:---:|:---:|:---:|------|
 | فاز صفر | ۱ تا ۴ | ۱۴۰۵/۱۰/۰۱ تا ۱۰/۲۸ | ۴۱ | ۱۲ | `[ ]` شروع نشده |
-| فاز اول | ۴ تا ۱۱ | ۱۴۰۵/۱۰/۲۲ تا ۱۲/۱۸ | ۸۳ | ۱۸ | `[ ]` شروع نشده |
+| فاز اول | ۴ تا ۱۱ | ۱۴۰۵/۱۰/۲۲ تا ۱۲/۱۸ | ۸۳ | ۱۸ | `[x]` تکمیل شده |
 | فاز دوم | ۸ تا ۱۵ | ۱۴۰۵/۱۱/۲۰ تا ۱۴۰۶/۰۱/۱۶ | ۴۴ | ۱۲ | `[ ]` شروع نشده |
 | فاز سوم | ۱۲ تا ۱۹ | ۱۴۰۵/۱۲/۱۹ تا ۱۴۰۶/۰۲/۱۳ | ۵۸ | ۱۲ | `[ ]` شروع نشده |
 | فاز چهارم | ۱۶ تا ۲۲ | ۱۴۰۶/۰۱/۱۷ تا ۰۳/۰۳ | ۳۴ | ۱۴ | `[ ]` شروع نشده |
 | فاز پنجم | ۱۹ تا ۲۶ | ۱۴۰۶/۰۲/۰۷ تا ۱۴۰۶/۰۳/۳۱ | ۵۵ | ۱۲ | `[ ]` شروع نشده |
 | مستمر | ۱ تا ۲۶ | ۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱ | ۳۲ | ۱۰ | `[ ]` در جریان برنامه |
-| **کل** | **۱ تا ۲۶** | **۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱** | **۳۴۷** | **۹۰** | **۰٪ پیشرفت** |
+| **کل** | **۱ تا ۲۶** | **۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱** | **۳۴۷** | **۹۰** | **۲۰ تسک از ۹۰ (۲۲٪ تسک؛ حدود ۲۵٪ نفرروز)** |
 
 > **توجه ظرفیت:** با تیم تأییدشده ۴٫۵ نفره و بهره‌وری ۶۰٪، ظرفیت مفید ۲٫۷ FTE (۳۵۱ نفرروز) است و نرخ اشغال ۹۹٪ خواهد بود. توصیه می‌شود برای حفظ تاریخ‌های Milestone، ۰٫۵ تا ۱ FTE به نقش‌های بک‌اند/QA اضافه شود یا شکاف‌های `G-07` و `G-09` فعلاً در دامنه نمانند. جزئیات در `13_wbs.md` بخش ۱۳.۸ آمده است.

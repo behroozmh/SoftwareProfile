@@ -162,7 +162,18 @@ ng serve
 ### ۵. دسترسی
 - بک‌اند: `http://localhost:8080/api`
 - Swagger UI: `http://localhost:8080/api/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8080/api/v3/api-docs`
+- Health Check: `http://localhost:8080/api/actuator/health`
 - فرانت‌اند: `http://localhost:4200`
+
+> در حالت توسعه (`SECURITY_DEV_MODE=true`، پیش‌فرض محلی) احراز هویت با هدرهای `X-Dev-User` و `X-Dev-Roles` انجام می‌شود. در تولید با `SECURITY_DEV_MODE=false` توکن Opaque از طریق OAuth2 introspection سازمان اعتبارسنجی می‌شود.
+
+### ۶. مستندات بک‌اند فاز یک
+- [`docs/FRONTEND_INTEGRATION_GUIDE.md`](docs/FRONTEND_INTEGRATION_GUIDE.md) — راهنمای کامل اتصال فرانت‌اند، فهرست endpointها، قالب پاسخ/خطا و نقش‌ها
+- [`docs/CODE_REVIEW_PHASE1.md`](docs/CODE_REVIEW_PHASE1.md) — گزارش Code Review، یافته‌های اصلاح‌شده و محدودیت‌ها
+- [`docs/postman/SoftwareProfile-Phase1.postman_collection.json`](docs/postman/SoftwareProfile-Phase1.postman_collection.json) — مجموعه Postman فاز یک
+- [`docs/postman/SoftwareProfile-local.postman_environment.json`](docs/postman/SoftwareProfile-local.postman_environment.json) — Environment محلی Postman
+- Swagger UI هنگام اجرای بک‌اند در `http://localhost:8080/api/swagger-ui.html` در دسترس است.
 
 ---
 
