@@ -20,5 +20,10 @@
             <artifactId>common</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.org.software</groupId>
+            <artifactId>audit-management</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 </project>
