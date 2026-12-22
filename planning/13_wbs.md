@@ -806,7 +806,7 @@ SoftwareProfile (۳۴۷ نفرروز)
 
 | کد WBS | شناسه | عنوان تسک | نفرروز | پیام کامیت پیشنهادی | وضعیت |
 |:---:|:---:|------|:---:|------|:---:|
-| `2.1.1` | B1-00 | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | ۳ | `chore(backend): scaffold multi-module project and dev docker compose` | `[~]` |
+| `2.1.1` | B1-00 | راه‌اندازی اسکلت چندماژولی Maven و Docker Compose توسعه | ۳ | `chore(backend): scaffold multi-module project and dev docker compose` | `[x]` |
 | `2.2.1` | B1-09 | پیکربندی امنیت Spring Security OAuth2 + RBAC | ۵ | `sec(security): configure OAuth2 and RBAC` | `[ ]` |
 | `2.2.2` | B1-10 | ایجاد migrationهای دیتابیس (Flyway/Liquibase) | ۴ | `chore(db): add initial database migrations` | `[ ]` |
 | `2.3.1` | B1-01 | پیاده‌سازی ماژول identity-access (کاربران، نقش‌ها، SSO) | ۸ | `feat(identity): implement user, role, and SSO module` | `[ ]` |
