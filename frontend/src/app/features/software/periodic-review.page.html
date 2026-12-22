@@ -1,0 +1,43 @@
+<section class="page-header">
+  <div>
+    <h1>بازرسی‌های periodic</h1>
+    <p>بازرسی‌های دوره‌ای نرم‌افزارها و اعمال اعلان‌ها</p>
+  </div>
+</section>
+
+<section class="page-card">
+  @if (loading()) {
+    <p>در حال بارگذاری...</p>
+  } @else if (items().length === 0) {
+    <p>بازرسی_ACTIVE scheduled softwareFound</p>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>اسم نرم‌افزار</th>
+            <th>بازرسی اخیر</th>
+            <th>تاریخ próximo</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.softwareName }}</td>
+              <td>{{ item.lastReviewDate | jalaliDate }}</td>
+              <td>{{ item.nextReviewDate | jalaliDate }}</td>
+              <td>
+                <app-status-badge [value]="item.status" />
+              </td>
+              <td>
+                <a class="btn btn-primary" (click)="onReview(item)">بازرسی انجام</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
