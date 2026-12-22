@@ -1,0 +1,352 @@
+<section class="page-header">
+  <div>
+    <h1>
+      @if (software(); as item) {
+        {{ item.nameFa }}
+        <span class="inline-code">{{ item.code }}</span>
+      } @else {
+        جزئیات شناسنامه نرم‌افزار
+      }
+    </h1>
+    @if (software(); as item) {
+      <p>
+        <app-status-badge [value]="item.lifecycleStatus" />
+        <span class="muted"> — آخرین ویرایش: {{ item.lastModifiedDate | jalaliDate: true }}</span>
+      </p>
+    }
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline" routerLink="/software">بازگشت به فهرست</a>
+    @if (software(); as item) {
+      <a class="btn btn-outline" [routerLink]="['/analysis', item.id]">تحلیل و طراحی</a>
+      <a class="btn btn-outline" routerLink="/checklist/instances" [queryParams]="{ softwareId: item.id }">چک‌لیست‌ها</a>
+      @if (canEdit()) {
+        <a class="btn btn-primary" [routerLink]="['/software', item.id, 'edit']">ویرایش</a>
+      }
+      @if (canDelete()) {
+        <button type="button" class="btn btn-danger" [disabled]="deleting()" (click)="deleteSoftware()">
+          {{ deleting() ? 'در حال حذف...' : 'حذف منطقی' }}
+        </button>
+      }
+    }
+  </div>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <app-loading label="در حال بارگذاری اطلاعات شناسنامه..." />
+} @else if (software(); as item) {
+  <section class="page-card">
+    <div class="tabs" role="tablist" aria-label="بخش‌های شناسنامه">
+      <button
+        type="button"
+        class="tab-button"
+        [class.active]="activeTab() === 'general'"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'general'"
+        (click)="setTab('general')"
+      >
+        اطلاعات عمومی
+      </button>
+      <button
+        type="button"
+        class="tab-button"
+        [class.active]="activeTab() === 'versions'"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'versions'"
+        (click)="setTab('versions')"
+      >
+        نسخه‌های نرم‌افزار ({{ versions().length }})
+      </button>
+      <button
+        type="button"
+        class="tab-button"
+        [class.active]="activeTab() === 'documents'"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'documents'"
+        (click)="setTab('documents')"
+      >
+        مستندات ({{ documents().length }})
+      </button>
+    </div>
+
+    @switch (activeTab()) {
+      @case ('general') {
+        <dl class="kv-grid">
+          <div class="kv-item">
+            <dt>کد نرم‌افزار</dt>
+            <dd><span class="inline-code">{{ item.code }}</span></dd>
+          </div>
+          <div class="kv-item">
+            <dt>نام فارسی</dt>
+            <dd>{{ item.nameFa }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>نام انگلیسی</dt>
+            <dd dir="ltr">{{ item.nameEn || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>وضعیت چرخه عمر</dt>
+            <dd><app-status-badge [value]="item.lifecycleStatus" /></dd>
+          </div>
+          <div class="kv-item">
+            <dt>سطح اهمیت</dt>
+            <dd>{{ levelLabel(item.importanceLevel, importanceLevels) }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>سطح حساسیت</dt>
+            <dd>{{ levelLabel(item.sensitivityLevel, sensitivityLevels) }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>واحد مالک</dt>
+            <dd>{{ item.ownerUnit || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>گروه کسب‌وکار</dt>
+            <dd>{{ item.businessGroup || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>مالک محصول</dt>
+            <dd>{{ item.productOwner || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>مدیر پروژه</dt>
+            <dd>{{ item.projectManager || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>مدیر فنی</dt>
+            <dd>{{ item.technicalManager || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>تیم تولید / پشتیبانی</dt>
+            <dd>{{ item.productionTeam || '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>تاریخ شروع</dt>
+            <dd>{{ item.startDate | jalaliDate }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>تاریخ بهره‌برداری</dt>
+            <dd>{{ item.goLiveDate | jalaliDate }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>نسخه شناسنامه</dt>
+            <dd>{{ item.version ?? '—' }}</dd>
+          </div>
+          <div class="kv-item">
+            <dt>ثبت‌شده توسط</dt>
+            <dd>{{ item.createdBy || '—' }} — {{ item.createdDate | jalaliDate: true }}</dd>
+          </div>
+          <div class="kv-item span-all">
+            <dt>توضیحات</dt>
+            <dd class="description-text">{{ item.description || 'توضیحی ثبت نشده است.' }}</dd>
+          </div>
+        </dl>
+      }
+
+      @case ('versions') {
+        @if (canEdit()) {
+          <form class="sub-card" [formGroup]="versionForm" (ngSubmit)="addVersion()" novalidate>
+            <h3>افزودن نسخه جدید</h3>
+            @if (versionError()) {
+              <div class="alert alert-error" role="alert">{{ versionError() }}</div>
+            }
+            <div class="form-grid form-grid-4">
+              <div class="form-field">
+                <label for="versionNumber">شماره نسخه <span class="required">*</span></label>
+                <input
+                  id="versionNumber"
+                  type="text"
+                  formControlName="versionNumber"
+                  placeholder="1.0.0"
+                  dir="ltr"
+                  [attr.aria-invalid]="versionForm.controls.versionNumber.touched && versionForm.controls.versionNumber.invalid"
+                />
+                @if (versionForm.controls.versionNumber.touched && versionForm.controls.versionNumber.invalid) {
+                  <small class="field-error">شماره نسخه الزامی است (حداکثر ۵۰ نویسه).</small>
+                }
+              </div>
+              <div class="form-field">
+                <label for="releaseDate">تاریخ انتشار</label>
+                <input id="releaseDate" type="date" formControlName="releaseDate" />
+              </div>
+              <div class="form-field">
+                <label for="versionLifecycle">وضعیت چرخه عمر</label>
+                <select id="versionLifecycle" formControlName="lifecycleStatus">
+                  <option value="">همان وضعیت فعلی</option>
+                  @for (status of statuses; track status) {
+                    <option [value]="status">{{ status }}</option>
+                  }
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="changesSummary">خلاصه تغییرات</label>
+                <input id="changesSummary" type="text" formControlName="changesSummary" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="addingVersion()">
+                {{ addingVersion() ? 'در حال ثبت...' : 'ثبت نسخه' }}
+              </button>
+            </div>
+          </form>
+        }
+
+        @if (versions().length === 0) {
+          <app-empty-state title="نسخه‌ای ثبت نشده است" description="نسخه‌های انتشار نرم‌افزار در این بخش نمایش داده می‌شوند." />
+        } @else {
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>شماره نسخه</th>
+                  <th>تاریخ انتشار</th>
+                  <th>وضعیت چرخه عمر</th>
+                  <th>خلاصه تغییرات</th>
+                  <th>ثبت‌کننده</th>
+                  <th>تاریخ ثبت</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (version of versions(); track version.id) {
+                  <tr>
+                    <td><span class="inline-code">{{ version.versionNumber }}</span></td>
+                    <td>{{ version.releaseDate | jalaliDate }}</td>
+                    <td><app-status-badge [value]="version.lifecycleStatus" /></td>
+                    <td>{{ version.changesSummary || '—' }}</td>
+                    <td>{{ version.createdBy || '—' }}</td>
+                    <td>{{ version.createdDate | jalaliDate }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+
+      @case ('documents') {
+        @if (canUploadDocument()) {
+          <form class="sub-card" [formGroup]="documentForm" (ngSubmit)="uploadDocument()" novalidate>
+            <h3>بارگذاری مستند جدید</h3>
+            <p class="muted small-text">
+              فرمت‌های مجاز: {{ environment.upload.allowedExtensions.join('، ') }} — حداکثر {{ environment.upload.maxSizeMB }} مگابایت
+            </p>
+            @if (documentError()) {
+              <div class="alert alert-error" role="alert">{{ documentError() }}</div>
+            }
+            <div class="form-grid form-grid-4">
+              <div class="form-field">
+                <label for="documentTitle">عنوان مستند <span class="required">*</span></label>
+                <input
+                  id="documentTitle"
+                  type="text"
+                  formControlName="title"
+                  maxlength="200"
+                  placeholder="مثلاً سند معماری نرم‌افزار"
+                  [attr.aria-invalid]="documentForm.controls.title.touched && documentForm.controls.title.invalid"
+                />
+                @if (documentForm.controls.title.touched && documentForm.controls.title.invalid) {
+                  <small class="field-error">عنوان مستند الزامی است.</small>
+                }
+              </div>
+              <div class="form-field">
+                <label for="documentType">نوع مستند</label>
+                <input id="documentType" type="text" formControlName="documentType" placeholder="سند تحلیل، معماری، تست..." />
+              </div>
+              <div class="form-field">
+                <label for="documentFile">فایل <span class="required">*</span></label>
+                <input id="documentFile" type="file" (change)="onDocumentFileSelected($event)" />
+                @if (documentForm.controls.file.touched && documentForm.controls.file.hasError('required')) {
+                  <small class="field-error">انتخاب فایل الزامی است.</small>
+                }
+                @if (documentForm.controls.file.hasError('fileType')) {
+                  <small class="field-error">پسوند فایل مجاز نیست.</small>
+                }
+                @if (documentForm.controls.file.hasError('fileSize')) {
+                  <small class="field-error">حجم فایل بیشتر از حد مجاز است.</small>
+                }
+              </div>
+              <div class="form-field align-end">
+                <button type="submit" class="btn btn-primary" [disabled]="uploadingDocument()">
+                  {{ uploadingDocument() ? 'در حال بارگذاری...' : 'بارگذاری مستند' }}
+                </button>
+              </div>
+            </div>
+          </form>
+        } @else if (documentError()) {
+          <div class="alert alert-error" role="alert">{{ documentError() }}</div>
+        }
+
+        @if (documents().length === 0) {
+          <app-empty-state title="مستندی ثبت نشده است" description="مستندات بارگذاری‌شده برای این نرم‌افزار در این بخش نمایش داده می‌شوند." />
+        } @else {
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>عنوان</th>
+                  <th>نوع</th>
+                  <th>آخرین نسخه</th>
+                  <th>حجم</th>
+                  <th>وضعیت تأیید</th>
+                  <th>تاریخ بارگذاری</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (doc of documents(); track doc.id) {
+                  <tr>
+                    <td><strong>{{ doc.title }}</strong></td>
+                    <td>{{ doc.documentType || '—' }}</td>
+                    <td>
+                      @if (doc.latestVersion; as latest) {
+                        <span dir="ltr">{{ latest.fileName }}</span>
+                        <span class="muted small-text"> — نسخه {{ latest.versionNumber }}</span>
+                      } @else {
+                        —
+                      }
+                    </td>
+                    <td>{{ formatFileSize(doc.latestVersion?.fileSize) }}</td>
+                    <td>
+                      @if (doc.approvedDate) {
+                        <span class="badge badge-success">تأیید شده</span>
+                      } @else {
+                        <span class="badge badge-warning">در انتظار تأیید</span>
+                      }
+                    </td>
+                    <td>{{ doc.uploadDate | jalaliDate }}</td>
+                    <td>
+                      <div class="actions-cell">
+                        <button
+                          type="button"
+                          class="btn btn-ghost btn-sm"
+                          [disabled]="downloadingId() === doc.id"
+                          (click)="downloadDocument(doc)"
+                        >
+                          {{ downloadingId() === doc.id ? 'در حال دانلود...' : 'دانلود' }}
+                        </button>
+                        @if (canApproveDocument() && !doc.approvedDate) {
+                          <button
+                            type="button"
+                            class="btn btn-outline btn-sm"
+                            [disabled]="approvingId() === doc.id"
+                            (click)="approveDocument(doc)"
+                          >
+                            {{ approvingId() === doc.id ? 'در حال تأیید...' : 'تأیید' }}
+                          </button>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+    }
+  </section>
+}
