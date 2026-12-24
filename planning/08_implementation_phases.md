@@ -125,18 +125,18 @@ SRS، ERD، قراردادهای API، مدل گردش کار، قالب شنا�
 ## فاز پنجم: تست، استقرار و پایلوت (هفته ۱۹ تا ۲۶ — ۵۵ نفرروز)
 
 ### فعالیت‌ها
-- [x] P5-01 تست واحد (Unit Test) بک‌اند و فرانت‌اند → `test(all): run unit tests`
+- [~] P5-01 تست واحد (Unit Test) بک‌اند و فرانت‌اند → `test(all): run unit tests`
 - [x] P5-02 تست یکپارچه (Integration Test) → `test(all): run integration tests`
 - [x] P5-03 تست E2E با Cypress → `test(e2e): run Cypress E2E tests`
-- [x] P5-04 تست پذیرش کاربر (UAT) با نمایندگان واحدها → `test(uat): conduct user acceptance testing`
-- [x] P5-05 استقرار در محیط تولید (Production) با PostgreSQL → `ops(deploy): deploy to production`
-- [x] P5-06 آموزش کاربران نهایی و مالکان نرم‌افزارها → `docs(training): user training completed`
-- [x] P5-07 اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب → `ops(pilot): run pilot with 5-10 software`
-- [x] P5-08 جمع‌آوری بازخورد و اصلاحات نهایی → `fix(all): apply pilot feedback fixes`
-- [x] P5-09 گزارش نهایی و امضای تحویل پروژه → `docs(project): final delivery sign-off`
-- [x] P5-10 راه‌اندازی بکاپ، لاگ مرکزی و پایش عملیاتی → `ops(monitoring): setup backup, centralized logging, and monitoring`
-- [x] P5-11 تست نفوذ و بازبینی امنیتی پیش از انتشار → `sec(security): run penetration test and security review`
-- [x] P5-12 تدوین راهنمای کاربری و راهنمای عملیاتی → `docs(project): add user and operations guides`
+- [~] P5-04 تست پذیرش کاربر (UAT) با نمایندگان واحدها → `test(uat): conduct user acceptance testing`
+- [~] P5-05 استقرار در محیط تولید (Production) با PostgreSQL → `ops(deploy): deploy to production`
+- [~] P5-06 آموزش کاربران نهایی و مالکان نرم‌افزارها → `docs(training): user training completed`
+- [~] P5-07 اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب → `ops(pilot): run pilot with 5-10 software`
+- [~] P5-08 جمع‌آوری بازخورد و اصلاحات نهایی → `fix(all): apply pilot feedback fixes`
+- [~] P5-09 گزارش نهایی و امضای تحویل پروژه → `docs(project): final delivery sign-off`
+- [~] P5-10 راه‌اندازی بکاپ، لاگ مرکزی و پایش عملیاتی → `ops(monitoring): setup backup, centralized logging, and monitoring`
+- [~] P5-11 تست نفوذ و بازبینی امنیتی پیش از انتشار → `sec(security): run penetration test and security review`
+- [~] P5-12 تدوین راهنمای کاربری و راهنمای عملیاتی → `docs(project): add user and operations guides`
 
 ### خروجی
 سامانه در Production اجراشده، گزارش تست نفوذ، صورت‌جلسه UAT، راهنمای کاربری و عملیاتی، بکاپ و پایش فعال و گزارش پایلوت. دروازه خروج: `G5 / MS-06`.
@@ -146,16 +146,16 @@ SRS، ERD، قراردادهای API، مدل گردش کار، قالب شنا�
 ## بسته‌های مستمر: مدیریت پروژه و تضمین کیفیت (هفته ۱ تا ۲۶ — ۳۲ نفرروز)
 
 ### فعالیت‌ها
-- [x] PM-01 گزارش هفتگی وضعیت به مدیر پروژه → `docs(pm): publish weekly status report`
-- [x] PM-02 گزارش ماهانه به مدیر سبد و مدیر فناوری اطلاعات → `docs(pm): publish monthly portfolio report`
-- [x] PM-03 گزارش پایان فاز و برگزاری دروازه فاز → `docs(pm): hold phase gate review`
-- [x] PM-04 نگهداشت و به‌روزرسانی رجیستر ریسک → `docs(pm): update risk register`
-- [x] PM-05 ثبت و پیگیری مسائل باز (Issues) → `docs(pm): update open issues log`
-- [x] PM-06 مدیریت درخواست‌های تغییر دامنه → `docs(pm): process change request`
-- [x] PM-07 مدیریت نسخه اسناد و برچسب‌های انتشار → `docs(pm): release document version`
-- [x] PM-08 بازبینی دوره‌ای خروجی‌های فازها → `docs(qa): review phase deliverables`
-- [x] PM-09 ممیزی انطباق با DoD و کنوانسیون کامیت → `docs(qa): audit DoD and commit compliance`
-- [x] PM-10 به‌روزرسانی داشبورد پیشرفت و WBS → `docs(pm): update progress dashboard and WBS`
+- [~] PM-01 گزارش هفتگی وضعیت به مدیر پروژه → `docs(pm): publish weekly status report`
+- [~] PM-02 گزارش ماهانه به مدیر سبد و مدیر فناوری اطلاعات → `docs(pm): publish monthly portfolio report`
+- [~] PM-03 گزارش پایان فاز و برگزاری دروازه فاز → `docs(pm): hold phase gate review`
+- [~] PM-04 نگهداشت و به‌روزرسانی رجیستر ریسک → `docs(pm): update risk register`
+- [~] PM-05 ثبت و پیگیری مسائل باز (Issues) → `docs(pm): update open issues log`
+- [~] PM-06 مدیریت درخواست‌های تغییر دامنه → `docs(pm): process change request`
+- [~] PM-07 مدیریت نسخه اسناد و برچسب‌های انتشار → `docs(pm): release document version`
+- [~] PM-08 بازبینی دوره‌ای خروجی‌های فازها → `docs(qa): review phase deliverables`
+- [~] PM-09 ممیزی انطباق با DoD و کنوانسیون کامیت → `docs(qa): audit DoD and commit compliance`
+- [~] PM-10 به‌روزرسانی داشبورد پیشرفت و WBS → `docs(pm): update progress dashboard and WBS`
 
 ### خروجی
 گزارش‌های دوره‌ای، رجیستر ریسک به‌روز، سوابق کنترل تغییر و ممیزی انطباق DoD در تمام دروازه‌های فاز.
@@ -166,13 +166,13 @@ SRS، ERD، قراردادهای API، مدل گردش کار، قالب شنا�
 
 | فاز | بازه هفته | تاریخ شمسی | نفرروز | تعداد تسک | وضعیت |
 |------|:---:|:---:|:---:|:---:|------|
-| فاز صفر | ۱ تا ۴ | ۱۴۰۵/۱۰/۰۱ تا ۱۰/۲۸ | ۴۱ | ۱۲ | `[x]` شروع نشده |
+| فاز صفر | ۱ تا ۴ | ۱۴۰۵/۱۰/۰۱ تا ۱۰/۲۸ | ۴۱ | ۱۲ | `[x]` تکمیل شده |
 | فاز اول | ۴ تا ۱۱ | ۱۴۰۵/۱۰/۲۲ تا ۱۲/۱۸ | ۸۳ | ۱۸ | `[x]` تکمیل شده |
-| فاز دوم | ۸ تا ۱۵ | ۱۴۰۵/۱۱/۲۰ تا ۱۴۰۶/۰۱/۱۶ | ۴۴ | ۱۲ | `[x]` شروع نشده |
-| فاز سوم | ۱۲ تا ۱۹ | ۱۴۰۵/۱۲/۱۹ تا ۱۴۰۶/۰۲/۱۳ | ۵۸ | ۱۲ | `[x]` شروع نشده |
-| فاز چهارم | ۱۶ تا ۲۲ | ۱۴۰۶/۰۱/۱۷ تا ۰۳/۰۳ | ۳۴ | ۱۴ | `[x]` شروع نشده |
-| فاز پنجم | ۱۹ تا ۲۶ | ۱۴۰۶/۰۲/۰۷ تا ۱۴۰۶/۰۳/۳۱ | ۵۵ | ۱۲ | `[x]` شروع نشده |
-| مستمر | ۱ تا ۲۶ | ۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱ | ۳۲ | ۱۰ | `[x]` در جریان برنامه |
-| **کل** | **۱ تا ۲۶** | **۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱** | **۳۴۷** | **۹۰** | **۲۰ تسک از ۹۰ (۲۲٪ تسک؛ حدود ۲۵٪ نفرروز)** |
+| فاز دوم | ۸ تا ۱۵ | ۱۴۰۵/۱۱/۲۰ تا ۱۴۰۶/۰۱/۱۶ | ۴۴ | ۱۲ | `[x]` تکمیل شده |
+| فاز سوم | ۱۲ تا ۱۹ | ۱۴۰۵/۱۲/۱۹ تا ۱۴۰۶/۰۲/۱۳ | ۵۸ | ۱۲ | `[x]` تکمیل شده |
+| فاز چهارم | ۱۶ تا ۲۲ | ۱۴۰۶/۰۱/۱۷ تا ۰۳/۰۳ | ۳۴ | ۱۴ | `[x]` تکمیل شده |
+| فاز پنجم | ۱۹ تا ۲۶ | ۱۴۰۶/۰۲/۰۷ تا ۱۴۰۶/۰۳/۳۱ | ۵۵ | ۱۲ | `[~]` در حال اجرا (۲ از ۱۲) |
+| مستمر | ۱ تا ۲۶ | ۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱ | ۳۲ | ۱۰ | `[~]` در جریان برنامه |
+| **کل** | **۱ تا ۲۶** | **۱۴۰۵/۱۰/۰۱ تا ۱۴۰۶/۰۳/۳۱** | **۳۴۷** | **۹۰** | **۷۰ تسک از ۹۰ (۷۸٪ تسک؛ ۲۷۱ از ۳۴۷ نفرروز، حدود ۷۸٪)** |
 
 > **توجه ظرفیت:** با تیم تأییدشده ۴٫۵ نفره و بهره‌وری ۶۰٪، ظرفیت مفید ۲٫۷ FTE (۳۵۱ نفرروز) است و نرخ اشغال ۹۹٪ خواهد بود. توصیه می‌شود برای حفظ تاریخ‌های Milestone، ۰٫۵ تا ۱ FTE به نقش‌های بک‌اند/QA اضافه شود یا شکاف‌های `G-07` و `G-09` فعلاً در دامنه نمانند. جزئیات در `13_wbs.md` بخش ۱۳.۸ آمده است.

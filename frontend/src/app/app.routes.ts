@@ -37,6 +37,10 @@ export const routes: Routes = [
         loadChildren: () => import('./features/analysis/analysis.routes').then((m) => m.ANALYSIS_ROUTES),
       },
       {
+        path: 'reports',
+        loadChildren: () => import('./features/report/report.routes').then((m) => m.REPORT_ROUTES),
+      },
+      {
         path: 'forbidden',
         title: 'دسترسی غیرمجاز | SoftwareProfile',
         loadComponent: () => import('./features/errors/forbidden.page').then((m) => m.ForbiddenPage),

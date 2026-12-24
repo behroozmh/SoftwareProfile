@@ -59,6 +59,8 @@ $RECYCLE.BIN/
 # --- Environment & Secrets ---
 .env
 .env.local
+.env.production
+.env.staging
 .env.*.local
 *.key
 *.pem
@@ -82,6 +84,9 @@ logs/
 # --- PostgreSQL / Docker Data ---
 pgdata/
 docker-data/
+
+# --- Backups ---
+backups/
 
 # --- Planning folder (Markdown docs are versioned, but temp files are not) ---
 planning/*.tmp

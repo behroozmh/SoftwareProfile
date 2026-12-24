@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
-import { DashboardService } from '../../core/services/dashboard.service';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DashboardMetrics, DashboardService } from '../../core/services/dashboard.service';
+import { firstApiError } from '../../core/utils/http-error.util';
 
 @Component({
   selector: 'app-analytical-report-page',
@@ -14,27 +15,81 @@ import { DashboardService } from '../../core/services/dashboard.service';
 
     <section class="page-card">
       <div class="filters">
-        <label>فیلتر وضعیت:</label>
-        <select>
-          <option>تمام</option>
-          <option>فعال</option>
-          <option>در حال انجام</option>
-          <option>متوقف</option>
-          <option>پیشنهادی</option>
+        <label for="status-filter">فیلتر وضعیت:</label>
+        <select id="status-filter" (change)="onStatusChange($event)">
+          <option value="">تمام</option>
+          @for (item of metrics()?.lifecycleDistribution ?? []; track item.status) {
+            <option [value]="item.status">{{ item.status }}</option>
+          }
         </select>
       </div>
 
-      <div class="charts">
-        <chart-card></chart-card>
-        <chart-card></chart-card>
-      </div>
+      @if (loading()) {
+        <p>در حال بارگذاری گزارش...</p>
+      } @else if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      } @else {
+        <div class="metrics-grid">
+          <div class="metric-card">کل نرم‌افزارها: {{ metrics()?.totalSoftware ?? 0 }}</div>
+          <div class="metric-card">عملیاتی: {{ metrics()?.operationalSoftware ?? 0 }}</div>
+          <div class="metric-card">در حال انجام: {{ metrics()?.inProgressSoftware ?? 0 }}</div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div>
+            <h4>توزیع چرخه عمر</h4>
+            <ul>
+              @for (item of filteredLifecycle(); track item.status) {
+                <li>{{ item.status }} — {{ item.count }} ({{ item.percent }}%)</li>
+              } @empty {
+                <li>داده‌ای وجود ندارد.</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h4>توزیع سطح اهمیت</h4>
+            <ul>
+              @for (item of metrics()?.importanceDistribution ?? []; track item.level) {
+                <li>{{ item.level }} — {{ item.count }}</li>
+              } @empty {
+                <li>داده‌ای وجود ندارد.</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
     </section>
   `,
 })
-export class AnalyticalReportPage {
+export class AnalyticalReportPage implements OnInit {
   private readonly dashboardService = inject(DashboardService);
 
-  ngOnInit() {
-    // Load analytical report data
+  readonly loading = signal(false);
+  readonly error = signal<string | null>(null);
+  readonly metrics = signal<DashboardMetrics | null>(null);
+  readonly statusFilter = signal('');
+  readonly filteredLifecycle = computed(() => {
+    const status = this.statusFilter();
+    const distribution = this.metrics()?.lifecycleDistribution ?? [];
+    return status ? distribution.filter((item) => item.status === status) : distribution;
+  });
+
+  ngOnInit(): void {
+    this.loading.set(true);
+    this.dashboardService.loadMetrics().subscribe({
+      next: (metrics) => {
+        this.metrics.set(metrics);
+        this.loading.set(false);
+      },
+      error: (err: unknown) => {
+        this.error.set(firstApiError(err));
+        this.loading.set(false);
+      },
+    });
+  }
+
+  onStatusChange(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    this.statusFilter.set(target?.value ?? '');
   }
 }

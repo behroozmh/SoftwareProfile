@@ -3,6 +3,7 @@ package com.org.software.workflow;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -16,4 +17,6 @@ public interface WorkflowTaskRepository extends JpaRepository<WorkflowTask, Long
     List<WorkflowTask> findByStatus(String status);
 
     WorkflowTask findByTitle(String title);
+
+    List<WorkflowTask> findByStatusAndDueDateBefore(String status, LocalDate dueDate);
 }

@@ -117,6 +117,6 @@ public class DependencyService {
     }
 
     public List<Dependency> getDependenciesBetweenModules(String source, String target) {
-        return dependencyRepository.findBySourceAndTarget(source, target);
+        return dependencyRepository.findBySourceModuleAndTargetModule(source, target);
     }
 }

@@ -1,0 +1,11 @@
+# Daily PostgreSQL backup at 02:00 (Asia/Tehran).
+# Install for the deployment user: crontab -e
+# Adjust paths, retention (RETENTION_DAYS) and offsite copy destination.
+0 2 * * * BACKUP_DIR=/var/backups/softwareprofile RETENTION_DAYS=30 /opt/softwareprofile/scripts/backup/backup-db.sh >> /var/log/softwareprofile-backup.log 2>&1
+
+# Offsite copy example (choose one approved by the organization):
+# 15 2 * * * rsync -a --delete /var/backups/softwareprofile/ backup-user@offsite-host:/backups/softwareprofile/
+# 15 2 * * * aws s3 sync /var/backups/softwareprofile/ s3://ORG-BUCKET/softwareprofile-backups/ --storage-class STANDARD_IA
+
+# Monthly restore drill reminder (run restore into a test database/container):
+# 0 9 1 * * echo "Run monthly restore drill for SoftwareProfile backups" | mail -s "Restore drill" dba@organization.ir
