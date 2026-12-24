@@ -3,7 +3,7 @@ describe('Software registry and checklist screens', () => {
     cy.loginAsAdmin();
     cy.contains('a', 'شناسنامه نرم‌افزارها').click();
     cy.url().should('include', '/software');
-    cy.contains('سامانه نمونه').should('be.visible');
+    cy.contains('سامانه آزمایشی').should('be.visible');
     cy.contains('SW-0001').should('be.visible');
   });
 

@@ -8,8 +8,10 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false",
+    "test:coverage": "ng test --configuration ci --watch=false",
     "build:stats": "ng build --stats-json",
     "e2e": "cypress run",
+    "e2e:real": "cypress run --config-file cypress.real.config.ts",
     "e2e:open": "cypress open"
   },
   "private": true,
@@ -28,6 +30,7 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "cypress": "^16.7.0",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",

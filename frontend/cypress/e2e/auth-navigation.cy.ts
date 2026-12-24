@@ -7,14 +7,14 @@ describe('Authentication and navigation', () => {
 
   it('logs in as dev admin and renders the management dashboard', () => {
     cy.loginAsAdmin();
-    cy.wait('@softwareList');
-    cy.wait('@checklistTemplates');
+    cy.wait('@dashboardReport');
 
     cy.contains('داشبورد مدیریتی').should('be.visible');
     cy.contains('2 نرم‌افزار').should('be.visible');
     cy.contains('1 فعال').should('be.visible');
     cy.contains('1 در حال').should('be.visible');
     cy.contains('سامانه نمونه').should('be.visible');
+    cy.contains('عملیاتی: 1 (50%)').should('be.visible');
   });
 
   it('navigates to analytical and risk reports and displays metrics', () => {
@@ -23,12 +23,15 @@ describe('Authentication and navigation', () => {
     cy.url().should('include', '/reports/analytical');
     cy.contains('گزارش‌های تحلیلی').should('be.visible');
     cy.contains('کل نرم‌افزارها: 2').should('be.visible');
-    cy.contains('عملیاتی — 1 (50%)').should('be.visible');
+    cy.contains('عملیاتی - 1 (50%)').should('be.visible');
+    cy.contains('واحد فناوری اطلاعات - 1').should('be.visible');
+    cy.contains('Spring Boot - 1').should('be.visible');
 
     cy.contains('a', 'ریسک و بدهی فنی').click();
     cy.url().should('include', '/reports/risk-debt');
-    cy.contains('گزارش ریسک و بدهی فنی').should('be.visible');
+    cy.contains('ریسک و بدهی فنی').should('be.visible');
     cy.contains('عوامل ریسک').should('be.visible');
+    cy.contains('بدهی‌های فنی باز: 1').should('be.visible');
   });
 
   it('opens export pages and exposes Excel/PDF actions', () => {

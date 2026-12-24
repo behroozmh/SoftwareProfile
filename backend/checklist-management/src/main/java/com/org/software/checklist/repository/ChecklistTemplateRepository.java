@@ -12,5 +12,7 @@ public interface ChecklistTemplateRepository extends JpaRepository<ChecklistTemp
 
     Optional<ChecklistTemplate> findByIdAndIsActiveTrue(UUID id);
 
+    long countByIsActiveTrue();
+
     Page<ChecklistTemplate> findByIsActiveTrue(Pageable pageable);
 }

@@ -11,6 +11,8 @@ import java.util.UUID;
 
 public interface SoftwareRepository extends JpaRepository<Software, UUID>, JpaSpecificationExecutor<Software> {
 
+    List<Software> findByIsActiveTrue();
+
     Optional<Software> findByIdAndIsActiveTrue(UUID id);
 
     Optional<Software> findByCode(String code);
