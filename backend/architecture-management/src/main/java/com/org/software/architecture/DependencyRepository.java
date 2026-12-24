@@ -17,5 +17,5 @@ public interface DependencyRepository extends JpaRepository<Dependency, Long> {
 
     List<Dependency> findByDependencyType(String dependencyType);
 
-    List<Dependency> findBySourceAndTarget(String sourceModule, String targetModule);
+    List<Dependency> findBySourceModuleAndTargetModule(String sourceModule, String targetModule);
 }
