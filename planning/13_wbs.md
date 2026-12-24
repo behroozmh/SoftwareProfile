@@ -885,15 +885,15 @@ SoftwareProfile (۳۴۷ نفرروز)
 | `6.1.1` | P5-01 | تست واحد بک‌اند و فرانت‌اند | ۸ | `test(all): run unit tests` | `[x]` |
 | `6.1.2` | P5-02 | تست یکپارچه (Integration Test) | ۵ | `test(all): run integration tests` | `[x]` |
 | `6.1.3` | P5-03 | تست E2E با Cypress | ۶ | `test(e2e): run Cypress E2E tests` | `[x]` |
-| `6.2.1` | P5-11 | تست نفوذ و بازبینی امنیتی پیش از انتشار | ۴ | `sec(security): run penetration test and security review` | `[x]` |
-| `6.3.1` | P5-12 | تدوین راهنمای کاربری و راهنمای عملیاتی | ۳ | `docs(project): add user and operations guides` | `[x]` |
-| `6.3.2` | P5-04 | تست پذیرش کاربر (UAT) با نمایندگان واحدها | ۵ | `test(uat): conduct user acceptance testing` | `[x]` |
-| `6.3.3` | P5-06 | آموزش کاربران نهایی و مالکان نرم‌افزارها | ۳ | `docs(training): user training completed` | `[x]` |
-| `6.4.1` | P5-05 | استقرار در محیط تولید (Production) با PostgreSQL | ۵ | `ops(deploy): deploy to production` | `[x]` |
-| `6.4.2` | P5-10 | راه‌اندازی بکاپ، لاگ مرکزی و پایش عملیاتی | ۴ | `ops(monitoring): setup backup, centralized logging, and monitoring` | `[x]` |
-| `6.5.1` | P5-07 | اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب | ۵ | `ops(pilot): run pilot with 5-10 software` | `[x]` |
-| `6.5.2` | P5-08 | جمع‌آوری بازخورد و اصلاحات نهایی | ۵ | `fix(all): apply pilot feedback fixes` | `[x]` |
-| `6.6.1` | P5-09 | گزارش نهایی و امضای تحویل پروژه | ۲ | `docs(project): final delivery sign-off` | `[x]` |
+| `6.2.1` | P5-11 | تست نفوذ و بازبینی امنیتی پیش از انتشار | ۴ | `sec(security): run penetration test and security review` | `[~]` |
+| `6.3.1` | P5-12 | تدوین راهنمای کاربری و راهنمای عملیاتی | ۳ | `docs(project): add user and operations guides` | `[~]` |
+| `6.3.2` | P5-04 | تست پذیرش کاربر (UAT) با نمایندگان واحدها | ۵ | `test(uat): conduct user acceptance testing` | `[~]` |
+| `6.3.3` | P5-06 | آموزش کاربران نهایی و مالکان نرم‌افزارها | ۳ | `docs(training): user training completed` | `[~]` |
+| `6.4.1` | P5-05 | استقرار در محیط تولید (Production) با PostgreSQL | ۵ | `ops(deploy): deploy to production` | `[~]` |
+| `6.4.2` | P5-10 | راه‌اندازی بکاپ، لاگ مرکزی و پایش عملیاتی | ۴ | `ops(monitoring): setup backup, centralized logging, and monitoring` | `[~]` |
+| `6.5.1` | P5-07 | اجرای پایلوت با ۵ تا ۱۰ نرم‌افزار منتخب | ۵ | `ops(pilot): run pilot with 5-10 software` | `[~]` |
+| `6.5.2` | P5-08 | جمع‌آوری بازخورد و اصلاحات نهایی | ۵ | `fix(all): apply pilot feedback fixes` | `[~]` |
+| `6.6.1` | P5-09 | گزارش نهایی و امضای تحویل پروژه | ۲ | `docs(project): final delivery sign-off` | `[~]` |
 
 ### ۱۳.۱۳.۷ بسته‌های مستمر
 
