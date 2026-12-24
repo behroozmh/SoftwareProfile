@@ -35,6 +35,10 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+    include-message: never
   servlet:
     context-path: /api
 
@@ -42,7 +46,20 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.org.software: ${LOG_LEVEL_APP:INFO}
 
 springdoc:
   api-docs:
@@ -51,6 +68,8 @@ springdoc:
     path: /swagger-ui.html
 
 app:
+  logging:
+    path: ${LOG_PATH:logs}
   security:
     dev-mode: ${SECURITY_DEV_MODE:true}
     dev-default-user: ${SECURITY_DEV_USER:dev-admin}
