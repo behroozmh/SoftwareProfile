@@ -100,6 +100,8 @@ volumes:
 
 ## ۱۰.۸ چک‌لیست استقرار تولید
 
+> **وضعیت فاز پنجم (۱۴۰۵/۱۰/۰۳):** فایل‌های استقرار تولید (`docker-compose.prod.yml`، `frontend/Dockerfile`، `frontend/nginx/default.conf` با هدرهای امنیتی، `backend/Dockerfile`، `.env.production.example`) و `docker compose config` آماده و تأیید شده‌اند؛ همچنین اسکریپت‌های بکاپ/بازیابی روی PostgreSQL محلی با موفقیت آزمایش شدند. موارد زیر مربوط به اجرای واقعی در محیط تولید است و تا زمان دریافت دسترسی‌ها/اعتبارنامه‌های سازمانی و انجام استقرار، تیک‌خورده نمی‌شوند.
+
 - [ ] دیتابیس PostgreSQL در Docker Production migration شده است (Flyway/Liquibase)
 - [ ] متغیرهای محیطی Production تنظیم شده‌اند
 - [ ] توکن SSO Opaque Production فعال است (introspection endpoint)
