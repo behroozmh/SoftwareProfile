@@ -2,11 +2,16 @@ param(
     [string]$ContainerName = "softwareprofile-postgres-prod",
     [string]$DbName = "software_portfolio",
     [string]$DbUser = "portfolio_user",
-    [string]$BackupDir = (Join-Path $PSScriptRoot "..\..\backups"),
+    [string]$BackupDir = "",
     [int]$RetentionDays = 30
 )
 
 $ErrorActionPreference = "Stop"
+
+if ([string]::IsNullOrWhiteSpace($BackupDir)) {
+    $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $BackupDir = Join-Path $scriptDir "..\..\backups"
+}
 
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     throw "Docker CLI was not found in PATH."
