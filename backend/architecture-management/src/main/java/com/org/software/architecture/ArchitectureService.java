@@ -76,6 +76,6 @@ public class ArchitectureService {
     public List<Module> getModulesByArchitecture(Long architectureId) {
         Architecture architecture = architectureRepository.findById(architectureId).orElse(null);
         if (architecture == null) return null;
-        return architecture.getModules();
+        return architecture.getModules() == null ? List.of() : List.copyOf(architecture.getModules());
     }
 }

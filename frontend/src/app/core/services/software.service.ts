@@ -41,4 +41,16 @@ export class SoftwareService {
   addVersion(id: string, request: SoftwareVersionRequest): Observable<SoftwareVersionResponse> {
     return this.api.post<SoftwareVersionResponse>(`/v1/software/${id}/versions`, request);
   }
+
+  listPeriodicReviews(): Observable<PageResult<PeriodicReviewItem>> {
+    return this.api.getPage<PeriodicReviewItem>('/v1/software/periodic-reviews');
+  }
+}
+
+export interface PeriodicReviewItem {
+  id: string;
+  softwareName: string;
+  lastReviewDate?: string | null;
+  nextReviewDate?: string | null;
+  status: string;
 }

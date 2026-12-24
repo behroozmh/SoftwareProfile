@@ -1,7 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { PageMeta } from '../../core/models/api.model';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { SoftwareService } from '../../core/services/software.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { firstApiError } from '../../core/utils/http-error.util';
@@ -11,7 +8,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
 @Component({
   selector: 'app-periodic-review-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, JalaliDatePipe, StatusBadgeComponent],
+  imports: [JalaliDatePipe, StatusBadgeComponent],
   templateUrl: './periodic-review.page.html',
 })
 export class PeriodicReviewPage implements OnInit {

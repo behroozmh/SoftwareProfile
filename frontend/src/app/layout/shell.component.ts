@@ -30,6 +30,10 @@ export class ShellComponent {
     { path: '/checklist/templates', label: 'قالب‌های چک‌لیست', icon: '☑' },
     { path: '/checklist/instances', label: 'چک‌لیست‌ها', icon: '✓' },
     { path: '/analysis', label: 'تحلیل و طراحی', icon: '✎' },
+    { path: '/reports/analytical', label: 'گزارش‌های تحلیلی', icon: '◔' },
+    { path: '/reports/risk-debt', label: 'ریسک و بدهی فنی', icon: '⚠' },
+    { path: '/reports/export/excel', label: 'خروجی Excel', icon: '⇩' },
+    { path: '/reports/export/pdf', label: 'خروجی PDF', icon: '⇩' },
   ];
 
   readonly roleLabel = computed(() => {

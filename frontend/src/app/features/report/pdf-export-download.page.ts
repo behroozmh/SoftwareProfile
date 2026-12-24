@@ -1,5 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { ReportService, ReportType } from '../../core/services/report.service';
+import { triggerBrowserDownload } from '../../core/utils/download.util';
+import { firstApiError } from '../../core/utils/http-error.util';
 
 @Component({
   selector: 'app-pdf-export-download-page',
@@ -7,64 +9,44 @@ import { HttpClient } from '@angular/common/http';
   template: `
     <section class="page-header">
       <div>
-        <h1>خرید فایل PDF</h1>
+        <h1>خروجی فایل PDF</h1>
         <p>دانلود خروجی PDF از گزارش‌های مدیریتی</p>
       </div>
     </section>
 
     <section class="page-card">
       <div class="export-options">
-        <button class="btn" (click)="exportSoftwareReport()">PDF نرم‌افزارها</button>
-        <button class="btn" (click)="exportChecklistReport()">PDF چک‌لیست</button>
-        <button class="btn" (click)="exportDashboardReport()">PDF داشبورد</button>
+        <button class="btn" [disabled]="busy()" (click)="exportReport('software')">PDF نرم‌افزارها</button>
+        <button class="btn" [disabled]="busy()" (click)="exportReport('checklist')">PDF چک‌لیست</button>
+        <button class="btn" [disabled]="busy()" (click)="exportReport('dashboard')">PDF داشبورد</button>
       </div>
 
-      <div class="download-status" *ngIf="downloadProgress > 0">
-        <p>در حال دانلود... {{ downloadProgress }}%</p>
-      </div>
+      @if (busy()) {
+        <p>در حال تولید فایل...</p>
+      }
+      @if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      }
     </section>
   `,
 })
 export class PdfExportDownloadPage {
-  downloadProgress = 0;
+  private readonly reportService = inject(ReportService);
 
-  constructor(private readonly http = inject(HttpClient)) {}
+  readonly busy = signal(false);
+  readonly error = signal<string | null>(null);
 
-  exportSoftwareReport() {
-    this.http.get('/api/reporting/pdf/software', { responseType: 'blob' }).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'software-report.pdf';
-        a.click();
-        window.URL.revokeObjectURL(url);
+  exportReport(reportType: ReportType): void {
+    this.busy.set(true);
+    this.error.set(null);
+    this.reportService.exportPdf(reportType).subscribe({
+      next: (result) => {
+        triggerBrowserDownload(result);
+        this.busy.set(false);
       },
-    });
-  }
-
-  exportChecklistReport() {
-    this.http.get('/api/reporting/pdf/checklist', { responseType: 'blob' }).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'checklist-report.pdf';
-        a.click();
-        window.URL.revokeObjectURL(url);
-      },
-    });
-  }
-
-  exportDashboardReport() {
-    this.http.get('/api/reporting/pdf/dashboard', { responseType: 'blob' }).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'dashboard-report.pdf';
-        a.click();
-        window.URL.revokeObjectURL(url);
+      error: (err: unknown) => {
+        this.error.set(firstApiError(err));
+        this.busy.set(false);
       },
     });
   }

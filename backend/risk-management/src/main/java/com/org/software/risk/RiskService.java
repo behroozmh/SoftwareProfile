@@ -17,9 +17,6 @@ public class RiskService {
     @Autowired
     private RiskRepository riskRepository;
 
-    @Autowired
-    private SoftwareService softwareService; // Assuming this exists in software-management
-
     public Risk createRisk(String title, String description, Double riskScore,
                            String category, String status, String softwareCode) {
         Risk risk = new Risk();

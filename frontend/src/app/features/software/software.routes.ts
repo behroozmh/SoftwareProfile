@@ -9,6 +9,11 @@ export const SOFTWARE_ROUTES: Routes = [
     loadComponent: () => import('./software-list.page').then((m) => m.SoftwareListPage),
   },
   {
+    path: 'periodic-reviews',
+    title: 'بازرسی‌های دوره‌ای | SoftwareProfile',
+    loadComponent: () => import('./periodic-review.page').then((m) => m.PeriodicReviewPage),
+  },
+  {
     path: 'new',
     title: 'ثبت شناسنامه نرم‌افزار | SoftwareProfile',
     canActivate: [roleGuard],

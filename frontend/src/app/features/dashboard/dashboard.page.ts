@@ -1,10 +1,8 @@
-import { Component, inject, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
-import { DashboardService } from '../../core/services/dashboard.service';
-import { DashboardMetrics } from '../../core/models/dashboard.model';
-import { LifecycleCount } from '../../core/models/dashboard.model';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
+import { SoftwareResponse } from '../../core/models/software.model';
+import { DashboardMetrics, DashboardService, LifecycleCount } from '../../core/services/dashboard.service';
 import { JalaliDatePipe } from '../../shared/pipes/jalali-date.pipe';
-import { takeUntil } from 'rxjs/operators';
-import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -41,9 +39,11 @@ import { Subject } from 'rxjs';
       <div class="lifecycle-distribution">
         <h4>توزیع وضعیت</h4>
         <ul>
-          <li *ngFor="let item of lifecycleDistribution">
-            {{ item.status }}: {{ item.count }} ({{ item.percent }}%)
-          </li>
+          @for (item of lifecycleDistribution; track item.status) {
+            <li>{{ item.status }}: {{ item.count }} ({{ item.percent }}%)</li>
+          } @empty {
+            <li>داده‌ای برای نمایش وجود ندارد.</li>
+          }
         </ul>
       </div>
     </section>
@@ -51,9 +51,11 @@ import { Subject } from 'rxjs';
     <section class="page-card">
       <h4>آخرین نرم‌افزارها</h4>
       <ul>
-        <li *ngFor="let software of recentSoftware">
-          {{ software.title || software.name }} - {{ software.createdDate | jalaliDate }}
-        </li>
+        @for (software of recentSoftware; track software.id) {
+          <li>{{ software.nameFa }} - {{ software.createdDate | jalaliDate }}</li>
+        } @empty {
+          <li>نرم‌افزاری ثبت نشده است.</li>
+        }
       </ul>
     </section>
   `,
@@ -68,23 +70,26 @@ export class DashboardPage implements OnInit, OnDestroy {
   retiredOrStoppedSoftware = 0;
   proposedSoftware = 0;
   lifecycleDistribution: LifecycleCount[] = [];
-  recentSoftware: any[] = [];
+  recentSoftware: SoftwareResponse[] = [];
 
-  ngOnInit() {
-    this.dashboardService.loadMetrics().pipe(takeUntil(this.destroy$)).subscribe({
-      next: (metrics: DashboardMetrics) => {
-        this.totalSoftware = metrics.totalSoftware;
-        this.operationalSoftware = metrics.operationalSoftware;
-        this.inProgressSoftware = metrics.inProgressSoftware;
-        this.retiredOrStoppedSoftware = metrics.retiredOrStoppedSoftware;
-        this.proposedSoftware = metrics.proposedSoftware;
-        this.lifecycleDistribution = metrics.lifecycleDistribution;
-        this.recentSoftware = metrics.recentSoftware;
-      },
-    });
+  ngOnInit(): void {
+    this.dashboardService
+      .loadMetrics()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (metrics: DashboardMetrics) => {
+          this.totalSoftware = metrics.totalSoftware;
+          this.operationalSoftware = metrics.operationalSoftware;
+          this.inProgressSoftware = metrics.inProgressSoftware;
+          this.retiredOrStoppedSoftware = metrics.retiredOrStoppedSoftware;
+          this.proposedSoftware = metrics.proposedSoftware;
+          this.lifecycleDistribution = metrics.lifecycleDistribution;
+          this.recentSoftware = metrics.recentSoftware;
+        },
+      });
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
