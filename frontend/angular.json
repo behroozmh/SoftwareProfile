@@ -74,7 +74,19 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "coverage": false,
+            "coverageReporters": ["text-summary", "json-summary", "lcov"]
+          },
+          "configurations": {
+            "ci": {
+              "watch": false,
+              "coverage": true,
+              "coverageInclude": ["src/app/**/*.ts"],
+              "coverageExclude": ["src/app/**/*.spec.ts", "src/app/**/*.routes.ts"]
+            }
+          }
         }
       }
     }

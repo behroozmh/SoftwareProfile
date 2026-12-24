@@ -1,5 +1,11 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { DashboardMetrics, DashboardService } from '../../core/services/dashboard.service';
+import { forkJoin } from 'rxjs';
+import {
+  DashboardMetrics,
+  DashboardService,
+  TechnologyCount,
+  UnitCount,
+} from '../../core/services/dashboard.service';
 import { firstApiError } from '../../core/utils/http-error.util';
 
 @Component({
@@ -9,7 +15,7 @@ import { firstApiError } from '../../core/utils/http-error.util';
     <section class="page-header">
       <div>
         <h1>گزارش‌های تحلیلی</h1>
-        <p>گزارش‌های آماری و تحلیل داده‌های نرم‌افزار</p>
+        <p>تحلیل توزیع شناسنامه‌ها، واحدهای مالک و فناوری‌های مورد استفاده سبد نرم‌افزار</p>
       </div>
     </section>
 
@@ -17,7 +23,7 @@ import { firstApiError } from '../../core/utils/http-error.util';
       <div class="filters">
         <label for="status-filter">فیلتر وضعیت:</label>
         <select id="status-filter" (change)="onStatusChange($event)">
-          <option value="">تمام</option>
+          <option value="">همه</option>
           @for (item of metrics()?.lifecycleDistribution ?? []; track item.status) {
             <option [value]="item.status">{{ item.status }}</option>
           }
@@ -37,12 +43,12 @@ import { firstApiError } from '../../core/utils/http-error.util';
 
         <div class="dashboard-grid">
           <div>
-            <h4>توزیع چرخه عمر</h4>
+            <h4>توزیع وضعیت چرخه عمر</h4>
             <ul>
               @for (item of filteredLifecycle(); track item.status) {
-                <li>{{ item.status }} — {{ item.count }} ({{ item.percent }}%)</li>
+                <li>{{ item.status }} - {{ item.count }} ({{ item.percent }}%)</li>
               } @empty {
-                <li>داده‌ای وجود ندارد.</li>
+                <li>داده‌ای یافت نشد.</li>
               }
             </ul>
           </div>
@@ -50,9 +56,32 @@ import { firstApiError } from '../../core/utils/http-error.util';
             <h4>توزیع سطح اهمیت</h4>
             <ul>
               @for (item of metrics()?.importanceDistribution ?? []; track item.level) {
-                <li>{{ item.level }} — {{ item.count }}</li>
+                <li>{{ item.level }} - {{ item.count }}</li>
               } @empty {
-                <li>داده‌ای وجود ندارد.</li>
+                <li>داده‌ای یافت نشد.</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div>
+            <h4>توزیع بر اساس واحد مالک</h4>
+            <ul>
+              @for (item of softwareByUnit(); track item.unit) {
+                <li>{{ item.unit }} - {{ item.count }} ({{ item.percent }}%)</li>
+              } @empty {
+                <li>داده‌ای یافت نشد.</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h4>توزیع فناوری‌ها</h4>
+            <ul>
+              @for (item of technologyDistribution(); track item.technology) {
+                <li>{{ item.technology }} - {{ item.count }}</li>
+              } @empty {
+                <li>داده‌ای یافت نشد.</li>
               }
             </ul>
           </div>
@@ -67,6 +96,8 @@ export class AnalyticalReportPage implements OnInit {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
   readonly metrics = signal<DashboardMetrics | null>(null);
+  readonly softwareByUnit = signal<UnitCount[]>([]);
+  readonly technologyDistribution = signal<TechnologyCount[]>([]);
   readonly statusFilter = signal('');
   readonly filteredLifecycle = computed(() => {
     const status = this.statusFilter();
@@ -76,9 +107,15 @@ export class AnalyticalReportPage implements OnInit {
 
   ngOnInit(): void {
     this.loading.set(true);
-    this.dashboardService.loadMetrics().subscribe({
-      next: (metrics) => {
+    forkJoin({
+      metrics: this.dashboardService.loadMetrics(),
+      softwareByUnit: this.dashboardService.loadSoftwareByUnit(),
+      technologyDistribution: this.dashboardService.loadTechnologyDistribution(),
+    }).subscribe({
+      next: ({ metrics, softwareByUnit, technologyDistribution }) => {
         this.metrics.set(metrics);
+        this.softwareByUnit.set(softwareByUnit);
+        this.technologyDistribution.set(technologyDistribution);
         this.loading.set(false);
       },
       error: (err: unknown) => {

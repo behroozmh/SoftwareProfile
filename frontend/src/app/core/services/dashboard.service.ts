@@ -1,13 +1,17 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, forkJoin, map, of, switchMap } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { SoftwareResponse } from '../models/software.model';
-import { ChecklistService } from './checklist.service';
-import { SoftwareService } from './software.service';
+import { ApiService } from './api.service';
 
 export interface LifecycleCount {
   status: string;
   count: number;
   percent: number;
+}
+
+export interface ImportanceCount {
+  level: string;
+  count: number;
 }
 
 export interface DashboardMetrics {
@@ -18,98 +22,97 @@ export interface DashboardMetrics {
   proposedSoftware: number;
   checklistTemplateCount: number;
   lifecycleDistribution: LifecycleCount[];
-  importanceDistribution: { level: string; count: number }[];
+  importanceDistribution: ImportanceCount[];
   recentSoftware: SoftwareResponse[];
 }
 
-const PAGE_SIZE = 100;
-const MAX_PAGES = 25;
+export interface UnitCount {
+  unit: string;
+  count: number;
+  percent: number;
+}
+
+export interface TechnologyCount {
+  technology: string;
+  category: string | null;
+  count: number;
+}
+
+export interface HighRiskItem {
+  id: number;
+  title: string;
+  description?: string | null;
+  riskScore: number;
+  category?: string | null;
+  status: string;
+  detectedDate?: string | null;
+  mitigationDate?: string | null;
+  softwareCode?: string | null;
+  softwareName?: string | null;
+}
+
+export interface TechnicalDebtItem {
+  id: string;
+  title: string;
+  description?: string | null;
+  debtType?: string | null;
+  technicalImpact?: string | null;
+  estimatedFixCost?: number | string | null;
+  priority?: string | null;
+  owner?: string | null;
+  planDate?: string | null;
+  status?: string | null;
+  softwareCode?: string | null;
+  softwareName?: string | null;
+}
+
+export interface TechnicalDebtReport {
+  totalItems: number;
+  openItems: number;
+  totalEstimatedCost: number;
+  items: TechnicalDebtItem[];
+}
 
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
-  private readonly softwareService = inject(SoftwareService);
-  private readonly checklistService = inject(ChecklistService);
+  private readonly api = inject(ApiService);
 
   loadMetrics(): Observable<DashboardMetrics> {
-    return this.loadAllSoftware().pipe(
-      switchMap((software) =>
-        this.checklistService.listTemplates(0, 1).pipe(
-          map((templates) => this.buildMetrics(software, templates.pagination.totalElements)),
-        ),
-      ),
+    return this.api.get<Partial<DashboardMetrics>>('/v1/reports/dashboard').pipe(
+      map((metrics) => ({
+        totalSoftware: metrics.totalSoftware ?? 0,
+        operationalSoftware: metrics.operationalSoftware ?? 0,
+        inProgressSoftware: metrics.inProgressSoftware ?? 0,
+        retiredOrStoppedSoftware: metrics.retiredOrStoppedSoftware ?? 0,
+        proposedSoftware: metrics.proposedSoftware ?? 0,
+        checklistTemplateCount: metrics.checklistTemplateCount ?? 0,
+        lifecycleDistribution: metrics.lifecycleDistribution ?? [],
+        importanceDistribution: metrics.importanceDistribution ?? [],
+        recentSoftware: metrics.recentSoftware ?? [],
+      })),
     );
   }
 
-  private loadAllSoftware(): Observable<SoftwareResponse[]> {
-    return this.softwareService.list({ page: 0, size: PAGE_SIZE }).pipe(
-      switchMap((firstPage) => {
-        const totalPages = Math.min(firstPage.pagination.totalPages, MAX_PAGES);
-        if (totalPages <= 1 || firstPage.items.length === 0) {
-          return of(firstPage.items);
-        }
-        const requests: Observable<SoftwareResponse[]>[] = [];
-        for (let page = 1; page < totalPages; page++) {
-          requests.push(this.softwareService.list({ page, size: PAGE_SIZE }).pipe(map((result) => result.items)));
-        }
-        return forkJoin(requests).pipe(map((pages) => [firstPage.items, ...pages].flat()));
-      }),
-    );
+  loadSoftwareByUnit(): Observable<UnitCount[]> {
+    return this.api.get<UnitCount[]>('/v1/reports/software-by-unit');
   }
 
-  private buildMetrics(software: SoftwareResponse[], templateCount: number): DashboardMetrics {
-    const totalSoftware = software.length;
-    const statusCounts = new Map<string, number>();
-    const importanceCounts = new Map<string, number>();
-    let operationalSoftware = 0;
-    let inProgressSoftware = 0;
-    let retiredOrStoppedSoftware = 0;
-    let proposedSoftware = 0;
+  loadTechnologyDistribution(): Observable<TechnologyCount[]> {
+    return this.api.get<TechnologyCount[]>('/v1/reports/technology-distribution');
+  }
 
-    for (const item of software) {
-      const status = item.lifecycleStatus || 'نامشخص';
-      statusCounts.set(status, (statusCounts.get(status) ?? 0) + 1);
-      const importance = item.importanceLevel || 'نامشخص';
-      importanceCounts.set(importance, (importanceCounts.get(importance) ?? 0) + 1);
-      if (status === 'عملیاتی') {
-        operationalSoftware++;
-      }
-      if (status.includes('در حال')) {
-        inProgressSoftware++;
-      }
-      if (status === 'بازنشسته' || status === 'متوقف‌شده') {
-        retiredOrStoppedSoftware++;
-      }
-      if (status === 'پیشنهادی') {
-        proposedSoftware++;
-      }
-    }
+  loadHighRisks(minScore = 0.7): Observable<HighRiskItem[]> {
+    return this.api.get<HighRiskItem[]>('/v1/reports/high-risks', { minScore });
+  }
 
-    const lifecycleDistribution: LifecycleCount[] = [...statusCounts.entries()]
-      .map(([status, count]) => ({
-        status,
-        count,
-        percent: totalSoftware === 0 ? 0 : Math.round((count / totalSoftware) * 100),
-      }))
-      .sort((a, b) => b.count - a.count);
-
-    const importanceDistribution = [...importanceCounts.entries()]
-      .map(([level, count]) => ({ level, count }))
-      .sort((a, b) => b.count - a.count);
-
-    const recentSoftware = [...software]
-      .sort((a, b) => (b.createdDate ?? '').localeCompare(a.createdDate ?? ''))
-      .slice(0, 5);
-
-    return {
-      totalSoftware,
-      operationalSoftware,
-      inProgressSoftware,
-      retiredOrStoppedSoftware,
-      proposedSoftware,
-      checklistTemplateCount: templateCount,
-      lifecycleDistribution,
-      importanceDistribution,
-      recentSoftware,
-    };
+  loadTechnicalDebts(): Observable<TechnicalDebtReport> {
+    return this.api.get<Partial<TechnicalDebtReport>>('/v1/reports/technical-debts').pipe(
+      map((report) => ({
+        totalItems: report.totalItems ?? 0,
+        openItems: report.openItems ?? 0,
+        totalEstimatedCost: Number(report.totalEstimatedCost ?? 0),
+        items: report.items ?? [],
+      })),
+    );
   }
 }
