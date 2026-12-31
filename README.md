@@ -259,5 +259,5 @@ git commit -m "feat(software): implement software CRUD"
 
 تحلیل‌گر سیستم: تیم تحلیل نیازمندی‌های SAMANE  
 پروژه: SAMANE — Software Portfolio, Inventory & Governance Management System  
-نسخه: 2.0  
-تاریخ: ۱۴۰۵/۰۹/۳۰
+نسخه: 2.0.0  
+تاریخ: ۱۴۰۵/۱۰/۱۰
