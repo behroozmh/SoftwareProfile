@@ -4,16 +4,21 @@ import com.org.software.checklist.entity.ChecklistTemplate;
 import com.org.software.checklist.repository.ChecklistTemplateRepository;
 import com.org.software.reporting.ReportDtos.DashboardReport;
 import com.org.software.reporting.ReportDtos.HighRiskItem;
+import com.org.software.reporting.ReportDtos.ImportanceCount;
+import com.org.software.reporting.ReportDtos.LifecycleCount;
+import com.org.software.reporting.ReportDtos.RecentSoftware;
 import com.org.software.reporting.ReportDtos.ReportExportData;
 import com.org.software.reporting.ReportDtos.TechnicalDebtItem;
 import com.org.software.reporting.ReportDtos.TechnicalDebtReport;
 import com.org.software.reporting.ReportDtos.TechnologyCount;
+import com.org.software.reporting.ReportDtos.UnitCount;
 import com.org.software.risk.Risk;
 import com.org.software.risk.RiskRepository;
 import com.org.software.software.entity.Software;
 import com.org.software.software.repository.SoftwareRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 
@@ -22,6 +27,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -50,21 +56,21 @@ class ReportingServiceTest {
 
     @Test
     void dashboardAggregatesLifecycleImportanceAndRecentSoftware() {
-        List<Software> software = List.of(
-                software("SW-000001", "سامانه یک", "عملیاتی", "HIGH",
-                        "Unit A", LocalDateTime.of(2026, 1, 3, 10, 0)),
-                software("SW-000002", "سامانه دو", "در حال تحلیل", "MEDIUM",
-                        "Unit A", LocalDateTime.of(2026, 1, 2, 10, 0)),
-                software("SW-000003", "سامانه سه", "در حال توسعه", "HIGH",
-                        "Unit B", LocalDateTime.of(2026, 1, 1, 10, 0)),
-                software("SW-000004", "سامانه چهار", "پیشنهادی", "LOW",
-                        null, LocalDateTime.of(2025, 12, 30, 10, 0)),
-                software("SW-000005", "سامانه پنج", "بازنشسته", "CRITICAL",
-                        "Unit B", LocalDateTime.of(2025, 12, 29, 10, 0)),
-                software("SW-000006", "سامانه شش", "عملیاتی", "HIGH",
-                        "Unit C", LocalDateTime.of(2025, 12, 28, 10, 0)));
-        when(softwareRepository.findByIsActiveTrue()).thenReturn(software);
-        when(checklistTemplateRepository.countByIsActiveTrue()).thenReturn(3L);
+        stubDashboardSummary(6, 2, 2, 1, 1, 3);
+        stubLifecycle(List.of(
+                new LifecycleCount("عملیاتی", 2, 0),
+                new LifecycleCount("در حال تحلیل", 1, 0),
+                new LifecycleCount("در حال توسعه", 1, 0),
+                new LifecycleCount("پیشنهادی", 1, 0),
+                new LifecycleCount("بازنشسته", 1, 0)));
+        stubImportance(List.of(
+                new ImportanceCount("HIGH", 3),
+                new ImportanceCount("MEDIUM", 1),
+                new ImportanceCount("LOW", 1),
+                new ImportanceCount("CRITICAL", 1)));
+        stubRecent(List.of(
+                recent("SW-000001"), recent("SW-000002"), recent("SW-000003"),
+                recent("SW-000004"), recent("SW-000005")));
 
         DashboardReport report = service.getDashboard();
 
@@ -80,14 +86,17 @@ class ReportingServiceTest {
         assertThat(report.importanceDistribution().get(0).level()).isEqualTo("HIGH");
         assertThat(report.importanceDistribution().get(0).count()).isEqualTo(3);
         assertThat(report.recentSoftware())
-                .extracting(ReportDtos.RecentSoftware::code)
+                .extracting(RecentSoftware::code)
                 .containsExactly("SW-000001", "SW-000002", "SW-000003", "SW-000004", "SW-000005");
+        verify(jdbcTemplate).queryForMap(anyString());
     }
 
     @Test
     void dashboardHandlesEmptyPortfolio() {
-        when(softwareRepository.findByIsActiveTrue()).thenReturn(List.of());
-        when(checklistTemplateRepository.countByIsActiveTrue()).thenReturn(0L);
+        stubDashboardSummary(0, 0, 0, 0, 0, 0);
+        stubLifecycle(List.of());
+        stubImportance(List.of());
+        stubRecent(List.of());
 
         DashboardReport report = service.getDashboard();
 
@@ -99,11 +108,14 @@ class ReportingServiceTest {
 
     @Test
     void softwareByUnitGroupsUnknownUnitsAndSortsByCount() {
-        when(softwareRepository.findByIsActiveTrue()).thenReturn(List.of(
-                software("SW-1", "a", "عملیاتی", "HIGH", "Unit A", null),
-                software("SW-2", "b", "عملیاتی", "HIGH", "Unit A", null),
-                software("SW-3", "c", "عملیاتی", "HIGH", "Unit B", null),
-                software("SW-4", "d", "عملیاتی", "HIGH", "  ", null)));
+        when(jdbcTemplate.query(
+                ArgumentMatchers.<String>argThat(sql -> sql != null
+                        && sql.contains("owner_unit") && sql.contains("GROUP BY 1")),
+                ArgumentMatchers.<RowMapper<UnitCount>>any()))
+                .thenReturn(List.of(
+                        new UnitCount("Unit A", 2, 0),
+                        new UnitCount("Unit B", 1, 0),
+                        new UnitCount(ReportingService.UNKNOWN, 1, 0)));
 
         var units = service.getSoftwareByUnit();
 
@@ -117,12 +129,12 @@ class ReportingServiceTest {
     @Test
     void technologyDistributionReadsRowsFromQuery() {
         List<TechnologyCount> rows = List.of(new TechnologyCount("Spring Boot", "framework", 4));
-        when(jdbcTemplate.query(anyString(), org.mockito.ArgumentMatchers.<RowMapper<TechnologyCount>>any()))
+        when(jdbcTemplate.query(anyString(), ArgumentMatchers.<RowMapper<TechnologyCount>>any()))
                 .thenReturn(rows);
 
         assertThat(service.getTechnologyDistribution()).isEqualTo(rows);
         verify(jdbcTemplate).query(anyString(),
-                org.mockito.ArgumentMatchers.<RowMapper<TechnologyCount>>any());
+                ArgumentMatchers.<RowMapper<TechnologyCount>>any());
     }
 
     @Test
@@ -160,7 +172,7 @@ class ReportingServiceTest {
                 debt("1", "Legacy framework", new BigDecimal("100.50"), "OPEN", LocalDate.of(2026, 6, 1)),
                 debt("2", "Missing tests", new BigDecimal("20.00"), "IN_PROGRESS", null),
                 debt("3", "Fixed issue", null, "RESOLVED", null));
-        when(jdbcTemplate.query(anyString(), org.mockito.ArgumentMatchers.<RowMapper<TechnicalDebtItem>>any()))
+        when(jdbcTemplate.query(anyString(), ArgumentMatchers.<RowMapper<TechnicalDebtItem>>any()))
                 .thenReturn(items);
 
         TechnicalDebtReport report = service.getTechnicalDebts();
@@ -179,7 +191,12 @@ class ReportingServiceTest {
         Software second = software("SW-000002", "سامانه دوم", "در حال توسعه", "MEDIUM",
                 "Unit B", LocalDateTime.of(2026, 1, 2, 10, 0));
         when(softwareRepository.findByIsActiveTrue()).thenReturn(List.of(second, first));
-        when(checklistTemplateRepository.countByIsActiveTrue()).thenReturn(2L);
+        stubDashboardSummary(2, 1, 1, 0, 0, 2);
+        stubLifecycle(List.of(
+                new LifecycleCount("عملیاتی", 1, 0),
+                new LifecycleCount("در حال توسعه", 1, 0)));
+        stubImportance(List.of());
+        stubRecent(List.of());
 
         ReportExportData data = service.buildExport("software");
 
@@ -218,9 +235,10 @@ class ReportingServiceTest {
 
     @Test
     void buildDashboardExportIncludesMetricsAndDistribution() {
-        when(softwareRepository.findByIsActiveTrue()).thenReturn(List.of(
-                software("SW-1", "a", "عملیاتی", "HIGH", "Unit A", null)));
-        when(checklistTemplateRepository.countByIsActiveTrue()).thenReturn(4L);
+        stubDashboardSummary(1, 1, 0, 0, 0, 4);
+        stubLifecycle(List.of(new LifecycleCount("عملیاتی", 1, 0)));
+        stubImportance(List.of(new ImportanceCount("HIGH", 1)));
+        stubRecent(List.of());
 
         ReportExportData data = service.buildExport("dashboard");
 
@@ -234,13 +252,56 @@ class ReportingServiceTest {
     @Test
     void unknownReportTypeFallsBackToSoftwareReport() {
         when(softwareRepository.findByIsActiveTrue()).thenReturn(List.of());
-        when(checklistTemplateRepository.countByIsActiveTrue()).thenReturn(0L);
+        stubDashboardSummary(0, 0, 0, 0, 0, 0);
+        stubLifecycle(List.of());
+        stubImportance(List.of());
+        stubRecent(List.of());
 
         ReportExportData data = service.buildExport("something-else");
 
         assertThat(data.title()).isEqualTo("SoftwareProfile Report");
         assertThat(data.sheetName()).isEqualTo("Software");
         assertThat(data.pdfLines()).contains("Total software: 0");
+    }
+
+    private void stubDashboardSummary(long total, long operational, long inProgress,
+                                      long retiredOrStopped, long proposed, long templates) {
+        when(jdbcTemplate.queryForMap(anyString())).thenReturn(Map.of(
+                "total", total,
+                "operational", operational,
+                "in_progress", inProgress,
+                "retired_or_stopped", retiredOrStopped,
+                "proposed", proposed,
+                "checklist_template_count", templates));
+    }
+
+    private void stubLifecycle(List<LifecycleCount> rows) {
+        when(jdbcTemplate.query(
+                ArgumentMatchers.<String>argThat(sql -> sql != null
+                        && sql.contains("lifecycle_status") && sql.contains("GROUP BY 1")),
+                ArgumentMatchers.<RowMapper<LifecycleCount>>any()))
+                .thenReturn(rows);
+    }
+
+    private void stubImportance(List<ImportanceCount> rows) {
+        when(jdbcTemplate.query(
+                ArgumentMatchers.<String>argThat(sql -> sql != null
+                        && sql.contains("importance_level") && sql.contains("GROUP BY 1")),
+                ArgumentMatchers.<RowMapper<ImportanceCount>>any()))
+                .thenReturn(rows);
+    }
+
+    private void stubRecent(List<RecentSoftware> rows) {
+        when(jdbcTemplate.query(
+                ArgumentMatchers.<String>argThat(sql -> sql != null
+                        && sql.contains("ORDER BY created_date")),
+                ArgumentMatchers.<RowMapper<RecentSoftware>>any()))
+                .thenReturn(rows);
+    }
+
+    private RecentSoftware recent(String code) {
+        return new RecentSoftware(UUID.randomUUID(), code, "سامانه " + code, null,
+                "عملیاتی", "HIGH", "Unit A", LocalDateTime.of(2026, 1, 1, 10, 0));
     }
 
     private Software software(String code, String nameFa, String status, String importance,

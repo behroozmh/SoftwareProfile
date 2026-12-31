@@ -16,21 +16,21 @@ import com.org.software.risk.Risk;
 import com.org.software.risk.RiskRepository;
 import com.org.software.software.entity.Software;
 import com.org.software.software.repository.SoftwareRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Builds management reports, analytical aggregates and exports from the live database.
@@ -47,6 +47,49 @@ public class ReportingService {
 
     private static final Set<String> TERMINAL_RISK_STATUSES = Set.of("closed", "mitigated", "resolved");
     private static final Set<String> TERMINAL_DEBT_STATUSES = Set.of("resolved", "closed", "done", "cancelled");
+
+    private static final String DASHBOARD_SUMMARY_SQL = """
+            SELECT COUNT(*) AS total,
+                   COUNT(*) FILTER (WHERE lifecycle_status = 'عملیاتی') AS operational,
+                   COUNT(*) FILTER (WHERE lifecycle_status LIKE '%در حال%') AS in_progress,
+                   COUNT(*) FILTER (WHERE lifecycle_status IN ('بازنشسته', 'متوقف‌شده')) AS retired_or_stopped,
+                   COUNT(*) FILTER (WHERE lifecycle_status = 'پیشنهادی') AS proposed,
+                   (SELECT COUNT(*) FROM checklist_template WHERE is_active = TRUE) AS checklist_template_count
+            FROM software
+            WHERE is_active = TRUE
+            """;
+
+    private static final String DASHBOARD_LIFECYCLE_SQL = """
+            SELECT COALESCE(NULLIF(TRIM(lifecycle_status), ''), 'نامشخص') AS status,
+                   COUNT(*) AS item_count
+            FROM software
+            WHERE is_active = TRUE
+            GROUP BY 1
+            """;
+
+    private static final String DASHBOARD_IMPORTANCE_SQL = """
+            SELECT COALESCE(NULLIF(TRIM(importance_level), ''), 'نامشخص') AS level,
+                   COUNT(*) AS item_count
+            FROM software
+            WHERE is_active = TRUE
+            GROUP BY 1
+            """;
+
+    private static final String DASHBOARD_RECENT_SQL = """
+            SELECT id, code, name_fa, name_en, lifecycle_status, importance_level, owner_unit, created_date
+            FROM software
+            WHERE is_active = TRUE
+            ORDER BY created_date DESC NULLS LAST, code ASC NULLS LAST
+            LIMIT 5
+            """;
+
+    private static final String SOFTWARE_BY_UNIT_SQL = """
+            SELECT COALESCE(NULLIF(TRIM(owner_unit), ''), 'نامشخص') AS unit,
+                   COUNT(*) AS item_count
+            FROM software
+            WHERE is_active = TRUE
+            GROUP BY 1
+            """;
 
     private static final String TECHNOLOGY_DISTRIBUTION_SQL = """
             SELECT tc.name AS technology, tc.category AS category, COUNT(DISTINCT st.software_id) AS usage_count
@@ -90,78 +133,89 @@ public class ReportingService {
     private final ChecklistTemplateRepository checklistTemplateRepository;
     private final RiskRepository riskRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final String dashboardSummarySql;
+    private final String dashboardLifecycleSql;
+    private final String dashboardImportanceSql;
+    private final String dashboardRecentSql;
+    private final String softwareByUnitSql;
+    private final String technologyDistributionSql;
+    private final String technicalDebtSql;
+
+    @Autowired
+    public ReportingService(SoftwareRepository softwareRepository,
+                            ChecklistTemplateRepository checklistTemplateRepository,
+                            RiskRepository riskRepository,
+                            JdbcTemplate jdbcTemplate,
+                            DashboardQueryOptimizer queryOptimizer) {
+        this.softwareRepository = softwareRepository;
+        this.checklistTemplateRepository = checklistTemplateRepository;
+        this.riskRepository = riskRepository;
+        this.jdbcTemplate = jdbcTemplate;
+        this.dashboardSummarySql = queryOptimizer.optimizeQuery(DASHBOARD_SUMMARY_SQL);
+        this.dashboardLifecycleSql = queryOptimizer.optimizeQuery(DASHBOARD_LIFECYCLE_SQL);
+        this.dashboardImportanceSql = queryOptimizer.optimizeQuery(DASHBOARD_IMPORTANCE_SQL);
+        this.dashboardRecentSql = queryOptimizer.optimizeQuery(DASHBOARD_RECENT_SQL);
+        this.softwareByUnitSql = queryOptimizer.optimizeQuery(SOFTWARE_BY_UNIT_SQL);
+        this.technologyDistributionSql = queryOptimizer.optimizeQuery(TECHNOLOGY_DISTRIBUTION_SQL);
+        this.technicalDebtSql = queryOptimizer.optimizeQuery(TECHNICAL_DEBT_SQL);
+    }
 
     public ReportingService(SoftwareRepository softwareRepository,
                             ChecklistTemplateRepository checklistTemplateRepository,
                             RiskRepository riskRepository,
                             JdbcTemplate jdbcTemplate) {
-        this.softwareRepository = softwareRepository;
-        this.checklistTemplateRepository = checklistTemplateRepository;
-        this.riskRepository = riskRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this(softwareRepository, checklistTemplateRepository, riskRepository, jdbcTemplate,
+                new DashboardQueryOptimizer());
     }
 
     public DashboardReport getDashboard() {
-        List<Software> software = softwareRepository.findByIsActiveTrue();
-        long templateCount = checklistTemplateRepository.countByIsActiveTrue();
-        long total = software.size();
+        Map<String, Object> summary = jdbcTemplate.queryForMap(dashboardSummarySql);
+        long total = number(summary.get("total"));
+        long operational = number(summary.get("operational"));
+        long inProgress = number(summary.get("in_progress"));
+        long retiredOrStopped = number(summary.get("retired_or_stopped"));
+        long proposed = number(summary.get("proposed"));
+        long templateCount = number(summary.get("checklist_template_count"));
 
-        long operational = software.stream()
-                .filter(s -> STATUS_OPERATIONAL.equals(s.getLifecycleStatus()))
-                .count();
-        long inProgress = software.stream()
-                .filter(s -> s.getLifecycleStatus() != null
-                        && s.getLifecycleStatus().contains(STATUS_IN_PROGRESS_PREFIX))
-                .count();
-        long retiredOrStopped = software.stream()
-                .filter(s -> s.getLifecycleStatus() != null
-                        && RETIRED_OR_STOPPED.contains(s.getLifecycleStatus()))
-                .count();
-        long proposed = software.stream()
-                .filter(s -> STATUS_PROPOSED.equals(s.getLifecycleStatus()))
-                .count();
-
-        Map<String, Long> statusCounts = new HashMap<>();
-        Map<String, Long> importanceCounts = new HashMap<>();
-        for (Software item : software) {
-            String status = normalize(item.getLifecycleStatus());
-            statusCounts.merge(status, 1L, Long::sum);
-            String importance = normalize(item.getImportanceLevel());
-            importanceCounts.merge(importance, 1L, Long::sum);
-        }
-
-        List<LifecycleCount> lifecycleDistribution = statusCounts.entrySet().stream()
-                .map(entry -> new LifecycleCount(
-                        entry.getKey(),
-                        entry.getValue(),
-                        total == 0 ? 0 : Math.round(entry.getValue() * 100.0 / total)))
+        List<LifecycleCount> lifecycleDistribution = jdbcTemplate.query(
+                        dashboardLifecycleSql,
+                        (rs, rowNum) -> new LifecycleCount(
+                                rs.getString("status"),
+                                rs.getLong("item_count"),
+                                0L))
+                .stream()
+                .map(item -> new LifecycleCount(
+                        item.status(),
+                        item.count(),
+                        percent(item.count(), total)))
                 .sorted(Comparator.comparingLong(LifecycleCount::count).reversed()
                         .thenComparing(LifecycleCount::status))
                 .toList();
 
-        List<ImportanceCount> importanceDistribution = importanceCounts.entrySet().stream()
-                .map(entry -> new ImportanceCount(entry.getKey(), entry.getValue()))
+        List<ImportanceCount> importanceDistribution = jdbcTemplate.query(
+                        dashboardImportanceSql,
+                        (rs, rowNum) -> new ImportanceCount(
+                                rs.getString("level"),
+                                rs.getLong("item_count")))
+                .stream()
                 .sorted(Comparator.comparingLong(ImportanceCount::count).reversed()
                         .thenComparing(ImportanceCount::level))
                 .toList();
 
-        List<RecentSoftware> recentSoftware = software.stream()
-                .sorted(Comparator
-                        .comparing(Software::getCreatedDate,
-                                Comparator.nullsLast(Comparator.reverseOrder()))
-                        .thenComparing(Software::getCode,
-                                Comparator.nullsLast(Comparator.naturalOrder())))
-                .limit(5)
-                .map(s -> new RecentSoftware(
-                        s.getId(),
-                        s.getCode(),
-                        s.getNameFa(),
-                        s.getNameEn(),
-                        s.getLifecycleStatus(),
-                        s.getImportanceLevel(),
-                        s.getOwnerUnit(),
-                        s.getCreatedDate()))
-                .toList();
+        List<RecentSoftware> recentSoftware = jdbcTemplate.query(
+                dashboardRecentSql,
+                (rs, rowNum) -> {
+                    java.sql.Timestamp created = rs.getTimestamp("created_date");
+                    return new RecentSoftware(
+                            rs.getObject("id", UUID.class),
+                            rs.getString("code"),
+                            rs.getString("name_fa"),
+                            rs.getString("name_en"),
+                            rs.getString("lifecycle_status"),
+                            rs.getString("importance_level"),
+                            rs.getString("owner_unit"),
+                            created == null ? null : created.toLocalDateTime());
+                });
 
         return new DashboardReport(
                 total,
@@ -176,17 +230,18 @@ public class ReportingService {
     }
 
     public List<UnitCount> getSoftwareByUnit() {
-        List<Software> software = softwareRepository.findByIsActiveTrue();
-        long total = software.size();
-        Map<String, Long> counts = new HashMap<>();
-        for (Software item : software) {
-            counts.merge(normalize(item.getOwnerUnit()), 1L, Long::sum);
-        }
-        return counts.entrySet().stream()
-                .map(entry -> new UnitCount(
-                        entry.getKey(),
-                        entry.getValue(),
-                        total == 0 ? 0 : Math.round(entry.getValue() * 100.0 / total)))
+        List<UnitCount> rows = jdbcTemplate.query(
+                softwareByUnitSql,
+                (rs, rowNum) -> new UnitCount(
+                        rs.getString("unit"),
+                        rs.getLong("item_count"),
+                        0L));
+        long total = rows.stream().mapToLong(UnitCount::count).sum();
+        return rows.stream()
+                .map(row -> new UnitCount(
+                        row.unit(),
+                        row.count(),
+                        percent(row.count(), total)))
                 .sorted(Comparator.comparingLong(UnitCount::count).reversed()
                         .thenComparing(UnitCount::unit))
                 .toList();
@@ -194,7 +249,7 @@ public class ReportingService {
 
     public List<TechnologyCount> getTechnologyDistribution() {
         return jdbcTemplate.query(
-                TECHNOLOGY_DISTRIBUTION_SQL,
+                technologyDistributionSql,
                 (rs, rowNum) -> new TechnologyCount(
                         rs.getString("technology"),
                         rs.getString("category"),
@@ -223,7 +278,7 @@ public class ReportingService {
     }
 
     public TechnicalDebtReport getTechnicalDebts() {
-        List<TechnicalDebtItem> items = jdbcTemplate.query(TECHNICAL_DEBT_SQL, TECHNICAL_DEBT_ROW_MAPPER);
+        List<TechnicalDebtItem> items = jdbcTemplate.query(technicalDebtSql, TECHNICAL_DEBT_ROW_MAPPER);
         long openItems = items.stream()
                 .filter(item -> !isTerminalDebtStatus(item.status()))
                 .count();
@@ -357,6 +412,14 @@ public class ReportingService {
 
     private static String normalize(String value) {
         return value == null || value.isBlank() ? UNKNOWN : value.trim();
+    }
+
+    private static long number(Object value) {
+        return value instanceof Number number ? number.longValue() : 0L;
+    }
+
+    private static long percent(long count, long total) {
+        return total == 0 ? 0 : Math.round(count * 100.0 / total);
     }
 
     private static String text(String value) {
