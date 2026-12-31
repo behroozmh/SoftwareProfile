@@ -39,10 +39,6 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class ReportingService {
 
-    static final String STATUS_PROPOSED = "پیشنهادی";
-    static final String STATUS_OPERATIONAL = "عملیاتی";
-    static final String STATUS_IN_PROGRESS_PREFIX = "در حال";
-    static final Set<String> RETIRED_OR_STOPPED = Set.of("بازنشسته", "متوقف‌شده");
     static final String UNKNOWN = "نامشخص";
 
     private static final Set<String> TERMINAL_RISK_STATUSES = Set.of("closed", "mitigated", "resolved");
@@ -408,10 +404,6 @@ public class ReportingService {
             return false;
         }
         return TERMINAL_DEBT_STATUSES.contains(status.trim().toLowerCase(Locale.ROOT));
-    }
-
-    private static String normalize(String value) {
-        return value == null || value.isBlank() ? UNKNOWN : value.trim();
     }
 
     private static long number(Object value) {
