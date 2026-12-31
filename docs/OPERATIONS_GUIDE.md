@@ -81,7 +81,7 @@ docker compose --env-file .env.production -f docker-compose.prod.yml up -d --bui
 docker compose --env-file .env.production -f docker-compose.prod.yml ps
 ```
 
-در اولین اجرا، Flyway مهاجرت‌های `V1__init_schema.sql`، `V2__seed_roles.sql` و `V3__phase3_governance_tables.sql` را به‌صورت خودکار اعمال می‌کند. برای تأیید:
+در اولین اجرا، Flyway مهاجرت‌های `V1__init_schema.sql`، `V2__seed_roles.sql`، `V3__phase3_governance_tables.sql` و `V4__dashboard_query_indexes.sql` را به‌صورت خودکار اعمال می‌کند. برای تأیید:
 
 ```bash
 docker compose --env-file .env.production -f docker-compose.prod.yml logs -f backend
@@ -270,7 +270,7 @@ docker compose --env-file .env.production -f docker-compose.prod.yml --profile m
 - [ ] `SECURITY_DEV_MODE=false` و SSO در دسترس است.
 - [ ] TLS/HTTPS و Reverse Proxy سازمانی پیکربندی شده است.
 - [ ] `docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build` بدون خطا اجرا شده است.
-- [ ] Flyway تا نسخه `V3` اعمال شده و `flyway_schema_history` موفق است.
+- [ ] Flyway تا نسخه `V4` اعمال شده و `flyway_schema_history` موفق است.
 - [ ] `/api/actuator/health` وضعیت `UP` و `/healthz` پاسخ `ok` می‌دهد.
 - [ ] بکاپ اولیه گرفته و بازیابی آزمایشی موفق انجام شده است.
 - [ ] پروفایل monitoring فعال و هشدارها به کانال سازمانی متصل شده‌اند.

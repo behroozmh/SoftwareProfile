@@ -152,7 +152,7 @@ docker compose --profile app up -d --build
 ```
 
 ### ۴. اجرای فرانت‌اند
-> ساختار اولیه `frontend/` در فاز دو (تسک `F2-01`) ایجاد می‌شود.
+> ساختار `frontend/` در فاز دو (تسک `F2-01`) ایجاد شده است.
 ```bash
 cd frontend
 npm install

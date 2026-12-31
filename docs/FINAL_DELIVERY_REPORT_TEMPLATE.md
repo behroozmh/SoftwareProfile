@@ -22,7 +22,7 @@
 
 - [ ] کد بک‌اند (Java 17 / Spring Boot 3.4) و ماژول‌های Modular Monolith
 - [ ] کد فرانت‌اند (Angular 22) و تست‌های واحد
-- [ ] مهاجرت‌های پایگاه داده PostgreSQL (Flyway V1–V3)
+- [ ] مهاجرت‌های پایگاه داده PostgreSQL (Flyway V1–V4)
 - [ ] پیکربندی استقرار تولید (Docker Compose، Dockerfileها، Nginx)
 - [ ] بکاپ/بازیابی و پیکربندی لاگ مرکزی و پایش (Prometheus/Grafana/Loki/Promtail)
 - [ ] مستندات: راهنمای کاربری، راهنمای عملیاتی، برنامه آموزش، UAT، پایلوت، امنیت
